@@ -24,14 +24,14 @@
 | サイバーエージェント／イラスト | 会社公式採用は確認対象・当該大阪職の掲載未再確認 | [個別調査](companies/cyberagent-osaka-illustrator.md)／[求人・公式確認先](https://www.cyberagent.co.jp/careers/) |
 | Cyberz／Webクリエイター | 媒体掲載を確認・公式企業同定未了 | [個別調査](companies/cyberz-web-creator.md)／公式または個別求人リンクの確認が必要 |
 | Cygames／一枚絵 | 公式の該当求人一覧掲載確認 | [個別調査](companies/cygames-onepiece-illustrator.md)／[求人・公式確認先](https://recruit.cygames.co.jp/career/) |
-| Echo Lab／イラスト | 求人リンク保存・現行掲載未確定 | [個別調査](companies/echo-lab-illustrator.md)／[求人・公式確認先](https://echolab.tokyo/) |
+| Echo Lab／イラスト | 媒体でイラストとVTuberデザイナー掲載確認 | [個別調査](companies/echo-lab-illustrator.md)／[求人・公式確認先](https://echolab.tokyo/) |
 | ERIC／VTuber複数 | 媒体求人履歴あり・法人公式未特定 | [個別調査](companies/eric-vtuber-meguro.md)／公式または個別求人リンクの確認が必要 |
 | エフスリー／VTuber制作 | 公式採用ページ掲載・募集詳細は別媒体も参照 | [個別調査](companies/f3-vtuber-illustration.md)／[求人・公式確認先](https://f3-company.jp/recruit/) |
 | Freedom／データ入力 | 掲載履歴あり・求人個別URL/法人未特定 | [個別調査](companies/freedom-okazaki-data.md)／公式または個別求人リンクの確認が必要 |
 | 富士巧芸社／字幕 | 公式の該当求人掲載確認 | [個別調査](companies/fuji-kogei-nagoya-subtitles.md)／[求人・公式確認先](https://www.fujikoogei.co.jp/jobs/ocp_%E5%AD%97%E5%B9%95%E5%88%B6%E4%BD%9C/) |
 | G-gen／クラウドトレーナー | 関連求人の掲載履歴・現行確認待ち | [個別調査](companies/g-gen-cloud-trainer.md)／[求人・公式確認先](https://g-gen.co.jp/company/) |
 | HACS／VTuber | 媒体の関連募集確認・企業公式未特定 | [個別調査](companies/hacs-vtuber-character.md)／[求人・公式確認先](https://jp.indeed.com/viewjob?jk=53f2823873fa2c01) |
-| Hitotech／アロマストーン箱詰め | 職業紹介の求人履歴・紹介先未確認 | [個別調査](companies/hitotech-aromastone-nishio.md)／[求人・公式確認先](https://hitotech.jp/) |
+| Hitotech／アロマストーン箱詰め | 媒体掲載確認・職業紹介・紹介先未確認 | [個別調査](companies/hitotech-aromastone-nishio.md)／[求人・公式確認先](https://hitotech.jp/) |
 | ジェイコネクト／シール検品 | 媒体掲載を確認・工場未特定 | [個別調査](companies/jconnect-character-sticker.md)／[求人・公式確認先](https://jp.indeed.com/viewjob?jk=5810f799e0932213) |
 | Lien／Webデザイナー | 公式採用サイトの該当求人掲載確認 | [個別調査](companies/lien-web-designer-nagoya.md)／[求人・公式確認先](https://en-gage.net/lien-ns7_saiyo/) |
 | LIVE UP／Webクリエイター | 公式採用サイト存在・該当職種の最新掲載未検証 | [個別調査](companies/live-up-web-creator.md)／[求人・公式確認先](https://arwrk.net/recruit/to-liveup/) |
@@ -44,7 +44,7 @@
 | Prime Lux／クリエイター | 求人履歴あり・掲載終了日を要再確認 | [個別調査](companies/prime-lux.md)／[求人・公式確認先](https://prime-lux-inc.com/) |
 | クオリティオブライフ／事務 | 求人履歴あり・会社と職務整合要確認 | [個別調査](companies/quality-of-life-office.md)／[求人・公式確認先](https://www.quality-of-life-co-ltd.com/company/) |
 | RaY／Webデザイナー | 公式の該当求人掲載確認（紹介求人と条件差） | [個別調査](companies/ray-web-designer.md)／[求人・公式確認先](https://www.ray-7201.com/designer.html) |
-| ReGrowth／VTuber | 関連求人履歴あり・公式個別募集未確認 | [個別調査](companies/regrowth-vtuber-illustrator.md)／[求人・公式確認先](https://regrowth-inc.com/) |
+| ReGrowth／VTuber | 媒体で東桜VTuber制作求人掲載確認・公式個別募集未確認 | [個別調査](companies/regrowth-vtuber-illustrator.md)／[求人・公式確認先](https://regrowth-inc.com/) |
 | RiNg／HPイラスト | 媒体掲載を確認・公式HP未特定 | [個別調査](companies/ring-hp-illustrator-okazaki.md)／[求人・公式確認先](https://next.rikunabi.com/viewjob/jk31d4619912b666ca/) |
 | RISE／ゲーム検証 | 求人履歴あり・法人/勤務地未確定 | [個別調査](companies/rise-game-qa-okazaki.md)／公式または個別求人リンクの確認が必要 |
 | 高橋組／事務 | 公式採用ページ存在・該当求人未再確認 | [個別調査](companies/takahashigumi-office.md)／[求人・公式確認先](https://www.takagumi.com/recruit) |
@@ -90,3 +90,9 @@
 - **法人/勤務地が未確定の工場・事務職**：Be、BESTa、alba、Hitotech、ジェイコネクト、Third、BATON PASS、Freedom、RISE、WARP、ネクストなど。
 
 注意：**この台帳は全47件を掲載・精査する管理表だが、個々の企業の採用担当へ直接確認したわけではない**。公式採用ページの検証が不足するものは「未確認」扱いとして誠実に区別している。
+
+## 追加精査：2026-11-11 後半
+- Echo Lab：イラストレーターとVtuberデザイナー（Live2Dパーツ分け、Cubism等）をIndeedで確認。https://jp.indeed.com/viewjob?jk=d80db0c2159da4ce ／ https://jp.indeed.com/viewjob?jk=0fc841b054468add
+- ReGrowth：名古屋東桜のVTuberコンテンツ制作をIndeed掲載確認。試用・研修給与の条件は対象求人で照合。
+- Hitotech：西尾市アロマストーン求人は媒体にあるが、職業紹介の紹介先工場は未特定。
+- UUUM：公式 https://recruit.uuum.co.jp/ 、P2C公式 https://p2cstudio.com/recruit/ 、イラストレーター等のクリエイター問い合わせ先 https://www.uuum.co.jp/inquiry を別途確認。P2C正社員の現在の採用枠と問い合わせ窓口を混同しない。
