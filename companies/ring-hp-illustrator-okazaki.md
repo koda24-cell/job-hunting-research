@@ -23,3 +23,7 @@
 - **公式ホームページ：未特定**
 - 該当求人：https://next.rikunabi.com/viewjob/jk31d4619912b666ca/
 - 同募集：https://www.hatalike.jp/viewjob/38b4edd239e925b0/
+
+
+## 2026-11-11 募集状況の追加確認
+岡崎市羽根町HPイラスト求人は2026-11-11媒体掲載確認。WebクリエイターとWebデザイナーの類似求人もあり。 https://next.rikunabi.com/viewjob/jk31d4619912b666ca/
