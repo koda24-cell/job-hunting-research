@@ -20,3 +20,9 @@
 - 公式求人：https://en-gage.net/freestyles/
 - **ハローワークプランナー**：https://www.hellowork.mhlw.go.jp/kensaku/GECA110020.do?action=dispDetailBtn&fullPart=1&iNFTeikyoRiyoDtiID=&jgshNo=Bial%2BCkAkiYRK5kYnCXeGw%3D%3D&kjKbn=1&kjNo=2302071123861&ksNo=&newArrived=&screenId=GECA110020&tatZngy=1
 - 公式ゲームUI：https://hrmos.co/pages/freestyle/jobs/0000020
+
+
+## 2026-11-11 公式別求人再確認
+- 公式ゲームUIデザイナー https://hrmos.co/pages/freestyle/jobs/0000020 は掲載。**月給30万円〜、固定残業30時間56,963円〜を含む**。試用期間中は契約社員。
+- 名古屋市中区錦2-8-24、土日祝休み・年休120日以上。ゲームプランナー・ゲームデザイナー職とは別枠
+- ブラウザRPG開発のUI設計・素材制作・GitHubでの制作進行記録をポートフォリオに整理できれば検討材料。ただし公式UI求人の必須要件は応募前に全文確認
