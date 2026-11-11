@@ -15,3 +15,7 @@
 | [株式会社Prime Lux](companies/prime-lux.md) | 動画 / 3DCG・VR / Web | 正社員 | 月20万〜58万円（適用条件要確認） | 面接検討中 |
 
 詳細は各企業ページを参照。未確認の条件は確定情報として扱わないでください。
+
+| [株式会社高橋組｜一般事務](companies/takahashigumi-office.md) | 一般事務 | 正社員 | 月20万〜25万円（公式は19万円〜） | 未判断 |
+| [株式会社マイナビワークス｜一般事務](companies/mynavi-works.md) | 一般事務 | 正社員 | 月18.8万円程度 | 見送り |
+| [UUUM株式会社｜イラストデザイナー](companies/uuum-illustration-designer.md) | イラスト / デザイン | 正社員 | 月33.3万円〜 | 応募条件確認中 |
