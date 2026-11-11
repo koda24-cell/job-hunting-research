@@ -34,3 +34,10 @@
 - **公式HP：https://www.happyelements.co.jp/**
 - **公式採用：https://recruitment.happyelements.co.jp/recruit/entry**
 - **公式該当求人：https://recruitment.happyelements.co.jp/recruit/entry/yhpuei_6d3ks**
+
+
+## 2026-11-11 公式FAQ追加確認
+- 公式FAQ https://recruitment.happyelements.co.jp/recruit/faq は**「リモート勤務での募集は行っていない」**と明記。フルリモートを期待した応募は不可
+- イラストレーター職は**学歴不問**。一方、キャラクター職は**絵合わせの実務経験2年以上**が必須。学歴不問と実務不要を混同しない
+- 同職種の再応募は不採用から6か月以上、別職種なら6か月未満でも可能。公式FAQによる
+- 公式採用一覧に背景イラスト、アニメーション、学生アルバイト等の別枠あり。ただし学生アルバイトは卒業済みなら対象資格要確認
