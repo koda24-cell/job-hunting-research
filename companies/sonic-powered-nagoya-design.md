@@ -65,3 +65,30 @@
 - 2D契約求人：https://xn--pckua2a7gp15o89zb.com/jbi/2b2dca259fac33091653843cb6306078
 - 3D求人：https://www.r-agent.com/company/45486/
 - engage会社概要：https://en-gage.net/sonicpowered/
+
+
+## 2026-11-11 Ｒｅ就活との照合・追加求人情報
+
+- Ｒｅ就活の企業別検索で**ソニックパワードの個別求人を確認できていない**。したがって同社を「Ｒｅ就活に掲載中」とは扱わない。
+- Ｒｅ就活の愛知デザイナー職検索：https://re-katsu.jp/career/search/serv-area/aichi/creative-desiner/
+- Ｒｅ就活の愛知クリエイティブ系検索：https://re-katsu.jp/career/search/serv-area/aichi/creative/
+- Ｒｅ就活で確認ができないことは募集終了を意味しない。**同社の公式直接募集** https://www.sonicpowered.co.jp/_idx-recruit/stars/SP16-3.html を優先する。
+
+### 別媒体で確認できた「アシスタント」の入口
+
+- Indeed「**2DCGデザイナーアシスタント／名古屋のゲーム会社**」は**アルバイト・パート**、時給**1,195円以上**で掲載。
+- ゲーム用アイテム・アイコン素材、アバターのキャラクターアニメーション、UI/UX、PV動画編集、広告DTPの制作補助。
+- 必須Photoshop、歓迎After Effects・Illustrator、デザイン職はポートフォリオ提出必須と掲載。
+- これは**正社員希望の第一候補ではない**が、実務未経験者が企業の2D制作に入る別ルートとして検討できる。
+- 求人：https://jp.indeed.com/viewjob?jk=e3b24f2684aa5cac
+
+### 3D職の現行媒体募集との違い
+
+- dodaの「3DCGデザイナー」掲載期間**2026-11-02〜2027-01-31**。Mayaを用いたゲームデザイン経験**1年以上必須**、キャラ・背景・アイテム・モーション制作。
+- こちらは公式の幅広い2Dデザイン**正社員**募集とは別の採用枠。雇用区分・研修・給与を混同しない。
+- 求人：https://doda.jp/DodaFront/View/JobSearchDetail/j_jid__3016209779/
+
+### Ｒｅ就活も活用する際の確認事項
+
+- 同じ社名・職種が媒体に出ても、公式募集・Ｒｅ就活・dodaで**雇用形態（正社員／契約社員／アルバイト）**、給与、必須スキル、掲載期間をそれぞれ記録。
+- Ｒｅ就活に掲載されていなければ「今回の検索では未確認」。求人が存在しないと断定しない。
