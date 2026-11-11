@@ -24,3 +24,7 @@
 - 一枚絵求人：https://jp.indeed.com/q-%E3%82%A4%E3%83%A9%E3%82%B9%E3%83%88-l-%E6%9D%B1%E4%BA%AC%E9%83%BD-%E4%B8%96%E7%94%B0%E8%B0%B7%E5%8C%BA-%E6%B1%A0%E5%B0%BB%E5%A4%A7%E6%A9%8B%E9%A7%85-%E6%B1%82%E4%BA%BA.html
 - 一枚絵（紹介会社）：https://www.workport.co.jp/globalpartners/details/710090322/407806353/
 - **別職種の原画求人**：https://jp.indeed.com/viewjob?jk=2886c273d5de6727
+
+
+## 2026-11-11 求人の追加確認
+公式中途採用一覧で『イラストレーター／一枚絵／東京』と『原画』『彩色』『背景』『モンスター・エネミー』など複数職種を2026-11-11に確認。公式 https://recruit.cygames.co.jp/career/ 。求人の要件は職種ごとに別。
