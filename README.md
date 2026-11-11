@@ -9,6 +9,7 @@
 | 面接検討中 | [Prime Lux｜動画編集](companies/prime-lux.md) | 動画・3DCG・Web | 正社員 | 月20万〜58万円 | 研修中の実務・配属と給与条件が不明確 |
 | 保留（優先度低） | [UUUM｜イラストデザイナー](companies/uuum-illustration-designer.md) | イラスト・グッズデザイン | 正社員 | 月33.3万円〜 | 印刷データと社外発注・ディレクション業務の比重 |
 | 未判断 | [高橋組｜一般事務](companies/takahashigumi-office.md) | 一般事務 | 正社員 | 月20万〜25万円／公式は19万円〜 | Word・Excel、安全書類・請求書作成、土日休み |
+| 未判断 | [株式会社bloom｜VTuberアバター3Dモデリング](companies/bloom-vtuber-3d.md) | 3DCG・VR / VTuber | 正社員 | 月23万〜30万円（試用期は別額） | 岡崎市版の詳細・雇用主・研修中の業務を要確認 |
 | 未判断 | [Echo Lab｜イラストレーター](companies/echo-lab-illustrator.md) | イラスト / MV / VTuber | 正社員 | 月22.6万〜28万円 | 長期研修・会社規模・制作配属を要確認 |
 | 見送り | [マイナビワークス｜一般事務](companies/mynavi-works.md) | 一般事務 | 正社員（配属型） | 月18.8万円程度 | 手取り見込みでは生活費が厳しい |
 | 見送り | [G-gen｜Google Cloud専任トレーナー](companies/g-gen-cloud-trainer.md) | IT・クラウド教育 | 正社員 | 年収500万〜750万円 | クラウド関連の業務経験・専門知識とのミスマッチ |
