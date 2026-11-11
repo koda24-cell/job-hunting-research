@@ -26,3 +26,7 @@
 - 会社概要：https://teiso-group.com/about.html
 - 別の公式ドメイン：https://teiso.jp/
 - 該当求人：https://jp.indeed.com/viewjob?jk=da4e46faf099569f
+
+
+## 2026-11-11 求人の追加確認
+Indeedで東中野のイラストレーター月25〜34万円を2026-11-11に確認。同社別求人には『デザイナーアシスタント』月25〜28万円、『アニメグッズ等のグラフィックデザイナー』月25〜28万円も掲載。 https://jp.indeed.com/q-%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BEteiso-group-%E6%B1%82%E4%BA%BA.html 。公式採用での同一求人は未確認。
