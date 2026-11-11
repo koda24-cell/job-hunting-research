@@ -134,3 +134,7 @@ VTuber・eスポーツ関連事業。公式サイトは確認できる。会社�
 - **対象求人（リクナビNEXT）**：https://next.rikunabi.com/viewjob/jka6b706d2185d5704/
 - **対象求人（はたらいく）**：https://www.hatalike.jp/viewjob/e7259e17ec1a21fc/
 - Indeedの近隣求人一覧：https://jp.indeed.com/q-regrowth-l-%E6%84%9B%E7%9F%A5%E7%9C%8C-%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82-%E6%9D%B1%E5%8C%BA-%E6%9D%B1%E6%A1%9C-%E6%B1%82%E4%BA%BA.html
+
+## 2026-11-11 現行求人の再確認
+- 名古屋東区東桜の**VTuberコンテンツクリエイター（キャラデザ・グッズ制作）月25万円以上正社員**をIndeedで掲載確認。 https://jp.indeed.com/q-regrowth-l-%E6%84%9B%E7%9F%A5%E7%9C%8C-%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82-%E6%9D%B1%E5%8C%BA-%E6%9D%B1%E6%A1%9C-%E6%B1%82%E4%BA%BA.html
+- 以前の求人にある研修12か月月21万円〜が対象個別求人にどう適用するかを必ず確認する。
