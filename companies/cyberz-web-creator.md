@@ -40,3 +40,7 @@ Webデザイン、Photoshop/Illustrator、Webサイト、バナー、HTML/CSS等
 - 関連求人・採用情報：https://doda.jp/DodaFront/View/JobSearchDetail/j_jid__3014597826/-tab__jd/
 
 ※求人媒体・公式会社情報・未確認事項を混同せず記載。リンクは公開後変更されることがある。
+
+
+## 2026-11-11 募集状況の追加確認
+2026-11-11 IndeedでWEBクリエイター月30万円以上フルリモート表記を確認。研修後の配属先条件は未確認。 https://jp.indeed.com/q-%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE-cyberz-%E6%B1%82%E4%BA%BA.html
