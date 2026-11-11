@@ -104,3 +104,9 @@
 - リクルートエージェント詳細：https://www.r-agent.com/viewjob/jk6d1bc7208f0318e8/
 - 制作内容と必須条件：https://www.aegis-japan.co.jp/job/177406/
 - 応募作品条件：https://next.rikunabi.com/job_search/oc-design/omc-1129/osc-10381/emp-permanent/
+
+## 2026-11-11 公式採用・代替応募先の精査
+- 公式採用サイト：https://recruit.uuum.co.jp/ 。**公式P2Cイラストレーター中途職の現在の個別求人ページは特定できず**。紹介求人に掲載が残っていても、応募可能かは要確認。
+- **P2C Studio公式**：https://p2cstudio.com/recruit/ 。グッズ・ライセンス・EC事業内容は確認できるが、当該職の現行募集確定とは別。
+- **UUUM公式お問い合わせ**：https://www.uuum.co.jp/inquiry に「クリエイター募集（イラストレーターなど）」の窓口がある。これは**正社員P2Cイラストレーターへの応募と同じではない**が、会社と直接つながる別ルートとして確認できた。
+- 公式会社情報：https://www.uuum.co.jp/about-company 。公式採用で現在の該当職の取り扱いを先に確認し、求人媒体の年収・契約内容を確かめたい。
