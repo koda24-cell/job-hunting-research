@@ -19,3 +19,5 @@
 | [株式会社高橋組｜一般事務](companies/takahashigumi-office.md) | 一般事務 | 正社員 | 月20万〜25万円（公式は19万円〜） | 未判断 |
 | [株式会社マイナビワークス｜一般事務](companies/mynavi-works.md) | 一般事務 | 正社員 | 月18.8万円程度 | 見送り |
 | [UUUM株式会社｜イラストデザイナー](companies/uuum-illustration-designer.md) | イラスト / デザイン | 正社員 | 月33.3万円〜 | 応募条件確認中 |
+
+| [株式会社G-gen｜Google Cloud専任トレーナー](companies/g-gen-cloud-trainer.md) | IT・クラウド / 教育 | 正社員 | 年収500万〜750万円 | 未判断 |
