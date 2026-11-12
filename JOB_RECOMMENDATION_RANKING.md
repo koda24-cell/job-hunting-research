@@ -1,6 +1,6 @@
-# 求人のおすすめランク別ナビ｜全92企業調査ファイル
+# 求人のおすすめランク別ナビ｜全94企業調査ファイル
 
-> 更新：2026-11-12（spriteとブラザー印刷の詳細確認／ブラザー印刷をAへ移動／Creator's Xは除外を維持）。**これは個人の希望に対する応募優先度**であり、企業の信用格付け・ブラック企業判定ではありません。企業でのイラスト実務経験が必須とは限らない求人を優先し、個人制作約5年は企業勤務の実務年数と区別。正社員・直接の制作業務・勤務地・求人の一次情報を重視しています。
+> 更新：2026-11-12（グッズ2社追加／広告系3社再評価／Creator's X除外維持）。**これは個人の希望に対する応募優先度**であり、企業の信用格付け・ブラック企業判定ではありません。企業でのイラスト実務経験が必須とは限らない求人を優先し、個人制作約5年は企業勤務の実務年数と区別。正社員・直接の制作業務・勤務地・求人の一次情報を重視しています。
 
 ## このページの使い方
 
@@ -10,17 +10,17 @@
 - S/Aでも「応募受付中」「正社員確約」を保証しません。各社の**公式応募ページ、給与内訳、試用時の雇用区分、通勤・移住の条件**を応募直前に再確認してください。
 - Cは「危険会社」という意味ではなく、現時点で職種・雇用主・配属等の情報が不足している段階です。
 - Dは希望する**イラスト・ゲーム・グラフィック職**からの距離で判断。事務職などの安定性・給与を否定しません。
-- 本ページは**既存92ファイルの整理**。各社の採用受付状態を本日新たに全件確認したものではありません。媒体を横断した80枠などは同じ会社の重複があるため、企業資料とは別の一覧に残しています。
+- 本ページは**既存94ファイルの整理**。各社の採用受付状態を本日新たに全件確認したものではありません。媒体を横断した80枠などは同じ会社の重複があるため、企業資料とは別の一覧に残しています。
 - 本人が既に指定した「見送り」「面接検討中」といった応募ステータスは**おすすめ度とは別**です。README記載の判断を上書きしません。
 
 ## ランク一覧
 
 | ランク | ファイル数 | 判断軸 |
 |---|---:|---|
-| **S** | 7 | 最優先：希望する実制作に近い。応募条件・勤務地・正社員枠を確認して動きたい |
-| **A** | 22 | 有力：制作職として魅力あり。ただし経験条件・雇用形態・勤務地の課題がある |
-| **B** | 20 | 条件付き：経験年数、契約社員開始、隣接制作、職務範囲などの壁がある |
-| **C** | 25 | 調査・比較待ち：研修中の別業務、制作配属、会社情報、給与条件の不明点が大きい |
+| **S** | 8 | 最優先：希望する実制作に近い。応募条件・勤務地・正社員枠を確認して動きたい |
+| **A** | 20 | 有力：制作職として魅力あり。ただし経験条件・雇用形態・勤務地の課題がある |
+| **B** | 22 | 条件付き：経験年数、契約社員開始、隣接制作、職務範囲などの壁がある |
+| **C** | 26 | 調査・比較待ち：研修中の別業務、制作配属、会社情報、給与条件の不明点が大きい |
 | **D** | 17 | 希望職種との距離が大きい：事務・QA・講師・非制作職など。生活・安定重視の別軸では再評価可 |
 
 | **除外** | 1 | 本人が応募資格を満たさないと確認したためおすすめから除外 |
@@ -39,6 +39,8 @@
 | sprite｜東京｜ゲーム原画／作品10点・PSD必須 | [詳細を開く](companies/sprite-game-illustrator.md) |
 | にじげん刈谷｜刈谷｜**福祉施設のイラスト講師・制作支援**／正社員月23.5万円〜・固定残業10h／**ゲーム原画職ではない** | [詳細を開く](companies/nijigen-kariya-illustration-support.md) |
 
+| ジェイズプランニング｜名古屋天白｜**未経験正社員・キャラクターグッズデザイン**／月24〜26万円 | [詳細を開く](companies/js-planning-character-goods-nagoya.md) |
+
 ## A 有力
 
 有力：制作職として魅力あり。ただし経験条件・雇用形態・勤務地の課題がある。
@@ -53,9 +55,6 @@
 | dropseed illustrator | [詳細を開く](companies/dropseed-illustrator.md) |
 | exdesign illustrator sapporo | [詳細を開く](companies/exdesign-illustrator-sapporo.md) |
 | semedia illustration nagoya | [詳細を開く](companies/semedia-illustration-nagoya.md) |
-| アクシスビジョン｜名古屋｜広告制作／商材・残業条件確認 | [詳細を開く](companies/axis-vision-nagoya-ad-designer.md) |
-| フリースタイルエンターテイメント｜名古屋｜広告・販促／実務2年 | [詳細を開く](companies/freestyle-entertainment-graphic.md) |
-| j line design nagoya | [詳細を開く](companies/j-line-design-nagoya.md) |
 | プリ・テック｜西尾｜印刷グラフィック・Web | [詳細を開く](companies/pritech-nishio-creative.md) |
 | エムアイシーグループ｜西尾｜企画制作／経験者のみ | [詳細を開く](companies/mic-group-nishio-design.md) |
 | accea sakae dtp | [詳細を開く](companies/accea-sakae-dtp.md) |
@@ -69,6 +68,8 @@
 | グランドデザイン｜名古屋｜ゲーム原画・背景／未経験可・**採用一覧は募集停止（要問い合わせ）** | [詳細を開く](companies/grand-design-illustrator-nagoya.md) |
 
 | ブラザー印刷｜岡崎｜グラフィック企画・制作／経験不問・**賞与前年実績なし、残業月20h、年休115日** | [詳細を開く](companies/brother-print-okazaki-graphic.md) |
+
+| 丸眞｜名古屋守山｜**IPキャラクタータオル・雑貨・商品図案**／正社員・年休127日 | [詳細を開く](companies/marushin-character-goods-nagoya.md) |
 
 ## B 条件付き
 
@@ -96,6 +97,9 @@
 | ray web designer | [詳細を開く](companies/ray-web-designer.md) |
 | loco vtuber shibuya | [詳細を開く](companies/loco-vtuber-shibuya.md) |
 | love know vtuber osaka | [詳細を開く](companies/love-know-vtuber-osaka.md) |
+
+| フリースタイルエンターテイメント｜名古屋｜広告・グラフィック／実務2年以上相当＋入稿経験 | [詳細を開く](companies/freestyle-entertainment-graphic.md) |
+| アクシスビジョン｜名古屋｜Web・広告・販促／デザイン実務3年以上か同等技術 | [詳細を開く](companies/axis-vision-nagoya-ad-designer.md) |
 
 ## C 調査待ち
 
@@ -129,6 +133,8 @@
 | ts solution nishio web | [詳細を開く](companies/ts-solution-nishio-web.md) |
 | Prime Lux｜動画・3DCG／本人の面接検討を維持 | [詳細を開く](companies/prime-lux.md) |
 
+| J-line｜名古屋｜Web・資料デザイン／制作部署・研修配属の実態確認 | [詳細を開く](companies/j-line-design-nagoya.md) |
+
 ## D 別軸
 
 希望職種との距離が大きい：事務・QA・講師・非制作職など。生活・安定重視の別軸では再評価可。
@@ -154,6 +160,9 @@
 | hitotech aromastone nishio | [詳細を開く](companies/hitotech-aromastone-nishio.md) |
 
 ## 詳細な応募判断の比較
+
+- [グッズ・広告・DTPの7社徹底比較（アクセア重視）](JOB_SEARCH_DESIGN_GOODS_DECISION_2026-11-12.md)
+- [サンタ／C-Garden／ドロップシード／エクスデザイン／セメディアの5社比較](JOB_SEARCH_FIVE_ILLUSTRATION_DECISION_2026-11-12.md)
 
 - [spriteとブラザー印刷の最新比較・Creator's X除外理由](JOB_SEARCH_SPRITE_BROTHER_DECISION_2026-11-12.md)
 
