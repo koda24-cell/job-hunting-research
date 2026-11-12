@@ -37,7 +37,7 @@
 | インフィニブレイン｜大阪・東京｜ゲーム原画／未経験可 | [詳細を開く](companies/infini-brain-illustrator.md) |
 | デジタルギア｜東京｜キャラ・背景の商用作画 | [詳細を開く](companies/digitalgear-illustrator-graphic.md) |
 | sprite｜東京｜ゲーム原画／作品10点・PSD必須 | [詳細を開く](companies/sprite-game-illustrator.md) |
-| にじげん刈谷｜刈谷｜イラスト制作支援／教員資格活用 | [詳細を開く](companies/nijigen-kariya-illustration-support.md) |
+| にじげん刈谷｜刈谷｜**福祉施設のイラスト講師・制作支援**／正社員月23.5万円〜・固定残業10h／**ゲーム原画職ではない** | [詳細を開く](companies/nijigen-kariya-illustration-support.md) |
 
 ## A 有力
 
