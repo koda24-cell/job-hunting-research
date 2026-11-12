@@ -24,3 +24,9 @@
 - **公式原画求人**：https://herp.careers/v1/creatorsx24/xxLL1VzNOOAj
 - 公式同求人：https://herp.careers/careers/companies/creatorsx24/jobs/xxLL1VzNOOAj
 - Indeed：https://jp.indeed.com/viewjob?jk=b9863ae0659658b5
+
+
+## 2026-11-12 本人判断：応募対象外
+
+**本人がこの求人の応募資格を満たさないと確認。求人の推薦ランクから除外済み。**
+既存の新卒・第二新卒要件への一般的な可能性の説明は、この本人判断より優先しない。応募資格が変わる等の新情報がない限り、再推薦しない。調査資料は履歴として保管する。
