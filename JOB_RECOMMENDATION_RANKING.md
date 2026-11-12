@@ -1,6 +1,6 @@
 # 求人のおすすめランク別ナビ｜全92企業調査ファイル
 
-> 更新：2026-11-12（Creator's Xを応募資格不一致で除外／グランドデザイン受付状態更新）。**これは個人の希望に対する応募優先度**であり、企業の信用格付け・ブラック企業判定ではありません。企業でのイラスト実務経験が必須とは限らない求人を優先し、個人制作約5年は企業勤務の実務年数と区別。正社員・直接の制作業務・勤務地・求人の一次情報を重視しています。
+> 更新：2026-11-12（spriteとブラザー印刷の詳細確認／ブラザー印刷をAへ移動／Creator's Xは除外を維持）。**これは個人の希望に対する応募優先度**であり、企業の信用格付け・ブラック企業判定ではありません。企業でのイラスト実務経験が必須とは限らない求人を優先し、個人制作約5年は企業勤務の実務年数と区別。正社員・直接の制作業務・勤務地・求人の一次情報を重視しています。
 
 ## このページの使い方
 
@@ -17,8 +17,8 @@
 
 | ランク | ファイル数 | 判断軸 |
 |---|---:|---|
-| **S** | 8 | 最優先：希望する実制作に近い。応募条件・勤務地・正社員枠を確認して動きたい |
-| **A** | 21 | 有力：制作職として魅力あり。ただし経験条件・雇用形態・勤務地の課題がある |
+| **S** | 7 | 最優先：希望する実制作に近い。応募条件・勤務地・正社員枠を確認して動きたい |
+| **A** | 22 | 有力：制作職として魅力あり。ただし経験条件・雇用形態・勤務地の課題がある |
 | **B** | 20 | 条件付き：経験年数、契約社員開始、隣接制作、職務範囲などの壁がある |
 | **C** | 25 | 調査・比較待ち：研修中の別業務、制作配属、会社情報、給与条件の不明点が大きい |
 | **D** | 17 | 希望職種との距離が大きい：事務・QA・講師・非制作職など。生活・安定重視の別軸では再評価可 |
@@ -37,7 +37,6 @@
 | インフィニブレイン｜大阪・東京｜ゲーム原画／未経験可 | [詳細を開く](companies/infini-brain-illustrator.md) |
 | デジタルギア｜東京｜キャラ・背景の商用作画 | [詳細を開く](companies/digitalgear-illustrator-graphic.md) |
 | sprite｜東京｜ゲーム原画／作品10点・PSD必須 | [詳細を開く](companies/sprite-game-illustrator.md) |
-| ブラザー印刷｜岡崎｜広告グラフィック／実務不問 | [詳細を開く](companies/brother-print-okazaki-graphic.md) |
 | にじげん刈谷｜刈谷｜イラスト制作支援／教員資格活用 | [詳細を開く](companies/nijigen-kariya-illustration-support.md) |
 
 ## A 有力
@@ -68,6 +67,8 @@
 | uuum illustration designer | [詳細を開く](companies/uuum-illustration-designer.md) |
 
 | グランドデザイン｜名古屋｜ゲーム原画・背景／未経験可・**採用一覧は募集停止（要問い合わせ）** | [詳細を開く](companies/grand-design-illustrator-nagoya.md) |
+
+| ブラザー印刷｜岡崎｜グラフィック企画・制作／経験不問・**賞与前年実績なし、残業月20h、年休115日** | [詳細を開く](companies/brother-print-okazaki-graphic.md) |
 
 ## B 条件付き
 
@@ -151,6 +152,10 @@
 | wakaru dekiru apita anjo minami | [詳細を開く](companies/wakaru-dekiru-apita-anjo-minami.md) |
 | wakaru dekiru hekinan instructor | [詳細を開く](companies/wakaru-dekiru-hekinan-instructor.md) |
 | hitotech aromastone nishio | [詳細を開く](companies/hitotech-aromastone-nishio.md) |
+
+## 詳細な応募判断の比較
+
+- [spriteとブラザー印刷の最新比較・Creator's X除外理由](JOB_SEARCH_SPRITE_BROTHER_DECISION_2026-11-12.md)
 
 ## 地域・媒体から探す
 
