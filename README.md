@@ -1,19 +1,19 @@
 # 就職活動｜企業・求人調査
 
-## おすすめ順に求人を探す（全94企業資料）
+## おすすめ順に求人を探す（全97企業資料）
 
-**▶ [S〜Dランク別・全94件の企業詳細リンク一覧](JOB_RECOMMENDATION_RANKING.md)**
+**▶ [S〜Dランク別・全97件の企業詳細リンク一覧](JOB_RECOMMENDATION_RANKING.md)**
 
 | おすすめ度 | 件数 | 主な基準 |
 |---|---:|---|
-| **S 最優先** | 8 | ゲーム・イラストの実制作や、近場で経験不問の制作職 |
-| **A 有力** | 20 | 本格的な制作職だが、条件・勤務地など確認事項あり |
-| **B 条件付き** | 22 | 実務年数、契約社員、隣接職種などの壁あり |
+| **S 最優先** | 9 | ゲーム・イラストの実制作や、近場で経験不問の制作職 |
+| **A 有力** | 21 | 本格的な制作職だが、条件・勤務地など確認事項あり |
+| **B 条件付き** | 23 | 実務年数、契約社員、隣接職種などの壁あり |
 | **C 調査待ち** | 26 | 研修・配属・法人・仕事内容など未確認が多い |
 | **D 別軸** | 17 | 事務・QA等、イラスト希望とは距離がある |
 | **応募対象外** | 1 | Creator's X：本人が資格を満たさないと判断 |
 
-**[グッズ・広告系7社（アクセアを重点比較）](JOB_SEARCH_DESIGN_GOODS_DECISION_2026-11-12.md)** ／ **[イラスト制作系5社](JOB_SEARCH_FIVE_ILLUSTRATION_DECISION_2026-11-12.md)** ／ **[sprite・ブラザー印刷の詳細比較](JOB_SEARCH_SPRITE_BROTHER_DECISION_2026-11-12.md)** ／ **[東京・大阪×4つの転職サイト：80求人枠](JOB_SEARCH_FOUR_SITES_TOKYO_OSAKA_2026-11-11.md)** ／ **[愛知県の追加候補](JOB_SEARCH_AICHI_CREATIVE_ADDITIONS_2026-11-11.md)** ／ **[ビズリーチ](JOB_SEARCH_BIZREACH_2026-11-11.md)**
+**[今日11/12の求人](JOB_SEARCH_DAILY_2026-11-12.md)** ／ **[グッズ・広告系7社（アクセアを重点比較）](JOB_SEARCH_DESIGN_GOODS_DECISION_2026-11-12.md)** ／ **[イラスト制作系5社](JOB_SEARCH_FIVE_ILLUSTRATION_DECISION_2026-11-12.md)** ／ **[sprite・ブラザー印刷の詳細比較](JOB_SEARCH_SPRITE_BROTHER_DECISION_2026-11-12.md)** ／ **[東京・大阪×4つの転職サイト：80求人枠](JOB_SEARCH_FOUR_SITES_TOKYO_OSAKA_2026-11-11.md)** ／ **[愛知県の追加候補](JOB_SEARCH_AICHI_CREATIVE_ADDITIONS_2026-11-11.md)** ／ **[ビズリーチ](JOB_SEARCH_BIZREACH_2026-11-11.md)**
 
 ※ランクは**応募希望との相性**で、企業の安全性・信用度を判定するものではありません。求人受付状況は応募直前に確認。従来の「応募状況別一覧」にある本人の応募・見送り判断はそのまま残しています。
 
