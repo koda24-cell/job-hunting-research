@@ -1,5 +1,5 @@
 # 丸眞株式会社｜キャラクタータオル・雑貨・アパレル商品デザイナー（名古屋）
-確認：2026-11-12｜**暫定S〜A：実際の商品企画デザイン・正社員・名古屋勤務**
+確認：2026-11-14（公式採用URL再確認）｜**暫定S〜A：実際の商品企画デザイン・正社員・名古屋勤務**
 
 ## 公式会社・商品
 - 公式：https://marushinkk.co.jp/ ／公式職種紹介：https://marushinkk.co.jp/recruit/ ／募集要項・応募フォーム：https://marushinkk.co.jp/recruit-guidelines/
@@ -12,7 +12,7 @@
 - **公式給与は経験・前職給与を考慮して決定で金額明記なし**。リクナビNEXT・Indeedの名古屋個別求人は**月208,200円以上**（未経験でも応募できるかはIllustrator技能による）。**年249万8,400円＋賞与等**が単純な最低月給換算で、賞与確約額ではない。
 - **必須スキル：Illustrator（Mac）**、繊維商品の企画経験は歓迎。必須の企業デザイン実務年数は求人欄に見当たらない。
 - 正確な初任月給・住宅手当・平均残業・在宅・固定残業の有無・正社員の年間賞与を面接で確認。
-- 検索：https://next.rikunabi.com/job_search/area-aichi/kw/キャラクターグッズデザイナー/
+- リクナビNEXT会社求人一覧：https://next.rikunabi.com/company/1383872965/
 
 ## 実際の仕事内容
 - 取扱IPの商品企画→ライセンス元との確認→図案の描き起こしとカラー・文字組→製品デザイン→製造・生産チームとの連携。
@@ -29,4 +29,10 @@
 ## 出典
 - 公式採用：https://marushinkk.co.jp/recruit/
 - 公式募集：https://marushinkk.co.jp/recruit-guidelines/
-- リクナビNEXT：https://next.rikunabi.com/job_search/area-aichi/kw/キャラクターグッズデザイナー/
+- リクナビNEXT会社求人一覧：https://next.rikunabi.com/company/1383872965/
+
+### 2026-11-14 リンク点検
+- **正式な採用ページの到達確認**：https://marushinkk.co.jp/recruit/ （wwwなし）。`https://www.marushinkk.co.jp/recruit/` は外部Web取得でエラーとなったため掲載しない。
+- **直接応募フォーム**：https://marushinkk.co.jp/recruit-guidelines/ （到達確認）。
+- **リクナビNEXTの求人一覧**：https://next.rikunabi.com/company/1383872965/ （会社別一覧。個別求人終了後の代替）。
+- ブラウザで繋がらない際は www なしのドメインを使用。通信経路固有のエラーの可能性もあるため、www ありを恒久的な404と断定しない。
