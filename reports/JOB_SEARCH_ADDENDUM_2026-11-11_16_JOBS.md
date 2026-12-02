@@ -6,22 +6,22 @@
 ## 16求人の比較と注意
 | 企業 | 対象求人 | 広告にある給与 | 重要な違い・確認点 | 調査資料 |
 |---|---|---|---|---|
-| ZigZaGame | イラストレーター | 年俸350万〜1000万円 | 実務未経験歓迎・東京出社 | [個別詳細](companies/zigzagame-illustrator-oi.md) |
-| テクロス | 京都イラストレーター（在宅表記） | スキルによる月給 | ゲーム業界実務経験が必須、在宅の頻度未確定 | [個別詳細](companies/techcross-illustration-manager-kyoto.md) |
-| IDEAL | VTuber・VLiverイラスト | 月25万〜30万円 | 法人同定・実配属・研修条件未確認 | [個別詳細](companies/ideal-vtuber-illustration-osaka.md) |
-| KMS | 27卒イラスト部門 | 月25万円 | 既卒・第二新卒可の公式文言。卒業年要確認 | [個別詳細](companies/kms-2027-illustrator.md) |
-| SDキャリアサポート | 3DCG（リモート） | 月21万〜50万円 | 試用6か月契約社員、月20.6万〜25万円・別業務あり | [個別詳細](companies/sd-career-support-creator.md) |
-| CAST | VTuberイラスト・モデリング（東桜） | 月25万〜30万円 | 試用12か月は月21万円〜、住所表記の不一致 | [個別詳細](companies/cast-vtuber-nagoya.md) |
-| 未来教育財団 | イラスト研究生 | 月21.4万円〜 | 研究生の別求人に月19.4万円、制度確認 | [個別詳細](companies/future-education-illustrator-kariya.md) |
-| にじげん刈谷 | イラスト制作サポート | 月23.5万円〜 | 就労支援施設での指導・共同制作、実務未経験可 | [個別詳細](companies/nijigen-kariya-illustration-support.md) |
-| CAST | VTuberクリエイティブ（名駅南） | 月25万〜30万円 | 東桜求人と別の拠点・試用条件は要照合 | [個別詳細](companies/cast-vtuber-nagoya.md) |
-| SDキャリアサポート | Live2D/3D/動画編集（名駅） | 個別求人未特定 | 公式にLive2D別求人、事務・販売・接客と研修並行 | [個別詳細](companies/sd-career-support-creator.md) |
-| Creator’s X／K&Kデザイン | アニメ原画／制作進行 | 公式原画年261.63万〜400万円 | 美大卒の新卒・第二新卒枠あり。進行とは別採用 | [個別詳細](companies/creators-x-nagoya-anime.md) |
-| フリースタイル | ゲームデザイナー・プランナー | 指定月20万〜30万円／プランナー別求人月30万〜60万円 | 会社でゲーム開発経験が必要（プランナー）、UI別求人あり | [個別詳細](companies/freestyle-game-designer-nagoya.md) |
-| RiNg | VTuberイラスト（名古屋金山） | 月25万〜48万円 | 公式会社サイト未特定、制作配属確認 | [個別詳細](companies/ring-hp-illustrator-okazaki.md) |
-| シーエント | VTuber制作（金山町） | 月25万〜48万円（提示） | 同額の別会社Badass求人も存在。求人名義要再確認 | [個別詳細](companies/seient-vtuber-web-illustrator.md) |
-| シーエント | HP制作イラスト（金山） | 月24万〜38万円 | 媒体に該当求人あり、公式法人サイト未特定 | [個別詳細](companies/seient-vtuber-web-illustrator.md) |
-| ネオクラウドIT事業部 | ゲーム制作＋テスト（栄） | 月30万〜40万円 | IT全般の案件配属、同名法人の確認必要 | [個別詳細](companies/neocloud-game-test-nagoya.md) |
+| ZigZaGame | イラストレーター | 年俸350万〜1000万円 | 実務未経験歓迎・東京出社 | [個別詳細](../companies/zigzagame-illustrator-oi.md) |
+| テクロス | 京都イラストレーター（在宅表記） | スキルによる月給 | ゲーム業界実務経験が必須、在宅の頻度未確定 | [個別詳細](../companies/techcross-illustration-manager-kyoto.md) |
+| IDEAL | VTuber・VLiverイラスト | 月25万〜30万円 | 法人同定・実配属・研修条件未確認 | [個別詳細](../companies/ideal-vtuber-illustration-osaka.md) |
+| KMS | 27卒イラスト部門 | 月25万円 | 既卒・第二新卒可の公式文言。卒業年要確認 | [個別詳細](../companies/kms-2027-illustrator.md) |
+| SDキャリアサポート | 3DCG（リモート） | 月21万〜50万円 | 試用6か月契約社員、月20.6万〜25万円・別業務あり | [個別詳細](../companies/sd-career-support-creator.md) |
+| CAST | VTuberイラスト・モデリング（東桜） | 月25万〜30万円 | 試用12か月は月21万円〜、住所表記の不一致 | [個別詳細](../companies/cast-vtuber-nagoya.md) |
+| 未来教育財団 | イラスト研究生 | 月21.4万円〜 | 研究生の別求人に月19.4万円、制度確認 | [個別詳細](../companies/future-education-illustrator-kariya.md) |
+| にじげん刈谷 | イラスト制作サポート | 月23.5万円〜 | 就労支援施設での指導・共同制作、実務未経験可 | [個別詳細](../companies/nijigen-kariya-illustration-support.md) |
+| CAST | VTuberクリエイティブ（名駅南） | 月25万〜30万円 | 東桜求人と別の拠点・試用条件は要照合 | [個別詳細](../companies/cast-vtuber-nagoya.md) |
+| SDキャリアサポート | Live2D/3D/動画編集（名駅） | 個別求人未特定 | 公式にLive2D別求人、事務・販売・接客と研修並行 | [個別詳細](../companies/sd-career-support-creator.md) |
+| Creator’s X／K&Kデザイン | アニメ原画／制作進行 | 公式原画年261.63万〜400万円 | 美大卒の新卒・第二新卒枠あり。進行とは別採用 | [個別詳細](../companies/creators-x-nagoya-anime.md) |
+| フリースタイル | ゲームデザイナー・プランナー | 指定月20万〜30万円／プランナー別求人月30万〜60万円 | 会社でゲーム開発経験が必要（プランナー）、UI別求人あり | [個別詳細](../companies/freestyle-game-designer-nagoya.md) |
+| RiNg | VTuberイラスト（名古屋金山） | 月25万〜48万円 | 公式会社サイト未特定、制作配属確認 | [個別詳細](../companies/ring-hp-illustrator-okazaki.md) |
+| シーエント | VTuber制作（金山町） | 月25万〜48万円（提示） | 同額の別会社Badass求人も存在。求人名義要再確認 | [個別詳細](../companies/seient-vtuber-web-illustrator.md) |
+| シーエント | HP制作イラスト（金山） | 月24万〜38万円 | 媒体に該当求人あり、公式法人サイト未特定 | [個別詳細](../companies/seient-vtuber-web-illustrator.md) |
+| ネオクラウドIT事業部 | ゲーム制作＋テスト（栄） | 月30万〜40万円 | IT全般の案件配属、同名法人の確認必要 | [個別詳細](../companies/neocloud-game-test-nagoya.md) |
 
 ## 優先確認するべき候補
 - **ZigZaGame**：実務未経験可、実際のゲーム内イラスト制作、年俸350万〜1000万円。公式ゲーム事業と求人職種が対応、東京出社が前提。 https://zigzagame.com/ ／ https://doda.jp/DodaFront/View/JobSearchDetail/j_jid__3015420809/

@@ -4,14 +4,14 @@
 
 | 企業 | 対象職 | 広告給与 | 応募前の最重要点 | 企業調査 |
 |---|---|---|---|---|
-| ネクスト | F350 デザイン事務 | 25万〜35万円 | 請負先勤務。制作内容と正式拠点を要確認 | [詳細](companies/next-f350-design-office.md) |
-| J-line | チラシ・Webデザイン | 27万〜35万円 | 会社公式・支社は確認。研修と実制作割合を確認 | [詳細](companies/j-line-design-nagoya.md) |
-| ULTI-ME | Web系総合職 | 25万〜50万円 | 完全在宅広告と配属・人材支援事業の整合 | [詳細](companies/ulti-me-web-generalist.md) |
-| ジャパン・デジタル・ソリューションズ | Webデザイン | 21万〜25万円（指定求人） | 別求人25〜30万円。コーディング業務も | [詳細](companies/japan-digital-solutions-web.md) |
-| フリースタイルエンターテイメント | グラフィックデザイナー | 年380万〜800万円 | 公式実務2年以上または準ずる経験。40h固定残業 | [詳細](companies/freestyle-entertainment-graphic.md) |
-| FU BAR | データ入力事務 | 25万〜32万円 | 法人・就業地と給与内訳未確認 | [詳細](companies/fu-bar-nagoya-office.md) |
-| アクシスビジョン | 広告デザイナー | 28万〜40万円 | 試用26〜38万円。固定残業19〜41時間 | [詳細](companies/axis-vision-nagoya-ad-designer.md) |
-| LINX | データ入力 | 21万〜40万円 | 求人本社は群馬。名古屋の実勤務地要確認 | [詳細](companies/linx-nagoya-data-entry.md) |
+| ネクスト | F350 デザイン事務 | 25万〜35万円 | 請負先勤務。制作内容と正式拠点を要確認 | [詳細](../companies/next-f350-design-office.md) |
+| J-line | チラシ・Webデザイン | 27万〜35万円 | 会社公式・支社は確認。研修と実制作割合を確認 | [詳細](../companies/j-line-design-nagoya.md) |
+| ULTI-ME | Web系総合職 | 25万〜50万円 | 完全在宅広告と配属・人材支援事業の整合 | [詳細](../companies/ulti-me-web-generalist.md) |
+| ジャパン・デジタル・ソリューションズ | Webデザイン | 21万〜25万円（指定求人） | 別求人25〜30万円。コーディング業務も | [詳細](../companies/japan-digital-solutions-web.md) |
+| フリースタイルエンターテイメント | グラフィックデザイナー | 年380万〜800万円 | 公式実務2年以上または準ずる経験。40h固定残業 | [詳細](../companies/freestyle-entertainment-graphic.md) |
+| FU BAR | データ入力事務 | 25万〜32万円 | 法人・就業地と給与内訳未確認 | [詳細](../companies/fu-bar-nagoya-office.md) |
+| アクシスビジョン | 広告デザイナー | 28万〜40万円 | 試用26〜38万円。固定残業19〜41時間 | [詳細](../companies/axis-vision-nagoya-ad-designer.md) |
+| LINX | データ入力 | 21万〜40万円 | 求人本社は群馬。名古屋の実勤務地要確認 | [詳細](../companies/linx-nagoya-data-entry.md) |
 
 ## 今回優先したい候補
 

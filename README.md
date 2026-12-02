@@ -1,10 +1,10 @@
 # 就職活動｜企業・求人調査
 
-> **リンクが開けない場合**：外部求人は終了・移転・媒体の制限で一時的に開けないことがあります。企業の公式サイトや採用一覧を優先し、[リンク点検記録・代替先](JOB_LINK_AUDIT_2026-11-14.md)も確認してください。GitHub内の企業詳細リンク100件は2026-11-14に存在確認済み（外部求人100件のHTTP到達性を確認した意味ではありません）。
+> **リンクが開けない場合**：外部求人は終了・移転・媒体の制限で一時的に開けないことがあります。企業の公式サイトや採用一覧を優先し、[リンク点検記録・代替先](reports/JOB_LINK_AUDIT_2026-11-14.md)も確認してください。GitHub内の企業詳細リンク100件は2026-11-14に存在確認済み（外部求人100件のHTTP到達性を確認した意味ではありません）。
 
 ## おすすめ順に求人を探す（全100企業資料）
 
-**▶ [S〜Dランク別・全100件の企業詳細リンク一覧](JOB_RECOMMENDATION_RANKING.md)**
+**▶ [S〜Dランク別・全100件の企業詳細リンク一覧](reports/JOB_RECOMMENDATION_RANKING.md)**
 
 | おすすめ度 | 件数 | 主な基準 |
 |---|---:|---|
@@ -15,7 +15,7 @@
 | **D 別軸** | 17 | 事務・QA等、イラスト希望とは距離がある |
 | **応募対象外** | 1 | Creator's X：本人が資格を満たさないと判断 |
 
-**[11/14の最新確認求人](JOB_SEARCH_DAILY_2026-11-14.md)** ／ **[今日11/12の求人](JOB_SEARCH_DAILY_2026-11-12.md)** ／ **[グッズ・広告系7社（アクセアを重点比較）](JOB_SEARCH_DESIGN_GOODS_DECISION_2026-11-12.md)** ／ **[イラスト制作系5社](JOB_SEARCH_FIVE_ILLUSTRATION_DECISION_2026-11-12.md)** ／ **[sprite・ブラザー印刷の詳細比較](JOB_SEARCH_SPRITE_BROTHER_DECISION_2026-11-12.md)** ／ **[東京・大阪×4つの転職サイト：80求人枠](JOB_SEARCH_FOUR_SITES_TOKYO_OSAKA_2026-11-11.md)** ／ **[愛知県の追加候補](JOB_SEARCH_AICHI_CREATIVE_ADDITIONS_2026-11-11.md)** ／ **[ビズリーチ](JOB_SEARCH_BIZREACH_2026-11-11.md)**
+**[11/14の最新確認求人](reports/JOB_SEARCH_DAILY_2026-11-14.md)** ／ **[今日11/12の求人](reports/JOB_SEARCH_DAILY_2026-11-12.md)** ／ **[グッズ・広告系7社（アクセアを重点比較）](reports/JOB_SEARCH_DESIGN_GOODS_DECISION_2026-11-12.md)** ／ **[イラスト制作系5社](reports/JOB_SEARCH_FIVE_ILLUSTRATION_DECISION_2026-11-12.md)** ／ **[sprite・ブラザー印刷の詳細比較](reports/JOB_SEARCH_SPRITE_BROTHER_DECISION_2026-11-12.md)** ／ **[東京・大阪×4つの転職サイト：80求人枠](reports/JOB_SEARCH_FOUR_SITES_TOKYO_OSAKA_2026-11-11.md)** ／ **[愛知県の追加候補](reports/JOB_SEARCH_AICHI_CREATIVE_ADDITIONS_2026-11-11.md)** ／ **[ビズリーチ](reports/JOB_SEARCH_BIZREACH_2026-11-11.md)**
 
 ※ランクは**応募希望との相性**で、企業の安全性・信用度を判定するものではありません。求人受付状況は応募直前に確認。従来の「応募状況別一覧」にある本人の応募・見送り判断はそのまま残しています。
 

@@ -45,9 +45,9 @@
 3. **アニメ原画のCreator's X** → 本人が応募資格を満たさないため候補から外す。記録のみ保管
 
 ## 個別にさらに詳しく
-- [sprite：企業・作品・応募・給与の詳細](companies/sprite-game-illustrator.md)
-- [ブラザー印刷：会社・残業・給与・選考の詳細](companies/brother-print-okazaki-graphic.md)
-- [Creator's X：本人判断により応募対象外](companies/creators-x-nagoya-anime.md)
+- [sprite：企業・作品・応募・給与の詳細](../companies/sprite-game-illustrator.md)
+- [ブラザー印刷：会社・残業・給与・選考の詳細](../companies/brother-print-okazaki-graphic.md)
+- [Creator's X：本人判断により応募対象外](../companies/creators-x-nagoya-anime.md)
 - [全企業のおすすめランク別一覧](JOB_RECOMMENDATION_RANKING.md)
 
 ## 一次情報

@@ -45,7 +45,7 @@
 - **公式デザイン職直接応募**：https://www.sonicpowered.co.jp/_idx-recruit/stars/SP16-3.html
 - **別媒体の2DCGアシスタント（アルバイト）**：https://jp.indeed.com/viewjob?jk=e3b24f2684aa5cac
 - **doda3DCG（Maya経験1年以上）**：https://doda.jp/DodaFront/View/JobSearchDetail/j_jid__3016209779/
-- [既存のソニックパワード調査](companies/sonic-powered-nagoya-design.md)
+- [既存のソニックパワード調査](../companies/sonic-powered-nagoya-design.md)
 
 ## 今後の求人登録時のルール
 

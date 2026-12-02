@@ -5,14 +5,14 @@
 
 | 企業 | 勤務地 | 雇用・未経験 | 広告・公式の給与 | 確認状況・注意 | 詳細 |
 |---|---|---|---|---|---|
-| インフィニブレイン | 大阪・東京 | 正社員／未経験歓迎 | 月21万円〜、試用3か月同条件 | 公式個別求人 | [個別資料](companies/infini-brain-illustrator.md) |
-| エクスデザイン | 札幌 | 新卒・第二新卒／未経験 | 月20万円〜、**最初6か月契約社員** | 公式個別求人 | [個別資料](companies/exdesign-illustrator-sapporo.md) |
-| セメディア | 名古屋市昭和区 | 未経験・正社員 | 月21〜25万円、試用2か月同条件 | engage求人・法人公式未特定 | [個別資料](companies/semedia-illustration-nagoya.md) |
-| ドロップシード | 東京 | 正社員・契約社員等 | 年250〜300万円（未経験者モデル）、みなし残業40h | 公式職種募集 | [個別資料](companies/dropseed-illustrator.md) |
-| 合同会社YAT | 全国フルリモート | 未経験・正社員 | 月26〜36万円、2027-01-03掲載終了予定 | doda求人・法人公式未特定 | [個別資料](companies/yat-illustrator-remote.md) |
-| SOLARIS | 東京 | 未経験・正社員 | 通常月25万円〜、研修月23万円 | マイナビ・最初にセールス業務 | [個別資料](companies/solaris-illustrator-2026.md) |
-| サンタエンタテイメント | 東京・池袋 | 未経験・正社員 | 月21〜25万円、3か月研修と実案件 | 企業運営採用サイト | [個別資料](companies/santa-entertainment-illustrator.md) |
-| グランドデザイン | 名古屋市大須 | 未経験・第二新卒可 | 中途月22万円〜、正社員または契約社員 | 公式個別求人 | [個別資料](companies/grand-design-illustrator-nagoya.md) |
+| インフィニブレイン | 大阪・東京 | 正社員／未経験歓迎 | 月21万円〜、試用3か月同条件 | 公式個別求人 | [個別資料](../companies/infini-brain-illustrator.md) |
+| エクスデザイン | 札幌 | 新卒・第二新卒／未経験 | 月20万円〜、**最初6か月契約社員** | 公式個別求人 | [個別資料](../companies/exdesign-illustrator-sapporo.md) |
+| セメディア | 名古屋市昭和区 | 未経験・正社員 | 月21〜25万円、試用2か月同条件 | engage求人・法人公式未特定 | [個別資料](../companies/semedia-illustration-nagoya.md) |
+| ドロップシード | 東京 | 正社員・契約社員等 | 年250〜300万円（未経験者モデル）、みなし残業40h | 公式職種募集 | [個別資料](../companies/dropseed-illustrator.md) |
+| 合同会社YAT | 全国フルリモート | 未経験・正社員 | 月26〜36万円、2027-01-03掲載終了予定 | doda求人・法人公式未特定 | [個別資料](../companies/yat-illustrator-remote.md) |
+| SOLARIS | 東京 | 未経験・正社員 | 通常月25万円〜、研修月23万円 | マイナビ・最初にセールス業務 | [個別資料](../companies/solaris-illustrator-2026.md) |
+| サンタエンタテイメント | 東京・池袋 | 未経験・正社員 | 月21〜25万円、3か月研修と実案件 | 企業運営採用サイト | [個別資料](../companies/santa-entertainment-illustrator.md) |
+| グランドデザイン | 名古屋市大須 | 未経験・第二新卒可 | 中途月22万円〜、正社員または契約社員 | 公式個別求人 | [個別資料](../companies/grand-design-illustrator-nagoya.md) |
 
 ## 特に優先度が高い
 1. **インフィニブレイン**：公式採用に正社員イラストレーター、未経験歓迎、試用3か月同給与。入社初期からグラフィック制作する職種の説明。https://www.infini-brain.co.jp/recruit_il.php
@@ -31,6 +31,6 @@
 
 ## 関連する旧ファイル
 - [全58件時点の応募判断台帳](JOB_SEARCH_DECISION_AUDIT_2026-11-11.md)
-- [企業資料一覧](companies/)
+- [企業資料一覧](../companies/)
 
 ※この文書は追加8件の差分。既存58件から現在までの求人採用枠を全て再調査したという意味ではない。
