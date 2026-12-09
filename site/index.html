@@ -185,7 +185,7 @@ const keys=fields.map(x=>x[0]);
 function cleanRow(r){if(!r||typeof r!=='object'||!Number.isInteger(r.id)||r.id<1||!safeText(r.name,200).trim())throw Error('企業データが不正です');const o={id:r.id,name:safeText(r.name,200),employment:safeText(r.employment,100)||'その他・不明',monthly:allowedNum(r.monthly,0,1000),days:allowedNum(r.days,0,366),tags:Array.isArray(r.tags)?r.tags.filter(v=>tags.includes(v)):[],regions:Array.isArray(r.regions)?r.regions.filter(v=>regions.includes(v)):[]};for(const k of keys)o[k]=safeText(r[k])||'未確認';if(!o.tags.length)o.tags=['その他・未特定'];if(!o.regions.length)o.regions=['その他・未確定'];return o}
 function cleanState(x){x=x&&typeof x==='object'&&!Array.isArray(x)?x:{};return {rating:cleanRating(x.rating),decision:['候補','見送り','未判断'].includes(x.decision)?x.decision:'未判断',progress:progresses.includes(x.progress)?x.progress:'未応募',reasons:Array.isArray(x.reasons)?[...new Set(x.reasons.filter(v=>reasons.includes(v)))]:[],memo:safeText(x.memo),reasonDetail:safeText(x.reasonDetail),highlights:cleanHighlights(x.highlights),address:safeText(x.address,500),due:/^\d{4}-\d\d-\d\d$/.test(x.due||'')?x.due:'',appliedDate:/^\d{4}-\d\d-\d\d$/.test(x.appliedDate||'')?x.appliedDate:'',legacy:safeText(x.legacy,500)}}
 const controlIds=['q','scope','rating','tag','region','progress','reason','salary','days','employment','sort','hideRejected','hideApplied','onlyFresh','onlyOpen'];
-let data=seed.map(cleanRow),state=copy(initialState),savedSearches=[],tab='all',selected=data[0]?.id??null,comparing=new Set(),visible=new Set(["job","address","salary","benefits","hours","requirements","work","notes","annualDays","personalNotes","employment"]);
+let data=seed.map(cleanRow),state=copy(initialState),savedSearches=[],tab='all',selected=data[0]?.id??null,comparing=new Set(),visible=new Set(["job","address","salary","benefits","hours","requirements","work","notes","personalNotes","employment"]);
 let heldRows=new Map(),decisionHistory=[];
 const validDecisions=['未判断','候補','見送り'];
 for(const [id,v] of Object.entries(state))state[id]=cleanState(v);
@@ -219,7 +219,7 @@ function payload(){return {version:2,data,state,savedSearches,decisionHistory,ex
 function persist(){try{localStorage.setItem(key,JSON.stringify(payload()));$('storage').textContent='端末に保存済み（共有・送信なし）';return true}catch(e){$('storage').textContent='端末への保存に失敗しました。バックアップを出力してください。';return false}}
 function option(p,v,t=v){const o=el('option','',t);o.value=v;p.append(o)}
 for(const [id,vals] of [['rating',ratings],['tag',tags],['region',regions],['progress',progresses],['reason',reasons]])for(const v of vals)option($(id),v);
-const extraFields=[['annualDays','年間休日'],['progress','選考状況'],['decision','候補・見送り'],['due','次の予定'],['memo','本人メモ'],['reasons','見送り理由'],['employment','雇用形態']];
+const extraFields=[['progress','選考状況'],['decision','候補・見送り'],['due','次の予定'],['memo','本人メモ'],['reasons','見送り理由'],['employment','雇用形態']];
 const allFields=[fields[0],['personalNotes','メモ・見送り理由'],...fields.slice(1),...extraFields.filter(([k])=>k!=='memo'&&k!=='reasons')];
 
 // Derived display only: never overwrites locally stored salary, decisions, or notes.
