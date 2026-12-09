@@ -106,7 +106,15 @@ body[data-marker-mode="erase"] mark.job-highlight{cursor:pointer;outline:1px das
 #list .cell-open[role="button"]{cursor:pointer}
 body[data-marker-mode="mark"] #list .cell-open[role="button"],body[data-marker-mode="erase"] #list .cell-open[role="button"]{cursor:text}
 .company-links{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 8px}.company-links a,.company-links span{font-size:11px;line-height:1.45;padding:3px 6px;border-radius:4px;border:1px solid var(--line);white-space:normal}.company-links a{color:#2359a6;text-decoration:underline;background:#f4f8ff}.company-links .unverified-link{color:var(--muted);background:#f6f7f9}.company-links a:focus-visible{outline:2px solid var(--accent)}
-</style></head><body>
+/* Persistent marker tools: available from the first screen and throughout the list. */
+body{--marker-top-height:56px;padding-top:var(--marker-top-height)}
+#markerToolbar{position:fixed;top:0;left:0;right:0;z-index:30;margin:0;border-radius:0;border-width:0 0 1px;padding:8px 16px;min-height:48px;box-shadow:0 2px 8px #17283d22;gap:8px}
+#markerToolbar .marker-hint{margin-left:6px}
+#markerToolbar button{min-height:32px}
+#markerToolbar button[aria-pressed="true"]{box-shadow:inset 0 0 0 1px var(--accent)}
+#markerToolbar .marker-title{font-weight:700;font-size:13px;color:var(--ink)}
+@media(max-width:750px){#markerToolbar{padding:6px 8px;gap:5px}#markerToolbar .marker-hint{display:none}#markerToolbar .marker-title{display:none}#markerToolbar button{padding:5px 8px}}
+</style></head><body><div id="markerToolbar" class="marker-tools" role="group" aria-label="マーカー操作"><span class="marker-title">マーカー</span><button type="button" data-marker-mode="normal" aria-pressed="true">通常</button><button type="button" data-marker-mode="mark" aria-pressed="false">黄色マーカー</button><button type="button" data-marker-mode="erase" aria-pressed="false">消しゴム</button><span class="marker-hint">文字をドラッグしてマーク・消去（自動保存）</span></div>
 <header class="header"><div class="headrow"><div><h1>企業判断ノート</h1><div class="sub">求人検索・候補整理・選考管理　｜　愛知県中心</div></div></div><div id="storage" class="sub" aria-live="polite">この端末に保存します。サーバーには送信しません。</div></header>
 <main>
 <nav class="tabs" id="tabs" aria-label="一覧の切替"></nav>
@@ -130,7 +138,7 @@ body[data-marker-mode="mark"] #list .cell-open[role="button"],body[data-marker-m
 </details><details class="columns"><summary>表示する項目を選ぶ</summary><div id="columns" class="checks"></div></details>
 <div class="sub filter-note">給与・休日は既存台帳の参考値（旧求人・固定残業込み等を含む）。推定手取りは愛知・40歳未満・扶養なし・社会保険加入・住民税あり・賞与別の概算（2026年税制、前年も同水準と仮定）。年俸÷12は月平均で実際の月給とは異なる場合あり。給与フィルターは従来どおり額面。職種・地域の分類は記録から整理した検索補助です。</div></section>
 <div class="summary"><span id="count" aria-live="polite"></span><div class="actions"><button id="compare" class="primary" disabled>比較（0）</button><button id="clearCompare">比較解除</button><button id="recoverDecisions">分類の確認・復元</button></div></div>
-<div id="markerToolbar"></div><div id="horizontalNav" hidden><label for="horizontalRange">左右スクロール</label><input id="horizontalRange" type="range" min="0" max="100" step="1" value="0" aria-label="企業一覧の横スクロール位置"><output id="horizontalPercent" for="horizontalRange">0%</output></div><div id="floatingColumns" hidden aria-hidden="true"><div class="floating-track"></div></div><div class="layout"><div class="tablewrap" id="list"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table><div id="empty" class="empty" hidden>該当企業がありません。検索条件を変更してください。</div></div></div><dialog id="companyDialog" aria-labelledby="companyTitle"><div class="dialoghead"><h2 id="companyTitle">企業の詳細</h2><button id="closeCompany">閉じる</button></div><div id="detail" class="detail"></div></dialog>
+<div id="horizontalNav" hidden><label for="horizontalRange">左右スクロール</label><input id="horizontalRange" type="range" min="0" max="100" step="1" value="0" aria-label="企業一覧の横スクロール位置"><output id="horizontalPercent" for="horizontalRange">0%</output></div><div id="floatingColumns" hidden aria-hidden="true"><div class="floating-track"></div></div><div class="layout"><div class="tablewrap" id="list"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table><div id="empty" class="empty" hidden>該当企業がありません。検索条件を変更してください。</div></div></div><dialog id="companyDialog" aria-labelledby="companyTitle"><div class="dialoghead"><h2 id="companyTitle">企業の詳細</h2><button id="closeCompany">閉じる</button></div><div id="detail" class="detail"></div></dialog>
 <section id="decisionNotice" aria-live="polite" hidden></section><details class="panel data-tools"><summary>データ管理（必要なときだけ）</summary><div class="actions"><button id="add" class="primary">＋ 企業を追加</button><button id="export">バックアップ</button><button id="import">読み込み</button><input id="file" type="file" accept=".json,application/json" hidden></div></details><p class="foot">求人情報は2026年12月9日までの既存台帳に基づきます。新たな外部調査はしていません。評価・応募・メモ・候補・理由・予定はブラウザ内保存。初期データは公開台帳に基づきます。ここで変更した評価・応募・メモは端末内のみです。別ブラウザ・端末へはバックアップで移行してください。</p>
 </main><dialog id="dialog"><div class="dialoghead"><h2 id="dialogtitle">企業比較</h2><button id="close">閉じる</button></div><div id="dialogbody"></div></dialog>
 <script>
@@ -255,16 +263,16 @@ function recoverDecisions(){
 function chip(t,c=''){const x=el('span','chip '+c,t);x.dataset.value=t;return x}
 function renderStats(){const nav=$('tabs');nav.replaceChildren();for(const [id,label,n] of [['all','全企業',data.length],['candidate','候補リスト',data.filter(candidate).length],['rejected','見送りリスト',data.filter(rejected).length],['selection','選考管理',data.filter(applied).length],['unjudged','未判断',data.filter(r=>rowState(r).decision==='未判断').length]]){const b=el('button',tab===id?'active':'',`${label} ${n}`);b.setAttribute('aria-pressed',String(tab===id));b.onclick=()=>{if(tab!==id)clearHeld();tab=id;render()};nav.append(b)}const stats=$('stats');stats.replaceChildren();for(const rat of ratings){const b=el('button','stat'+($('rating').value===rat?' active':''));b.append(el('span','',rat),el('strong','',data.filter(r=>rowState(r).rating===rat).length));b.setAttribute('aria-pressed',String($('rating').value===rat));b.onclick=()=>{clearHeld();$('rating').value=$('rating').value===rat?'':rat;render()};stats.append(b)}}
 let floatingFrame=0;
-function floatingGeometry(listRect,headerRect,clientLeft,clientWidth,viewportWidth,viewportHeight){
- if(viewportWidth<=750||headerRect.height<=0||headerRect.top>=0||listRect.bottom<=0||listRect.top>=viewportHeight)return null;
+function floatingGeometry(listRect,headerRect,clientLeft,clientWidth,viewportWidth,viewportHeight,topInset=0){
+ if(viewportWidth<=750||headerRect.height<=0||headerRect.top>=topInset||listRect.bottom<=topInset||listRect.top>=viewportHeight)return null;
  const left=Math.max(0,listRect.left+clientLeft),right=Math.min(viewportWidth,listRect.left+clientLeft+clientWidth);
  if(right<=left)return null;
- return {left,width:right-left,top:Math.min(0,listRect.bottom-headerRect.height),offset:headerRect.left-left,height:headerRect.height};
+ return {left,width:right-left,top:Math.min(topInset,listRect.bottom-headerRect.height),offset:headerRect.left-left,height:headerRect.height};
 }
 function syncFloatingColumns(){
  const list=$('list'),head=$('thead'),overlay=$('floatingColumns'),track=overlay.firstElementChild;
  const headers=[...head.querySelectorAll('th')];
- const g=floatingGeometry(list.getBoundingClientRect(),head.getBoundingClientRect(),list.clientLeft,list.clientWidth,innerWidth,innerHeight);
+ const g=floatingGeometry(list.getBoundingClientRect(),head.getBoundingClientRect(),list.clientLeft,list.clientWidth,innerWidth,innerHeight,$('markerToolbar').getBoundingClientRect().height);
  if(!g||!headers.length||!$('tbody').rows.length){overlay.hidden=true;return}
  const cells=headers.map(h=>{const r=h.getBoundingClientRect();return {text:h.textContent,width:r.width}});
  const signature=JSON.stringify(cells);
@@ -440,5 +448,10 @@ $('add').onclick=()=>editCompany(null);
 $('export').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(payload(),null,2)],{type:'application/json'})),a=el('a');a.href=u;a.download='企業判断ノート_バックアップ.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 $('import').onclick=()=>$('file').click();
 $('file').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;const v=JSON.parse(await f.text());if(!confirm('読み込むデータを反映しますか？ 現在のデータは先にバックアップしてください。'))return;if(v.version===2){restore(v);mergeBaseline()}else if(v.version===1&&v.notes){for(const r of data){const x=v.notes[r.id];if(x){const st=rowState(r);if(ratings.includes(x.rating))st.rating=x.rating;if(typeof x.memo==='string')st.memo=x.memo;}}}else throw Error('対応していない形式です');persist();$('reset').click()}catch(e){alert('読み込み失敗：'+e.message)}finally{e.target.value=''}};
-$('markerToolbar').append(markerToolbar());setMarkerMode('normal');render();
+const mainMarkerBar=$('markerToolbar');
+for(const b of mainMarkerBar.querySelectorAll('button[data-marker-mode]'))b.addEventListener('click',()=>setMarkerMode(b.dataset.markerMode));
+function syncMarkerTop(){const h=Math.ceil(mainMarkerBar.getBoundingClientRect().height);const v=h+'px';if(document.body.style.getPropertyValue('--marker-top-height')!==v)document.body.style.setProperty('--marker-top-height',v);queueFloatingColumns()}
+window.addEventListener('resize',syncMarkerTop,{passive:true});
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(syncMarkerTop).observe(mainMarkerBar);
+syncMarkerTop();setMarkerMode('normal');render();
 </script></body></html>
