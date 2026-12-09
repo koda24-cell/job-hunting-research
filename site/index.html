@@ -124,6 +124,19 @@ body{--marker-top-height:56px;padding-top:var(--marker-top-height)}
 #list .personal-edit-btn{background:#e6effc;color:#234b80;border-color:#9ab5dc;font-weight:700}
 @media(max-width:750px){#list tbody .data-cell[data-field="personalNotes"]{width:auto;min-width:0;max-width:none;border-left:3px solid #7da5d6;padding:8px 10px;border-radius:5px}#list .data-cell[data-field="personalNotes"] .cell-label{color:#234b80}}
 .rating-edit{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;margin:2px 6px 4px 0}.rating-edit select{width:auto;min-width:65px;padding:3px 6px;font-weight:750;font-size:13px;border:1px solid #a7b7cb;border-radius:5px;cursor:pointer}.rating-edit select[data-value="△"]{background:#e4f2eb;color:#1e6645}.rating-edit select[data-value="△▲"]{background:#fff1cf;color:#785314}.rating-edit select[data-value="▲"],.rating-edit select[data-value="▲▲"]{background:#f8e5e2;color:#8c3d35}.rating-edit .rating-caption{font-size:11px;color:var(--muted)}.reason-tag{display:inline-block;white-space:normal;background:#e2ebf9;border:1px solid #b4c7e3;border-radius:5px;padding:1px 5px;margin:2px 1px;color:#24466e;font-size:12px;font-weight:700;vertical-align:baseline}.reason-tag::before,.reason-choice-icon::before{content:attr(data-icon) ' ';font-family:system-ui,sans-serif;user-select:none;-webkit-user-select:none}.reason-choice-icon{font-weight:650}.reason-grid label{padding:4px 3px;border-radius:5px}.reason-grid label:has(input:checked){background:#e6effc;color:#234b80}
+/* Larger type and touch targets for personal judgment forms. */
+.personal-editor,.editbox{font-size:16px;line-height:1.65}
+.personal-editor .field>label,.editbox .field>label{font-size:15px;font-weight:700;color:#36516f}
+.personal-editor h3,.editbox h3{font-size:18px;margin:16px 0 9px}
+.personal-editor .reason-grid,.editbox .reason-grid{font-size:16px;gap:8px 12px}
+.personal-editor .reason-grid label,.editbox .reason-grid label{min-height:40px;padding:6px 8px;gap:9px;cursor:pointer}
+.personal-editor .reason-grid input[type=checkbox],.editbox .reason-grid input[type=checkbox]{width:20px;height:20px;flex:none;margin:0}
+.personal-editor textarea,.editbox textarea{font-size:16px;line-height:1.7;padding:10px}
+.personal-editor select,.editbox select,.editbox input:not([type=checkbox]){font-size:16px;min-height:40px}
+.personal-editor .sub,.editbox .sub{font-size:13px;line-height:1.65}
+.personal-editor .actions button,.editbox>button{font-size:16px;min-height:42px;padding:8px 16px}
+.personal-editor .reason-choice-icon,.editbox .reason-choice-icon{font-size:16px}
+@media(max-width:480px){.personal-editor .reason-grid,.editbox .reason-grid{grid-template-columns:1fr;gap:4px}}
 </style></head><body><div id="markerToolbar" class="marker-tools" role="group" aria-label="マーカー操作"><span class="marker-title">マーカー</span><button type="button" data-marker-mode="normal" aria-pressed="true">通常</button><button type="button" data-marker-mode="mark" aria-pressed="false">黄色マーカー</button><button type="button" data-marker-mode="erase" aria-pressed="false">消しゴム</button><span class="marker-hint">文字をドラッグしてマーク・消去（自動保存）</span></div>
 <header class="header"><div class="headrow"><div><h1>企業判断ノート</h1><div class="sub">求人検索・候補整理・選考管理　｜　愛知県中心</div></div></div><div id="storage" class="sub" aria-live="polite">この端末に保存します。サーバーには送信しません。</div></header>
 <main>
