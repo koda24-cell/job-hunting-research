@@ -91,6 +91,20 @@ details>summary{color:#294a70}
 body.horizontal-nav-active #decisionNotice{bottom:60px}
 body.horizontal-nav-active main{padding-bottom:64px}
 @media(max-width:750px){#horizontalNav{display:none!important}body.horizontal-nav-active #decisionNotice{bottom:8px}}
+
+/* Personal text annotations, independent of original job text. */
+.marker-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;background:#fff;border:1px solid var(--line);border-radius:8px;margin:8px 0}
+.marker-tools button{font-size:13px;padding:6px 10px}
+.marker-tools button[data-marker-mode="mark"]{background:#fff0a0;border-color:#d5b848;color:#4d4007}
+.marker-tools button[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:1px;font-weight:700}
+.marker-tools .marker-hint{font-size:12px;color:var(--muted)}
+mark.job-highlight{background:#ffeb75;color:inherit;border-radius:2px;padding:0}
+[data-mark-field]{user-select:text;-webkit-user-select:text;white-space:pre-wrap;overflow-wrap:anywhere}
+body[data-marker-mode="mark"] [data-mark-field]{cursor:text}
+body[data-marker-mode="erase"] [data-mark-field]{cursor:text}
+body[data-marker-mode="erase"] mark.job-highlight{cursor:pointer;outline:1px dashed #a4790a}
+#list .cell-open[role="button"]{cursor:pointer}
+body[data-marker-mode="mark"] #list .cell-open[role="button"],body[data-marker-mode="erase"] #list .cell-open[role="button"]{cursor:text}
 </style></head><body>
 <header class="header"><div class="headrow"><div><h1>企業判断ノート</h1><div class="sub">求人検索・候補整理・選考管理　｜　愛知県中心</div></div></div><div id="storage" class="sub" aria-live="polite">この端末に保存します。サーバーには送信しません。</div></header>
 <main>
@@ -115,7 +129,7 @@ body.horizontal-nav-active main{padding-bottom:64px}
 </details><details class="columns"><summary>表示する項目を選ぶ</summary><div id="columns" class="checks"></div></details>
 <div class="sub filter-note">給与・休日は既存台帳の参考値（旧求人・固定残業込み等を含む）。推定手取りは愛知・40歳未満・扶養なし・社会保険加入・住民税あり・賞与別の概算（2026年税制、前年も同水準と仮定）。年俸÷12は月平均で実際の月給とは異なる場合あり。給与フィルターは従来どおり額面。職種・地域の分類は記録から整理した検索補助です。</div></section>
 <div class="summary"><span id="count" aria-live="polite"></span><div class="actions"><button id="compare" class="primary" disabled>比較（0）</button><button id="clearCompare">比較解除</button><button id="recoverDecisions">分類の確認・復元</button></div></div>
-<div id="horizontalNav" hidden><label for="horizontalRange">左右スクロール</label><input id="horizontalRange" type="range" min="0" max="100" step="1" value="0" aria-label="企業一覧の横スクロール位置"><output id="horizontalPercent" for="horizontalRange">0%</output></div><div id="floatingColumns" hidden aria-hidden="true"><div class="floating-track"></div></div><div class="layout"><div class="tablewrap" id="list"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table><div id="empty" class="empty" hidden>該当企業がありません。検索条件を変更してください。</div></div></div><dialog id="companyDialog" aria-labelledby="companyTitle"><div class="dialoghead"><h2 id="companyTitle">企業の詳細</h2><button id="closeCompany">閉じる</button></div><div id="detail" class="detail"></div></dialog>
+<div id="markerToolbar"></div><div id="horizontalNav" hidden><label for="horizontalRange">左右スクロール</label><input id="horizontalRange" type="range" min="0" max="100" step="1" value="0" aria-label="企業一覧の横スクロール位置"><output id="horizontalPercent" for="horizontalRange">0%</output></div><div id="floatingColumns" hidden aria-hidden="true"><div class="floating-track"></div></div><div class="layout"><div class="tablewrap" id="list"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table><div id="empty" class="empty" hidden>該当企業がありません。検索条件を変更してください。</div></div></div><dialog id="companyDialog" aria-labelledby="companyTitle"><div class="dialoghead"><h2 id="companyTitle">企業の詳細</h2><button id="closeCompany">閉じる</button></div><div id="detail" class="detail"></div></dialog>
 <section id="decisionNotice" aria-live="polite" hidden></section><details class="panel data-tools"><summary>データ管理（必要なときだけ）</summary><div class="actions"><button id="add" class="primary">＋ 企業を追加</button><button id="export">バックアップ</button><button id="import">読み込み</button><input id="file" type="file" accept=".json,application/json" hidden></div></details><p class="foot">求人情報は2026年12月9日までの既存台帳に基づきます。新たな外部調査はしていません。評価・応募・メモ・候補・理由・予定はブラウザ内保存。初期データは公開台帳に基づきます。ここで変更した評価・応募・メモは端末内のみです。別ブラウザ・端末へはバックアップで移行してください。</p>
 </main><dialog id="dialog"><div class="dialoghead"><h2 id="dialogtitle">企業比較</h2><button id="close">閉じる</button></div><div id="dialogbody"></div></dialog>
 <script>
@@ -135,7 +149,7 @@ const allowedNum=(n,lo,hi)=>typeof n==='number'&&Number.isFinite(n)&&n>=lo&&n<=h
 const fields=[['job','職種'],['address','住所・勤務地'],['salary','給与・手取り・固定残業'],['benefits','賞与・昇給・待遇'],['hours','休日・勤務・残業'],['requirements','応募条件'],['work','仕事内容・企業情報'],['notes','注意点・確認事項'],['verified','情報確認状況']];
 const keys=fields.map(x=>x[0]);
 function cleanRow(r){if(!r||typeof r!=='object'||!Number.isInteger(r.id)||r.id<1||!safeText(r.name,200).trim())throw Error('企業データが不正です');const o={id:r.id,name:safeText(r.name,200),employment:safeText(r.employment,100)||'その他・不明',monthly:allowedNum(r.monthly,0,1000),days:allowedNum(r.days,0,366),tags:Array.isArray(r.tags)?r.tags.filter(v=>tags.includes(v)):[],regions:Array.isArray(r.regions)?r.regions.filter(v=>regions.includes(v)):[]};for(const k of keys)o[k]=safeText(r[k])||'未確認';if(!o.tags.length)o.tags=['その他・未特定'];if(!o.regions.length)o.regions=['その他・未確定'];return o}
-function cleanState(x){x=x&&typeof x==='object'&&!Array.isArray(x)?x:{};return {rating:ratings.includes(x.rating)?x.rating:'未記入',decision:['候補','見送り','未判断'].includes(x.decision)?x.decision:'未判断',progress:progresses.includes(x.progress)?x.progress:'未応募',reasons:Array.isArray(x.reasons)?[...new Set(x.reasons.filter(v=>reasons.includes(v)))]:[],memo:safeText(x.memo),reasonDetail:safeText(x.reasonDetail),address:safeText(x.address,500),due:/^\d{4}-\d\d-\d\d$/.test(x.due||'')?x.due:'',appliedDate:/^\d{4}-\d\d-\d\d$/.test(x.appliedDate||'')?x.appliedDate:'',legacy:safeText(x.legacy,500)}}
+function cleanState(x){x=x&&typeof x==='object'&&!Array.isArray(x)?x:{};return {rating:ratings.includes(x.rating)?x.rating:'未記入',decision:['候補','見送り','未判断'].includes(x.decision)?x.decision:'未判断',progress:progresses.includes(x.progress)?x.progress:'未応募',reasons:Array.isArray(x.reasons)?[...new Set(x.reasons.filter(v=>reasons.includes(v)))]:[],memo:safeText(x.memo),reasonDetail:safeText(x.reasonDetail),highlights:cleanHighlights(x.highlights),address:safeText(x.address,500),due:/^\d{4}-\d\d-\d\d$/.test(x.due||'')?x.due:'',appliedDate:/^\d{4}-\d\d-\d\d$/.test(x.appliedDate||'')?x.appliedDate:'',legacy:safeText(x.legacy,500)}}
 const controlIds=['q','scope','rating','tag','region','progress','reason','salary','days','employment','sort','hideRejected','hideApplied','onlyFresh','onlyOpen'];
 let data=seed.map(cleanRow),state=copy(initialState),savedSearches=[],tab='all',selected=data[0]?.id??null,comparing=new Set(),visible=new Set(["job","address","salary","benefits","hours","requirements","work","notes","annualDays","personalNotes","employment"]);
 let heldRows=new Map(),decisionHistory=[];
@@ -281,8 +295,92 @@ window.addEventListener('resize',queueFloatingColumns,{passive:true});
 $('list').addEventListener('scroll',queueFloatingColumns,{passive:true});
 if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(queueFloatingColumns);ro.observe($('list'));ro.observe($('thead'));ro.observe(document.body)}
 if(document.fonts?.ready)document.fonts.ready.then(queueFloatingColumns);
-function renderTable(){const rs=filtered();const advancedActive=['scope','rating','progress','reason','salary','days','employment','hideRejected','hideApplied','onlyFresh','onlyOpen'].some(id=>$(id).type==='checkbox'?$(id).checked:$(id).value!== (id==='scope'?'all':''));document.querySelector('.advanced summary').textContent=advancedActive?'詳細な絞り込み（適用中）':'詳細な絞り込み';$('count').textContent=`${rs.length} / ${data.length} 件表示`;const h=$('thead');h.replaceChildren();const tr=el('tr');for(const label of ['比較','企業・評価',...allFields.filter(([k])=>visible.has(k)).map(x=>x[1])])tr.append(el('th','',label));h.append(tr);const b=$('tbody');b.replaceChildren();$('empty').hidden=!!rs.length;for(const r of rs){const st=rowState(r),tr=el('tr',(r.id===selected?'selected ':'')+(heldRows.has(r.id)?'held-row':''));const check=el('input');check.type='checkbox';check.checked=comparing.has(r.id);check.setAttribute('aria-label',r.name+'を比較');check.onchange=()=>{if(check.checked&&comparing.size>=4){check.checked=false;alert('比較は最大4社です');return}check.checked?comparing.add(r.id):comparing.delete(r.id);updateCompare()};const td=el('td','compare-cell');td.append(check);tr.append(td);const nm=el('td','company-cell'),button=el('button','name',r.name);button.onclick=()=>{selected=r.id;renderDetail();$('companyDialog').scrollTop=0;$('companyDialog').showModal()};nm.append(button,chip(st.rating));if(st.decision!=='未判断')nm.append(chip(st.decision,st.decision==='候補'?'candidate':'rejected'));if(applied(r))nm.append(chip(st.progress,'progress'));const q=el('div','actions');for(const [d,label] of [['候補','☆ 候補'],['見送り','✓ 見送り']]){const registered=st.decision===d,c=el('button','smallbtn'+(registered?' active':''),registered?d+'登録済み':label);c.disabled=registered;c.setAttribute('aria-pressed',String(registered));c.onclick=()=>{if(changeDecision(r,d))render()};q.append(c)}const personal=el('button','smallbtn','メモ・見送り理由');personal.type='button';personal.onclick=()=>editPersonal(r);q.append(personal);if(st.decision!=='未判断'){const cancel=el('button','smallbtn','分類を解除');cancel.onclick=()=>{if(changeDecision(r,'未判断'))render()};q.append(cancel)}if(latestUndo(r)){const u=el('button','smallbtn','元に戻す');u.onclick=()=>undoDecision(r.id);q.append(u)}nm.append(q);if(heldRows.has(r.id))nm.append(el('span','held-note','分類変更済み・一覧更新まで表示'));tr.append(nm);for(const [k,label] of allFields)if(visible.has(k)){const cell=el('td','data-cell'),content=String(value(r,k)??'');cell.dataset.field=k;const open=el('button','cell-open cell-value',content);open.type='button';open.setAttribute('aria-label',r.name+'の'+label+(k==='personalNotes'?'を編集':'を全文表示'));open.onclick=()=>k==='personalNotes'?editPersonal(r,st.decision==='見送り'?'reasons':'memo'):showFullCell(r,k,label);cell.append(el('span','cell-label',label),open);tr.append(cell);}b.append(tr)}updateCompare();renderDecisionNotice();queueFloatingColumns()}
-function showFullCell(r,k,label){const d=showDialog(r.name+' — '+label);d.append(el('p','full-cell-text',String(value(r,k)??'')));const b=el('button','smallbtn','閉じる');b.onclick=()=>$('dialog').close();d.append(b)}
+
+function cleanHighlights(raw){
+ const out={};if(!raw||typeof raw!=='object'||Array.isArray(raw))return out;
+ for(const [key,items] of Object.entries(raw)){
+  if(!/^(job|address|salary|benefits|hours|requirements|work|notes|verified|annualDays|progress|decision|due|personalNotes|employment|sourceNotes|name)$/.test(key)||!Array.isArray(items))continue;
+  const valid=items.filter(x=>x&&Number.isInteger(x.start)&&Number.isInteger(x.end)&&x.start>=0&&x.end>x.start&&x.end<=200000&&typeof x.quote==='string'&&x.quote.length===x.end-x.start&&typeof x.context==='string'&&x.context.length<=200000).slice(0,300).map(x=>({start:x.start,end:x.end,quote:x.quote,context:x.context}));
+  if(valid.length)out[key]=valid;
+ }return out;
+}
+function mergeMarkRanges(items){
+ const sorted=items.filter(x=>x[1]>x[0]).map(x=>x.slice()).sort((a,b)=>a[0]-b[0]||a[1]-b[1]),out=[];
+ for(const range of sorted){const prev=out.at(-1);if(prev&&range[0]<=prev[1])prev[1]=Math.max(prev[1],range[1]);else out.push(range)}return out;
+}
+function resolvedMarks(items,text){
+ const out=[];
+ for(const m of items||[]){
+  if(m.context===text&&text.slice(m.start,m.end)===m.quote){out.push([m.start,m.end]);continue}
+  // Re-anchor only if the unchanged quote has exactly one occurrence.
+  const i=text.indexOf(m.quote);if(i>=0&&text.indexOf(m.quote,i+1)===-1)out.push([i,i+m.quote.length]);
+ }return mergeMarkRanges(out);
+}
+function editMarkRanges(ranges,start,end,mode){
+ if(mode==='mark')return mergeMarkRanges([...ranges,[start,end]]);
+ return mergeMarkRanges(ranges.flatMap(([a,b])=>b<=start||a>=end?[[a,b]]:[[a,Math.max(a,start)],[Math.min(b,end),b]]));
+}
+let markerMode='normal';
+function setMarkerMode(mode){
+ markerMode=mode;document.body.dataset.markerMode=mode;
+ for(const b of document.querySelectorAll('[data-marker-mode]'))if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',String(b.dataset.markerMode===mode));
+}
+function markerToolbar(){
+ const bar=el('div','marker-tools');bar.setAttribute('role','group');bar.setAttribute('aria-label','マーカー操作');
+ for(const [mode,label] of [['normal','通常'],['mark','黄色マーカー'],['erase','消しゴム']]){
+  const b=el('button','',label);b.type='button';b.dataset.markerMode=mode;b.setAttribute('aria-pressed',String(markerMode===mode));b.onclick=()=>setMarkerMode(mode);bar.append(b);
+ }
+ bar.append(el('span','marker-hint','マーカー：文字をドラッグ選択／消しゴム：黄色をクリック、または範囲選択。自動保存。'));
+ return bar;
+}
+function markText(r,k){return k==='sourceNotes'?String(sourceNotes[r.id]||''):k==='name'?r.name:String(value(r,k)??'')}
+function paintMarkedText(node,r,k){
+ const text=markText(r,k),ranges=resolvedMarks(rowState(r).highlights?.[k],text);node.replaceChildren();let at=0;
+ for(const [start,end] of ranges){
+  if(start>at)node.append(document.createTextNode(text.slice(at,start)));
+  const mark=el('mark','job-highlight',text.slice(start,end));mark.dataset.start=String(start);mark.dataset.end=String(end);node.append(mark);at=end;
+ }
+ if(at<text.length)node.append(document.createTextNode(text.slice(at)));
+}
+function selectedOffsets(node){
+ const sel=window.getSelection();if(!sel||sel.isCollapsed||sel.rangeCount!==1)return null;
+ const range=sel.getRangeAt(0);if(!node.contains(range.startContainer)||!node.contains(range.endContainer))return null;
+ const before=document.createRange();before.selectNodeContents(node);before.setEnd(range.startContainer,range.startOffset);
+ const start=before.toString().length,end=start+range.toString().length;return end>start?[start,end]:null;
+}
+function saveMarkRange(r,k,start,end,mode){
+ const text=markText(r,k);if(!Number.isInteger(start)||!Number.isInteger(end)||start<0||end>text.length||end<=start||!text.slice(start,end).trim())return false;
+ const st=rowState(r),old=st.highlights||{},ranges=resolvedMarks(old[k],text),next=editMarkRanges(ranges,start,end,mode);
+ if(JSON.stringify(ranges)===JSON.stringify(next))return false;
+ if(next.length>300){alert('この項目のマーカー数が上限に達しました。');return false}
+ const updated={...old};
+ if(next.length)updated[k]=next.map(([a,b])=>({start:a,end:b,quote:text.slice(a,b),context:text}));else delete updated[k];
+ st.highlights=updated;if(!persist()){st.highlights=old;alert('マーカーを保存できませんでした。');return false}
+ for(const node of document.querySelectorAll('[data-mark-field]'))if(node.dataset.markId===String(r.id)&&node.dataset.markField===k)paintMarkedText(node,r,k);
+ return true;
+}
+function annotateNode(node,r,k,open){
+ node.dataset.markId=String(r.id);node.dataset.markField=k;paintMarkedText(node,r,k);
+ let handled=false;
+ node.addEventListener('pointerdown',()=>{handled=false});
+ node.addEventListener('pointerup',()=>{
+  if(markerMode==='normal')return;
+  const selected=selectedOffsets(node);
+  if(selected){handled=true;saveMarkRange(r,k,...selected,markerMode);window.getSelection()?.removeAllRanges()}
+ });
+ node.addEventListener('click',event=>{
+  if(handled){event.preventDefault();handled=false;return}
+  if(markerMode==='erase'){const mark=event.target.closest?.('mark.job-highlight');if(mark&&node.contains(mark))saveMarkRange(r,k,Number(mark.dataset.start),Number(mark.dataset.end),'erase');return}
+  if(markerMode!=='normal'||selectedOffsets(node))return;
+  if(open)open();
+ });
+ if(open){node.tabIndex=0;node.setAttribute('role','button');node.addEventListener('keydown',e=>{if(markerMode==='normal'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open()}})}
+ return node;
+}
+function markedParagraph(r,k,cls=''){return annotateNode(el('p',cls),r,k)}
+
+function renderTable(){const rs=filtered();const advancedActive=['scope','rating','progress','reason','salary','days','employment','hideRejected','hideApplied','onlyFresh','onlyOpen'].some(id=>$(id).type==='checkbox'?$(id).checked:$(id).value!== (id==='scope'?'all':''));document.querySelector('.advanced summary').textContent=advancedActive?'詳細な絞り込み（適用中）':'詳細な絞り込み';$('count').textContent=`${rs.length} / ${data.length} 件表示`;const h=$('thead');h.replaceChildren();const tr=el('tr');for(const label of ['比較','企業・評価',...allFields.filter(([k])=>visible.has(k)).map(x=>x[1])])tr.append(el('th','',label));h.append(tr);const b=$('tbody');b.replaceChildren();$('empty').hidden=!!rs.length;for(const r of rs){const st=rowState(r),tr=el('tr',(r.id===selected?'selected ':'')+(heldRows.has(r.id)?'held-row':''));const check=el('input');check.type='checkbox';check.checked=comparing.has(r.id);check.setAttribute('aria-label',r.name+'を比較');check.onchange=()=>{if(check.checked&&comparing.size>=4){check.checked=false;alert('比較は最大4社です');return}check.checked?comparing.add(r.id):comparing.delete(r.id);updateCompare()};const td=el('td','compare-cell');td.append(check);tr.append(td);const nm=el('td','company-cell'),button=el('button','name',r.name);button.onclick=()=>{selected=r.id;renderDetail();$('companyDialog').scrollTop=0;$('companyDialog').showModal()};nm.append(button,chip(st.rating));if(st.decision!=='未判断')nm.append(chip(st.decision,st.decision==='候補'?'candidate':'rejected'));if(applied(r))nm.append(chip(st.progress,'progress'));const q=el('div','actions');for(const [d,label] of [['候補','☆ 候補'],['見送り','✓ 見送り']]){const registered=st.decision===d,c=el('button','smallbtn'+(registered?' active':''),registered?d+'登録済み':label);c.disabled=registered;c.setAttribute('aria-pressed',String(registered));c.onclick=()=>{if(changeDecision(r,d))render()};q.append(c)}const personal=el('button','smallbtn','メモ・見送り理由');personal.type='button';personal.onclick=()=>editPersonal(r);q.append(personal);if(st.decision!=='未判断'){const cancel=el('button','smallbtn','分類を解除');cancel.onclick=()=>{if(changeDecision(r,'未判断'))render()};q.append(cancel)}if(latestUndo(r)){const u=el('button','smallbtn','元に戻す');u.onclick=()=>undoDecision(r.id);q.append(u)}nm.append(q);if(heldRows.has(r.id))nm.append(el('span','held-note','分類変更済み・一覧更新まで表示'));tr.append(nm);for(const [k,label] of allFields)if(visible.has(k)){const cell=el('td','data-cell'),content=String(value(r,k)??'');cell.dataset.field=k;const open=annotateNode(el('div','cell-open cell-value'),r,k,()=>k==='personalNotes'?editPersonal(r,st.decision==='見送り'?'reasons':'memo'):showFullCell(r,k,label));open.setAttribute('aria-label',r.name+'の'+label+(k==='personalNotes'?'を編集':'を全文表示'));cell.append(el('span','cell-label',label),open);tr.append(cell);}b.append(tr)}updateCompare();renderDecisionNotice();queueFloatingColumns()}
+function showFullCell(r,k,label){const d=showDialog(r.name+' — '+label);d.append(markerToolbar(),markedParagraph(r,k,'full-cell-text'));const b=el('button','smallbtn','閉じる');b.onclick=()=>$('dialog').close();d.append(b)}
 function editPersonal(r,focus='memo'){
  const st=rowState(r),d=showDialog(r.name+' — 本人メモ・見送り理由'),box=el('div','personal-editor');
  const memo=el('textarea');memo.value=st.memo;memo.placeholder='応募判断、確認事項、面接のメモなど';
@@ -303,7 +401,7 @@ function field(label,node){const f=el('div','field');f.append(el('label','',labe
 function selectOf(vals,v,fn){const s=el('select');for(const x of vals)option(s,x);s.value=v;s.onchange=()=>fn(s.value);return s}
 function inputOf(v,type,fn){const n=el('input');n.type=type;n.value=v;n.onchange=()=>fn(n.value);return n}
 function update(r,k,v){if(k==='decision'){changeDecision(r,v);render();return}rowState(r)[k]=v;persist();render()}
-function renderDetail(){const d=$('detail');d.replaceChildren();const r=data.find(x=>x.id===selected);if(!r){d.append(el('p','muted','企業を選択、追加、またはデータを読み込んでください。'));return}const st=rowState(r);d.append(el('h2','',r.name),chip(st.rating),chip(st.decision,st.decision==='候補'?'candidate':st.decision==='見送り'?'rejected':''),chip(st.progress,'progress'));const ts=el('div');for(const t of r.tags)ts.append(chip(t));d.append(ts);const research=el('section','section selection');research.append(el('h3','','調査メモ・注意点（既存台帳）'),el('p','',r.notes));const summary=el('section','section');summary.append(el('h3','','給与・休日・応募条件'),el('p','',salaryWithNet(r)+'\n'+r.hours+'\n'+r.requirements));const box=el('div','editbox'),g=el('div','editgrid');g.append(field('本人評価',selectOf(ratings,st.rating,v=>update(r,'rating',v))),field('判断分類',selectOf(['未判断','候補','見送り'],st.decision,v=>update(r,'decision',v))),field('選考状況',selectOf(progresses,st.progress,v=>update(r,'progress',v))),field('応募日',inputOf(st.appliedDate,'date',v=>update(r,'appliedDate',v))),field('次の予定日',inputOf(st.due,'date',v=>update(r,'due',v))));box.append(g);const choices=el('div','reason-grid');for(const reason of reasons){const l=el('label'),c=el('input');c.type='checkbox';c.checked=st.reasons.includes(reason);c.onchange=()=>{st.reasons=c.checked?[...new Set([...st.reasons,reason])]:st.reasons.filter(v=>v!==reason);persist();renderTable()};l.append(c,document.createTextNode(reason));choices.append(l)}box.append(el('h3','','見送り理由・懸念（複数選択）'),choices);const why=el('textarea');why.value=st.reasonDetail||'';why.placeholder='見送り理由の詳細を自由に記入';why.oninput=()=>{st.reasonDetail=why.value;persist()};box.append(field('見送り理由の詳細',why));const addr=inputOf(st.address,'text',v=>update(r,'address',v));addr.placeholder=r.address;box.append(field('住所・勤務地の補足（自分用）',addr));const ta=el('textarea');ta.value=st.memo;ta.placeholder='確認したいこと、応募の判断理由、面接メモなど';ta.oninput=()=>{st.memo=ta.value;persist()};box.append(field('本人メモ',ta));const save=el('button','primary','本人メモ・見送り理由を保存');save.onclick=()=>{st.memo=ta.value;st.reasonDetail=why.value;if(persist())render()};box.append(save);if(st.legacy)box.append(el('p','sub','旧台帳の評価根拠：'+st.legacy));d.append(box,summary,research);for(const [k,label] of fields){if(k==='notes')continue;const s=el('section','section');s.append(el('h3','',label),el('p','',value(r,k)));d.append(s)}const orig=seed.find(x=>x.id===r.id&&norm(x.name)===norm(r.name));if(orig&&sourceNotes[r.id]){const details=el('details','section');details.append(el('summary','','元の整理メモをすべて表示'),el('p','',sourceNotes[r.id]));d.append(details)}const b=el('button','','求人情報を編集');b.onclick=()=>editCompany(r);d.append(b)}
+function renderDetail(){const d=$('detail');d.replaceChildren();const r=data.find(x=>x.id===selected);if(!r){d.append(el('p','muted','企業を選択、追加、またはデータを読み込んでください。'));return}const st=rowState(r);d.append(markerToolbar(),el('h2','',r.name),chip(st.rating),chip(st.decision,st.decision==='候補'?'candidate':st.decision==='見送り'?'rejected':''),chip(st.progress,'progress'));const ts=el('div');for(const t of r.tags)ts.append(chip(t));d.append(ts);const research=el('section','section selection');research.append(el('h3','','調査メモ・注意点（既存台帳）'),markedParagraph(r,'notes'));const summary=el('section','section');summary.append(el('h3','','給与・休日・応募条件'),markedParagraph(r,'salary'),markedParagraph(r,'hours'),markedParagraph(r,'requirements'));const box=el('div','editbox'),g=el('div','editgrid');g.append(field('本人評価',selectOf(ratings,st.rating,v=>update(r,'rating',v))),field('判断分類',selectOf(['未判断','候補','見送り'],st.decision,v=>update(r,'decision',v))),field('選考状況',selectOf(progresses,st.progress,v=>update(r,'progress',v))),field('応募日',inputOf(st.appliedDate,'date',v=>update(r,'appliedDate',v))),field('次の予定日',inputOf(st.due,'date',v=>update(r,'due',v))));box.append(g);const choices=el('div','reason-grid');for(const reason of reasons){const l=el('label'),c=el('input');c.type='checkbox';c.checked=st.reasons.includes(reason);c.onchange=()=>{st.reasons=c.checked?[...new Set([...st.reasons,reason])]:st.reasons.filter(v=>v!==reason);persist();renderTable()};l.append(c,document.createTextNode(reason));choices.append(l)}box.append(el('h3','','見送り理由・懸念（複数選択）'),choices);const why=el('textarea');why.value=st.reasonDetail||'';why.placeholder='見送り理由の詳細を自由に記入';why.oninput=()=>{st.reasonDetail=why.value;persist()};box.append(field('見送り理由の詳細',why));const addr=inputOf(st.address,'text',v=>update(r,'address',v));addr.placeholder=r.address;box.append(field('住所・勤務地の補足（自分用）',addr));const ta=el('textarea');ta.value=st.memo;ta.placeholder='確認したいこと、応募の判断理由、面接メモなど';ta.oninput=()=>{st.memo=ta.value;persist()};box.append(field('本人メモ',ta));const save=el('button','primary','本人メモ・見送り理由を保存');save.onclick=()=>{st.memo=ta.value;st.reasonDetail=why.value;if(persist())render()};box.append(save);if(st.legacy)box.append(el('p','sub','旧台帳の評価根拠：'+st.legacy));d.append(box,summary,research);for(const [k,label] of fields){if(k==='notes')continue;const s=el('section','section');s.append(el('h3','',label),markedParagraph(r,k));d.append(s)}const orig=seed.find(x=>x.id===r.id&&norm(x.name)===norm(r.name));if(orig&&sourceNotes[r.id]){const details=el('details','section');details.append(el('summary','','元の整理メモをすべて表示'),markedParagraph(r,'sourceNotes'));d.append(details)}const b=el('button','','求人情報を編集');b.onclick=()=>editCompany(r);d.append(b)}
 $('closeCompany').onclick=()=>$('companyDialog').close();
 function render(){renderStats();renderTable();if($('companyDialog').open)renderDetail();renderSaved()}
 function getFilters(){const v={tab};for(const id of controlIds){const e=$(id);v[id]=e.type==='checkbox'?e.checked:e.value}return v}
@@ -320,11 +418,11 @@ $('clearCompare').onclick=()=>{comparing.clear();renderTable()};
 function showDialog(title){$('dialogtitle').textContent=title;$('dialogbody').replaceChildren();$('dialog').showModal();return $('dialogbody')}
 $('close').onclick=()=>$('dialog').close();
 $('recoverDecisions').onclick=recoverDecisions;
-$('compare').onclick=()=>{const rs=data.filter(r=>comparing.has(r.id)),d=showDialog('企業比較');const t=el('table'),h=el('thead'),hr=el('tr');hr.append(el('th','','項目'));for(const r of rs)hr.append(el('th','',r.name));h.append(hr);t.append(h);const b=el('tbody');for(const [k,l] of [['rating','本人評価'],...allFields]){const tr=el('tr');tr.append(el('th','',l));for(const r of rs)tr.append(el('td','',k==='rating'?rowState(r).rating:value(r,k)));b.append(tr)}t.append(b);const w=el('div','tablewrap');w.append(t);d.append(w)};
+$('compare').onclick=()=>{const rs=data.filter(r=>comparing.has(r.id)),d=showDialog('企業比較');const t=el('table'),h=el('thead'),hr=el('tr');hr.append(el('th','','項目'));for(const r of rs)hr.append(el('th','',r.name));h.append(hr);t.append(h);const b=el('tbody');for(const [k,l] of [['rating','本人評価'],...allFields]){const tr=el('tr');tr.append(el('th','',l));for(const r of rs)tr.append(k==='rating'?el('td','',rowState(r).rating):annotateNode(el('td'),r,k));b.append(tr)}t.append(b);const w=el('div','tablewrap');w.append(t);d.append(markerToolbar(),w)};
 function editCompany(r){const d=showDialog(r?'求人情報を編集':'企業を追加'),grid=el('div','editgrid'),inputs={};for(const [k,l] of [['name','企業名'],...fields,['employment','雇用形態'],['monthly','給与下限（万円・数値フィルター用）'],['days','年間休日（数値フィルター用）']]){const n=el(['name','job','address','employment','monthly','days'].includes(k)?'input':'textarea');if(['monthly','days'].includes(k)){n.type='number';n.step='any';n.min=0}n.value=r?.[k]??'';inputs[k]=n;grid.append(field(l,n))}d.append(grid);const tg=el('div','checks'),rg=el('div','checks'),tagChecks=[],regChecks=[];for(const [ls,box,arr,old] of [[tags,tg,tagChecks,r?.tags||[]],[regions,rg,regChecks,r?.regions||[]]])for(const v of ls){const l=el('label'),c=el('input');c.type='checkbox';c.checked=old.includes(v);arr.push([v,c]);l.append(c,document.createTextNode(v));box.append(l)}d.append(el('h3','','職種分類'),tg,el('h3','','地域分類'),rg);const b=el('button','primary','保存');b.onclick=()=>{try{const o={id:r?.id??Math.max(0,...data.map(x=>x.id))+1,tags:tagChecks.filter(x=>x[1].checked).map(x=>x[0]),regions:regChecks.filter(x=>x[1].checked).map(x=>x[0])};for(const [k,n] of Object.entries(inputs))o[k]=['monthly','days'].includes(k)?n.value===''?null:Number(n.value):n.value;const v=cleanRow(o);if(r)data[data.findIndex(x=>x.id===r.id)]=v;else data.push(v);selected=v.id;rowState(v);persist();$('dialog').close();render()}catch(e){alert(e.message)}};d.append(b)}
 $('add').onclick=()=>editCompany(null);
 $('export').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(payload(),null,2)],{type:'application/json'})),a=el('a');a.href=u;a.download='企業判断ノート_バックアップ.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 $('import').onclick=()=>$('file').click();
 $('file').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;const v=JSON.parse(await f.text());if(!confirm('読み込むデータを反映しますか？ 現在のデータは先にバックアップしてください。'))return;if(v.version===2){restore(v);mergeBaseline()}else if(v.version===1&&v.notes){for(const r of data){const x=v.notes[r.id];if(x){const st=rowState(r);if(ratings.includes(x.rating))st.rating=x.rating;if(typeof x.memo==='string')st.memo=x.memo;}}}else throw Error('対応していない形式です');persist();$('reset').click()}catch(e){alert('読み込み失敗：'+e.message)}finally{e.target.value=''}};
-render();
+$('markerToolbar').append(markerToolbar());setMarkerMode('normal');render();
 </script></body></html>
