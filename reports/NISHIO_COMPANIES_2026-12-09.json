@@ -1,0 +1,2579 @@
+{
+  "date": "2026-12-09",
+  "scope": "西尾市内企業紹介の指定82件",
+  "cityBase": "https://www.city.nishio.aichi.jp/kurashi/koyo/1001427/",
+  "pdf": "https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/010/367/r8_win.pdf",
+  "method": [
+    "第1段階：市の業種別企業紹介との照合。掲載は現在求人があることを保証しない。",
+    "第2段階：公式採用・ハローワーク・求人媒体・商工会議所・市の企業採用資料。個別未取得も明記。",
+    "第3段階：職種、勤務地、新卒と中途、休日内訳、古い求人の整合性点検。全社3回の独立外部調査は未完了。"
+  ],
+  "existing": [
+    {
+      "id": 19,
+      "name": "エムアイシーグループ",
+      "official": "www.micg.co.jp",
+      "city": "1002204"
+    },
+    {
+      "id": 68,
+      "name": "プリ・テックグループ",
+      "official": "www.pritech.co.jp",
+      "city": "1002204"
+    }
+  ],
+  "records": [
+    {
+      "id": 71,
+      "name": "西三河農業協同組合",
+      "official": "www.ja-nishimikawa.or.jp",
+      "city": "1002212",
+      "category": "農業・金融・協同組合",
+      "job": "営業・総合職",
+      "address": "西尾市内（配属店舗未確定）",
+      "salary": "月20.76～26.0352万円（営業求人）",
+      "benefits": "賞与年2回、家族手当",
+      "hours": "122日、8:30～17:30",
+      "requirements": "未経験可の掲載",
+      "work": "JAの金融・共済・営農等",
+      "notes": "旧営業求人と総合職求人は別。転勤範囲・受付状況要確認",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": 20.76,
+      "days": 122,
+      "employment": "正社員",
+      "tags": [
+        "農業・金融・協同組合",
+        "接客・販売"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://en-gage.net/ja-nishimikawa_saiyo/",
+        "https://tenshoku.mynavi.jp/company/406002/joblist/"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 72,
+      "name": "社会福祉法人くるみ会",
+      "official": "kurumikai.jp",
+      "city": "1002211",
+      "category": "医療・介護・福祉",
+      "job": "生活支援員・施設スタッフ",
+      "address": "西尾市家武町深篠115-1（支援員求人）等",
+      "salary": "公式施設スタッフ月24万円～（施設別条件要確認）",
+      "benefits": "未確認",
+      "hours": "4週8休・シフト",
+      "requirements": "職種別に資格等確認",
+      "work": "障害福祉施設の生活支援",
+      "notes": "夜勤専従21.2万円の別求人、新卒条件と混同しない",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": 24,
+      "days": null,
+      "employment": "正社員",
+      "tags": [
+        "医療・介護・福祉"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://kurumikai.jp/pages/126/",
+        "https://kurumikai.jp/pages/131/",
+        "https://nishio.or.jp/recruit.php?id=93&mode=detail"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 73,
+      "name": "医療法人社団福祉会",
+      "official": "takasu-hp.or.jp",
+      "city": "1002211",
+      "category": "医療・介護・福祉",
+      "job": "医療事務（高須病院）",
+      "address": "西尾市一色町赤羽上郷中113-1",
+      "salary": "未確認",
+      "benefits": "未確認",
+      "hours": "別媒体の休日111日と104日が一致せず保留",
+      "requirements": "関連資格歓迎の求人",
+      "work": "受付・診療報酬請求等",
+      "notes": "ハローワーク23120-04739061。職種別に休日等を再確認",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "医療・介護・福祉",
+        "一般事務・総務・経理"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.hellowork.mhlw.go.jp/kensaku/GECA110010.do?action=dispDetailBtn&kJKbn=1&kJNo=23120-04739061&screenId=GECA110010",
+        "https://eustyle.jp/career/15995556/A23213IE001igz63zvgqnjw"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 74,
+      "name": "医療法人仁医会",
+      "official": "jhn.or.jp",
+      "city": "1002211",
+      "category": "医療・介護・福祉",
+      "job": "介護助手・医療福祉職",
+      "address": "西尾市江原町西柄12（介護助手求人）",
+      "salary": "未確認",
+      "benefits": "未確認",
+      "hours": "介護助手求人115日、月9～10日休",
+      "requirements": "職種別資格確認",
+      "work": "医療・介護サービス",
+      "notes": "公式採用一覧に医療事務分類もあるが現在の個別募集は未確認",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": null,
+      "days": 115,
+      "employment": "その他・不明",
+      "tags": [
+        "医療・介護・福祉"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://jhn.or.jp/kyujin/kyujin/index.html",
+        "https://next.rikunabi.com/viewjob/jk3dfecfbe65bcfdd2/"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 75,
+      "name": "社会福祉法人誠正会",
+      "official": "seiseikai15.jp",
+      "city": "1002211",
+      "category": "医療・介護・福祉",
+      "job": "特養いちご・介護スタッフ",
+      "address": "西尾市市子町稲荷122",
+      "salary": "未確認",
+      "benefits": "未確認",
+      "hours": "未確認",
+      "requirements": "旧求人にトライアル雇用記載",
+      "work": "特別養護老人ホーム",
+      "notes": "23120-03537661等、現行募集・勤務条件未確定",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "医療・介護・福祉"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.hellowork.mhlw.go.jp/kensaku/GECA110010.do?action=dispDetailBtn&kJKbn=1&kJNo=23120-03537661&screenId=GECA110010"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 76,
+      "name": "社会福祉法人せんねん村",
+      "official": "www.sen-nen.or.jp",
+      "city": "1002211",
+      "category": "医療・介護・福祉",
+      "job": "中途・介護福祉職",
+      "address": "西尾市（施設別住所要確認）",
+      "salary": "未確認",
+      "benefits": "未確認",
+      "hours": "未確認",
+      "requirements": "職種別に確認",
+      "work": "高齢者福祉",
+      "notes": "公式中途採用ページあり。個別条件・配属未確定",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "医療・介護・福祉"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://sen-nen.or.jp/recruit/mid-career.html",
+        "https://sen-nen.or.jp/corporation/index.html"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 77,
+      "name": "社会福祉法人幡豆福祉会",
+      "official": "www.rdmiya.com",
+      "city": "1002211",
+      "category": "医療・介護・福祉",
+      "job": "訪問介護",
+      "address": "西尾市（訪問介護の就業先要確認）",
+      "salary": "月20.42～24.02万円（求人転載）",
+      "benefits": "賞与・退職金ありとの掲載、実績要確認",
+      "hours": "120日（訪問介護）",
+      "requirements": "介護関係資格を要確認",
+      "work": "高齢者支援",
+      "notes": "求人23120-03982661。別施設の残業1時間は流用しない",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": 20.42,
+      "days": 120,
+      "employment": "正社員",
+      "tags": [
+        "医療・介護・福祉"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://helloworkjob.jp/23120-03982661/",
+        "https://arwrk.net/recruit/vt8fjb4u7hc256k/9698921/"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 78,
+      "name": "医療法人米津会",
+      "official": "www.yonezu.jp",
+      "city": "1002211",
+      "category": "医療・介護・福祉",
+      "job": "介護・医療福祉職",
+      "address": "西尾市等（施設別）",
+      "salary": "未確認",
+      "benefits": "未確認",
+      "hours": "未確認",
+      "requirements": "施設・職種別",
+      "work": "高齢者介護等",
+      "notes": "公式採用案内あり、個別求人の待遇未確定",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "医療・介護・福祉"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.yonezu.jp/recruit/"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 79,
+      "name": "吉良ゴルフ株式会社",
+      "official": "www.kira-cc.jp",
+      "city": "1002213",
+      "category": "宿泊・飲食・サービス",
+      "job": "ゴルフ場スタッフ（旧パート求人）",
+      "address": "西尾市吉良町乙川北大山31",
+      "salary": "未確認",
+      "benefits": "未確認",
+      "hours": "未確認",
+      "requirements": "未確認",
+      "work": "ゴルフ場運営、旧求人全社68名・就業先64名",
+      "notes": "旧23120-01222361。正社員登用・現在の募集未確認",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "宿泊・飲食・サービス"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.hellowork.mhlw.go.jp/kensaku/GECA110010.do?action=dispDetailBtn&kJKbn=1&kJNo=23120-01222361&screenId=GECA110010"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 80,
+      "name": "株式会社クロト",
+      "official": "www.clotho-corp.jp",
+      "city": "1002213",
+      "category": "宿泊・飲食・サービス",
+      "job": "葬祭プランナー",
+      "address": "西尾市を含む西三河（配属先要確認）",
+      "salary": "西尾求人の金額未確定",
+      "benefits": "未確認",
+      "hours": "未確認",
+      "requirements": "未経験可の掲載",
+      "work": "冠婚葬祭・葬儀企画運営",
+      "notes": "岡崎の別求人25～30万円を流用しない。1909年創業との会社紹介",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "宿泊・飲食・サービス"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.r-agent.com/viewjob/jka9e8eef985c0172a/",
+        "https://www.clotho-corp.jp/company/"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 81,
+      "name": "株式会社経真",
+      "official": "www.asduskin.co.jp",
+      "city": "1002213",
+      "category": "宿泊・飲食・サービス",
+      "job": "ダスキン商品・介護用品の提案営業（新卒）",
+      "address": "西尾・安城・豊橋・幸田（新卒資料）",
+      "salary": "中途未確認",
+      "benefits": "未確認",
+      "hours": "未確認",
+      "requirements": "中途未確認",
+      "work": "清掃衛生商品、福祉介護用品等",
+      "notes": "2027新卒情報。西尾配属・中途条件未確定",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "宿泊・飲食・サービス",
+        "接客・販売"
+      ],
+      "regions": [
+        "西尾",
+        "安城"
+      ],
+      "sources": [
+        "https://job.mynavi.jp/27/pc/corpinfo/displayEmployment/index?corpId=246870&recruitingCourseId=27068713"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 82,
+      "name": "株式会社丸万",
+      "official": "www.maruman.net",
+      "city": "1002213",
+      "category": "宿泊・飲食・サービス",
+      "job": "店舗運営・店長候補",
+      "address": "西尾市上町南又七山41",
+      "salary": "未確認",
+      "benefits": "未確認",
+      "hours": "未確認",
+      "requirements": "未確認",
+      "work": "遊技店舗運営",
+      "notes": "公式正社員募集案内。配属・交替勤務等要確認",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": null,
+      "days": null,
+      "employment": "正社員",
+      "tags": [
+        "宿泊・飲食・サービス"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.maruman.net/recruit/"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 83,
+      "name": "株式会社三河湾リゾートリンクス",
+      "official": "www.linx-xspa.co.jp",
+      "city": "1002213",
+      "category": "宿泊・飲食・サービス",
+      "job": "ホテル・リゾート運営職（中途案内）",
+      "address": "西尾市吉良町宮崎中道下15",
+      "salary": "未確認",
+      "benefits": "未確認",
+      "hours": "未確認",
+      "requirements": "職種別要確認",
+      "work": "宿泊施設運営",
+      "notes": "公式中途受付案内と旧求人23120-03345761。職種別条件未確定",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "宿泊・飲食・サービス"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.linx-xspa.co.jp/recruit.php",
+        "https://www.hellowork.mhlw.go.jp/kensaku/GECA110010.do?action=dispDetailBtn&kJKbn=1&kJNo=23120-03345761&screenId=GECA110010"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 84,
+      "name": "株式会社レインボー（西尾自動車学校）",
+      "official": "www.nishio-ds.co.jp",
+      "city": "1002213",
+      "category": "宿泊・飲食・サービス",
+      "job": "一般事務",
+      "address": "西尾市八ツ面町猿待20",
+      "salary": "基本給20.6万円（求人転載）",
+      "benefits": "賞与前年度25～69万円、昇給あり",
+      "hours": "未確認",
+      "requirements": "経験不問・高卒・普通免許AT可との旧掲載",
+      "work": "教習所の事務",
+      "notes": "求人23050-11861961。勤務先・固定残業・募集継続を原票で確認",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": 20.6,
+      "days": null,
+      "employment": "正社員",
+      "tags": [
+        "宿泊・飲食・サービス",
+        "一般事務・総務・経理"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://helloworkjob.jp/23050-11861961/",
+        "https://nishio.or.jp/recruit.php?id=1&mode=employ"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 85,
+      "name": "株式会社三光食品",
+      "official": "sankou-shokuhin.jp",
+      "city": "1002210",
+      "category": "宿泊・飲食・サービス",
+      "job": "調理販売",
+      "address": "本社岡崎市大和町字塗御堂22-1、西尾店舗配属未確認",
+      "salary": "未確認",
+      "benefits": "未確認",
+      "hours": "未確認",
+      "requirements": "未確認",
+      "work": "商業施設内の和風ファストフード販売",
+      "notes": "正社員求人23050-12732161。西尾での募集条件は未確定",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "宿泊・飲食・サービス"
+      ],
+      "regions": [
+        "西尾",
+        "岡崎"
+      ],
+      "sources": [
+        "https://sankou-shokuhin-recruit.jp/job/-/info/list",
+        "https://www.hellowork.mhlw.go.jp/kensaku/GECA110010.do?action=dispDetailBtn&kJKbn=1&kJNo=23050-12732161&screenId=GECA110010"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 86,
+      "name": "ディレクトセン房株式会社",
+      "official": "directsb.co.jp",
+      "city": "1002209",
+      "category": "機械設計・CAD",
+      "job": "営業・調達",
+      "address": "西尾市鳥羽町西迫20-1",
+      "salary": "市資料学歴別初任給：高卒24万・大卒28万（中途未確認）",
+      "benefits": "賞与業績連動、退職金",
+      "hours": "資料121日、土日完全週休2日、8:30～17:15、残業10時間以下との会社説明",
+      "requirements": "中途要確認",
+      "work": "営業・調達、従業員28名・資本金5000万・1983年設立（資料）",
+      "notes": "別中途求人23120-03726761の手当内訳・総額未確定。新卒値は中途フィルターから除外",
+      "verified": "西尾市追加 2026/12/09｜市採用資料（新卒等・中途条件未確定）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "機械設計・CAD",
+        "接客・販売"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://job.goo.to/jobs/23120-03726761",
+        "https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/010/367/r8_win.pdf"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市採用資料（新卒等・中途条件未確定）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 87,
+      "name": "株式会社テクノアシスト",
+      "official": "www.technoassist.co.jp",
+      "city": "1002209",
+      "category": "機械設計・CAD",
+      "job": "機械設計（刈谷求人）",
+      "address": "本社西尾市吉良町白浜新田南五六21、刈谷求人・西尾配属未確定",
+      "salary": "基本22～28万円（刈谷求人）",
+      "benefits": "賞与2回、昇給1回、残業別",
+      "hours": "刈谷求人121日、土日",
+      "requirements": "未経験・第二新卒可（刈谷求人）",
+      "work": "機械設計等",
+      "notes": "西尾配属は保証なし。勤務地別条件確認",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": null,
+      "days": null,
+      "employment": "正社員",
+      "tags": [
+        "機械設計・CAD"
+      ],
+      "regions": [
+        "西尾",
+        "刈谷"
+      ],
+      "sources": [
+        "https://doda.jp/DodaFront/View/CompanyJobs/j_id__10009097810/",
+        "https://www.technoassist.co.jp/pages/19/"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 88,
+      "name": "株式会社ミナト電機",
+      "official": "www.minatodenki.jp",
+      "city": "1002209",
+      "category": "機械設計・CAD",
+      "job": "電機関連（求人職種詳細未確認）",
+      "address": "西尾市八ツ面町新御堂53-1",
+      "salary": "未確認",
+      "benefits": "未確認",
+      "hours": "旧別求人114日、現行未確定",
+      "requirements": "未確認",
+      "work": "電機関連事業",
+      "notes": "求人23120-04612561。旧23120-04019161の休日を現行に流用しない",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "機械設計・CAD"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://minatodenki.jp/",
+        "https://www.hellowork.mhlw.go.jp/kensaku/GECA110010.do?action=dispDetailBtn&kJKbn=1&kJNo=23120-04612561&screenId=GECA110010"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 89,
+      "name": "株式会社メカメイト",
+      "official": "www.mecha-mate.co.jp",
+      "city": "1002209",
+      "category": "機械設計・CAD",
+      "job": "機械設計（2D/3DCAD）",
+      "address": "西尾市戸ヶ崎（本社3-1-21、求人別住所あり）",
+      "salary": "月22～40万円（経験者求人）",
+      "benefits": "未確認",
+      "hours": "別求人115日、残業20時間と10時間の媒体差",
+      "requirements": "機械設計経験（掲載職種）",
+      "work": "大型機械等の設計",
+      "notes": "別採用一覧の24～50万円と混同しない。未経験枠・配属要確認",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": 22,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "機械設計・CAD"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://tenshoku.mynavi.jp/jobinfo-377336-5-8-1/",
+        "https://doda.jp/DodaFront/View/JobSearchDetail/j_jid__3015997244/",
+        "https://en-gage.net/mecha-mate/"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 90,
+      "name": "株式会社かど屋",
+      "official": "www.orphegroup.com",
+      "city": "1002206",
+      "category": "接客・販売",
+      "job": "販売・写真館関連（新卒資料）",
+      "address": "本社西尾市丁田町五助9、西尾・安城・岡崎等",
+      "salary": "中途未確認",
+      "benefits": "未確認",
+      "hours": "未確認",
+      "requirements": "中途未確認",
+      "work": "呉服・宝飾・写真館",
+      "notes": "撮影や画像制作業務の割合・中途募集確認",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "接客・販売"
+      ],
+      "regions": [
+        "西尾",
+        "安城",
+        "岡崎"
+      ],
+      "sources": [
+        "https://nishio.or.jp/recruit.php?id=75&mode=detail"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 91,
+      "name": "株式会社くわこや",
+      "official": "www.kuwakoya.com",
+      "city": "1002206",
+      "category": "接客・販売",
+      "job": "美容部員・化粧品販売",
+      "address": "本社西尾市肴町24、西尾市高畠町の求人",
+      "salary": "月25～28万円（求人掲載）",
+      "benefits": "未確認",
+      "hours": "旧中途104日、新卒108日（別条件）、シフト",
+      "requirements": "未経験可の掲載",
+      "work": "化粧品小売",
+      "notes": "最新の対象店舗休日・固定残業を再確認",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": 25,
+      "days": null,
+      "employment": "正社員",
+      "tags": [
+        "接客・販売"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.kuwakoya.com/carrier.php",
+        "https://jp.indeed.com/viewjob?jk=77e320d6e59e617d"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 92,
+      "name": "トリイ株式会社",
+      "official": "www.e-torii.co.jp",
+      "city": "1002206",
+      "category": "接客・販売",
+      "job": "営業",
+      "address": "西尾市一色町味浜江向36",
+      "salary": "未確認",
+      "benefits": "未確認",
+      "hours": "未確認",
+      "requirements": "未確認",
+      "work": "化学品・染料・食品調味料の商社",
+      "notes": "公式募集要項あり、個別条件未取得",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "接客・販売"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://e-torii.co.jp/recruit/",
+        "https://e-torii.co.jp/requirements/",
+        "https://nishio.or.jp/recruit.php?id=103&mode=detail"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 93,
+      "name": "ハートランド株式会社",
+      "official": "www.heartland-au.com",
+      "city": "1002206",
+      "category": "接客・販売",
+      "job": "携帯ショップ販売",
+      "address": "西尾等auショップ（店舗別）",
+      "salary": "給与体系選択制のため下限未確定、固定20h2.4384万円～の掲載",
+      "benefits": "賞与3.8ヶ月との求人記載",
+      "hours": "120日以上選択制との掲載、残業10h以内との広告",
+      "requirements": "未確認",
+      "work": "通信機器販売",
+      "notes": "休日選択により給与変更。旧110日求人とは別",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "接客・販売"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://careerindex.jp/job_offers/127390063"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 94,
+      "name": "愛知ダイハツ株式会社",
+      "official": "www.daihatsu-aichi.co.jp",
+      "city": "1002206",
+      "category": "接客・販売",
+      "job": "自動車販売・整備（事業分類）",
+      "address": "西尾市内企業紹介掲載、具体的店舗未確認",
+      "salary": "未確認",
+      "benefits": "未確認",
+      "hours": "未確認",
+      "requirements": "未確認",
+      "work": "自動車販売サービス",
+      "notes": "個別求人・勤務地・事務職の募集未取得",
+      "verified": "西尾市追加 2026/12/09｜市企業紹介のみ・個別求人未確認",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "接客・販売"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市企業紹介のみ・個別求人未確認",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 95,
+      "name": "三河日産自動車株式会社",
+      "official": "ni-mikawa.nissan-dealer.jp",
+      "city": "1002206",
+      "category": "接客・販売",
+      "job": "サポートクルー・事務（採用案内）",
+      "address": "西尾上町店等（配属未確定）",
+      "salary": "新卒大卒22.73万円、中途未確認",
+      "benefits": "未確認",
+      "hours": "新卒114日、中途未確認",
+      "requirements": "普通免許（採用案内）",
+      "work": "自動車販売店のサポート",
+      "notes": "新卒と中途を区別。事務職の採用継続未確認",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "接客・販売",
+        "一般事務・総務・経理"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://recruit.mikawa-n.biz/guideline/jimu.html",
+        "https://job.mynavi.jp/27/pc/search/corp238124/recruiting_course27017112/recruiting_course.html"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 96,
+      "name": "山下機械株式会社",
+      "official": "yamashita-machinery.com",
+      "city": "1002206",
+      "category": "接客・販売",
+      "job": "ルート営業",
+      "address": "西尾市山下町多茂ノ木30-1",
+      "salary": "別旧求人25.15～28.89万円、現行下限未確定",
+      "benefits": "未確認",
+      "hours": "121日（求人掲載）",
+      "requirements": "未経験可の掲載",
+      "work": "機械工具商社、99名、1966年設立、資本金9000万円（求人資料）",
+      "notes": "旧別求人の固定残業30hと混同しない",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": null,
+      "days": 121,
+      "employment": "その他・不明",
+      "tags": [
+        "接客・販売"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.r-agent.com/viewjob/jk12d6b85443db1b47/",
+        "https://www.r-agent.com/company/a3714/"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 97,
+      "name": "米津物産株式会社",
+      "official": "www.yonezu.co.jp",
+      "city": "1002206",
+      "category": "接客・販売",
+      "job": "中途募集案内（職種別要確認）",
+      "address": "西尾市紹介掲載、中途募集の西尾勤務地未確認",
+      "salary": "応相談",
+      "benefits": "未確認",
+      "hours": "120日表記に計画有給5日含む",
+      "requirements": "未確認",
+      "work": "商社",
+      "notes": "有給を除く休日と勤務地を確認。西尾配属を保証しない",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "接客・販売"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.yonezu.co.jp/career/"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 98,
+      "name": "カリツー株式会社",
+      "official": "www.karitsu.co.jp",
+      "city": "1002205",
+      "category": "物流・運輸",
+      "job": "事務総合職（配車・車両管理）",
+      "address": "西尾市江原町東塚田1-1",
+      "salary": "月21.71～28.2万円、基本17.15～21.59万円、固定なし",
+      "benefits": "賞与年2回30～150万円実績、昇給、退職金3年以上",
+      "hours": "113日、8～17時/20～翌5時、残業27h、2027年度116日予定",
+      "requirements": "未経験歓迎、18～59歳",
+      "work": "配車調整・車両管理、全社2930名・就業先70名",
+      "notes": "求人23110-13979261。全国転勤・夜勤の可能性、別広告24～30万円は混同しない",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": 21.71,
+      "days": 113,
+      "employment": "正社員",
+      "tags": [
+        "物流・運輸",
+        "一般事務・総務・経理"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.hellowork.mhlw.go.jp/kensaku/GECA110010.do?action=dispDetailBtn&kJKbn=1&kJNo=23110-13979261&screenId=GECA110010",
+        "https://next.rikunabi.com/viewjob/jk92c471fbd23715f8/"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 99,
+      "name": "株式会社アイラス",
+      "official": "ailas.co.jp",
+      "city": "1002203",
+      "category": "建設・施工・住宅",
+      "job": "事務・申請図面作成（パート）",
+      "address": "西尾市寺部町田中67-1",
+      "salary": "時給1200円、固定なし",
+      "benefits": "賞与なし、昇給実績20円/h、退職金なし",
+      "hours": "9～15時、週4～5日、日祝ほか",
+      "requirements": "Word・Excel基本、普通免許AT可",
+      "work": "水道・住宅設備・不動産、40名（求人票）",
+      "notes": "23120-04196761。1年契約・正社員登用なし。別に不動産営業求人",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "建設・施工・住宅",
+        "一般事務・総務・経理"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.hellowork.mhlw.go.jp/kensaku/GECA110010.do?action=dispDetailBtn&kJKbn=1&kJNo=23120-04196761&screenId=GECA110010",
+        "https://ricareer.jp/hellowork/23120-04422161/"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 100,
+      "name": "株式会社ウチヤマ",
+      "official": "uchiyama-mado.co.jp",
+      "city": "1002203",
+      "category": "建設・施工・住宅",
+      "job": "一般事務（旧求人）",
+      "address": "西尾市高落町河原前14-4",
+      "salary": "月20.2～23万円（旧転載）",
+      "benefits": "未確認",
+      "hours": "未確認",
+      "requirements": "初めてでも指導との旧広告",
+      "work": "見積・発注補助・補助金申請、住宅設備",
+      "notes": "原票再取得不可。現行募集と条件未確定",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "建設・施工・住宅",
+        "一般事務・総務・経理"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://hello-work.info/愛知県西尾市高落町河原前１４－４での求人/"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 101,
+      "name": "サン・シールド株式会社",
+      "official": "www.sunshield.co.jp",
+      "city": "1002203",
+      "category": "建設・施工・住宅",
+      "job": "シールド組立・CAD・IT・CGコンテンツ作成",
+      "address": "西尾市新村町山屋敷111",
+      "salary": "学歴別初任給大卒等22万・短大等20.5万、中途額未確認",
+      "benefits": "賞与年2回2ヶ月（勤続2年以上対象）、改給1回、寮・退職金",
+      "hours": "公式120日、完全土日、8～17時",
+      "requirements": "機械電気情報系、普通免許",
+      "work": "建設機械保守改造・現場支援、CAD/CG",
+      "notes": "入社後1年の現場実習後西尾工場。CG専任ではない。中途条件要確認",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "建設・施工・住宅",
+        "機械設計・CAD",
+        "3D・CG"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.sunshield.co.jp/requirements.php"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 102,
+      "name": "山旺建設株式会社",
+      "official": "www.sanyo-kensetu.co.jp",
+      "city": "1002203",
+      "category": "建設・施工・住宅",
+      "job": "建築・土木施工等（採用案内）",
+      "address": "西尾本社・豊明支店",
+      "salary": "中途未確認",
+      "benefits": "社保等",
+      "hours": "採用案内115日、日祝指定土曜",
+      "requirements": "中途要確認",
+      "work": "総合建設、1950年設立",
+      "notes": "新卒等の条件を中途に流用しない",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "建設・施工・住宅"
+      ],
+      "regions": [
+        "西尾",
+        "豊明"
+      ],
+      "sources": [
+        "https://www.sanyo-kensetu.co.jp/recruit/entry.html"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 103,
+      "name": "株式会社ダイセン",
+      "official": "www.daisen-g.com",
+      "city": "1002203",
+      "category": "建設・施工・住宅",
+      "job": "中途営業・技術職（別募集）",
+      "address": "西尾市吉良町岡山背撫山4-5",
+      "salary": "営業月23～35万円",
+      "benefits": "賞与2回・昇給1回・資格支援",
+      "hours": "営業9～18時、週休2日、120日表記に特別休暇10日・特別有給5日含む",
+      "requirements": "中途応募詳細確認",
+      "work": "建設営業、顧客対応",
+      "notes": "公式掲載が旧年。休日の内訳・募集継続・固定残業を確認",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": 23,
+      "days": null,
+      "employment": "正社員",
+      "tags": [
+        "建設・施工・住宅",
+        "接客・販売"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://daisen-recruit.daisen-g.com/entry/6406",
+        "https://daisen-recruit.daisen-g.com/entry/6407"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 104,
+      "name": "辻村工業株式会社",
+      "official": "www.tujimura.co.jp",
+      "city": "1002203",
+      "category": "建設・施工・住宅",
+      "job": "設備メンテナンス・施工管理（経験者）",
+      "address": "西尾市桜町中新田62",
+      "salary": "月25～45万円（本社求人一覧）",
+      "benefits": "未確認",
+      "hours": "115日、土日、8～18時",
+      "requirements": "経験者",
+      "work": "給排水・空調、施工管理・CAD",
+      "notes": "本社求人23120-04690961・04692061。幸田求人と区別。期限2027/2/28",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": 25,
+      "days": 115,
+      "employment": "正社員",
+      "tags": [
+        "建設・施工・住宅"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.hellowork.mhlw.go.jp/kensaku/GECA110010.do?action=dispDetailBtn&kJKbn=1&kJNo=23120-04690961&screenId=GECA110010"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 105,
+      "name": "株式会社都築建築",
+      "official": "tsudukikenchiku.jp",
+      "city": "1002203",
+      "category": "建設・施工・住宅",
+      "job": "建築関連（業種分類）",
+      "address": "西尾市内企業紹介掲載、就業先未確認",
+      "salary": "未確認",
+      "benefits": "未確認",
+      "hours": "未確認",
+      "requirements": "未確認",
+      "work": "建築業",
+      "notes": "個別求人条件未取得",
+      "verified": "西尾市追加 2026/12/09｜市企業紹介のみ・個別求人未確認",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "建設・施工・住宅"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市企業紹介のみ・個別求人未確認",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 106,
+      "name": "長坂建設興業株式会社",
+      "official": "nagasaka-kk.co.jp",
+      "city": "1002203",
+      "category": "建設・施工・住宅",
+      "job": "事務職（土木建設の書類作成）",
+      "address": "西尾市吉良町上横須賀神ノ木24",
+      "salary": "月20.5～27.5万円、基本18～25万＋特別2.5万、固定なし",
+      "benefits": "賞与2回5～32.5万実績、昇給、退職金3年以上",
+      "hours": "119日、土日、8～17時、残業5h",
+      "requirements": "経験不問",
+      "work": "書類作成・整理・電話対応、110名、資本金2700万、1957年設立",
+      "notes": "23120-04038661、期限2026/12/31。課長補佐以上固定残業あり。通勤上限1.2万",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": 20.5,
+      "days": 119,
+      "employment": "正社員",
+      "tags": [
+        "建設・施工・住宅",
+        "一般事務・総務・経理"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.hellowork.mhlw.go.jp/kensaku/GECA110010.do?action=dispDetailBtn&kJKbn=1&kJNo=23120-04038661&screenId=GECA110010"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 107,
+      "name": "藤井建設株式会社",
+      "official": "www.fujiikensetu.co.jp",
+      "city": "1002203",
+      "category": "建設・施工・住宅",
+      "job": "建設関連（業種分類）",
+      "address": "西尾市内企業紹介掲載、就業先未確認",
+      "salary": "未確認",
+      "benefits": "未確認",
+      "hours": "未確認",
+      "requirements": "未確認",
+      "work": "建設業",
+      "notes": "同名他社と区別、個別求人条件未取得",
+      "verified": "西尾市追加 2026/12/09｜市企業紹介のみ・個別求人未確認",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "建設・施工・住宅"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市企業紹介のみ・個別求人未確認",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 108,
+      "name": "まるひ建設株式会社",
+      "official": "www.maruhi-kensetsu.com",
+      "city": "1002203",
+      "category": "建設・施工・住宅",
+      "job": "建設関連（業種分類）",
+      "address": "西尾市内企業紹介掲載、就業先未確認",
+      "salary": "未確認",
+      "benefits": "未確認",
+      "hours": "未確認",
+      "requirements": "未確認",
+      "work": "建設業",
+      "notes": "個別求人条件未取得",
+      "verified": "西尾市追加 2026/12/09｜市企業紹介のみ・個別求人未確認",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "建設・施工・住宅"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市企業紹介のみ・個別求人未確認",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 109,
+      "name": "丸洋建設株式会社",
+      "official": "maruyoukensetu.jp",
+      "city": "1002203",
+      "category": "建設・施工・住宅",
+      "job": "建設関連（業種分類）",
+      "address": "西尾市内企業紹介掲載、就業先未確認",
+      "salary": "未確認",
+      "benefits": "未確認",
+      "hours": "未確認",
+      "requirements": "未確認",
+      "work": "建設業",
+      "notes": "個別求人条件未取得",
+      "verified": "西尾市追加 2026/12/09｜市企業紹介のみ・個別求人未確認",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "建設・施工・住宅"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市企業紹介のみ・個別求人未確認",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 110,
+      "name": "株式会社ゆい・リビング",
+      "official": "www.yui-living.jp",
+      "city": "1002203",
+      "category": "建設・施工・住宅",
+      "job": "住宅関連（業種分類）",
+      "address": "西尾市内企業紹介掲載、就業先未確認",
+      "salary": "未確認",
+      "benefits": "未確認",
+      "hours": "未確認",
+      "requirements": "未確認",
+      "work": "住宅・建設分野",
+      "notes": "個別求人条件未取得",
+      "verified": "西尾市追加 2026/12/09｜市企業紹介のみ・個別求人未確認",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "建設・施工・住宅"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市企業紹介のみ・個別求人未確認",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 111,
+      "name": "相生ユニビオ株式会社",
+      "official": "unibio.jp",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "西尾工場製造スタッフ",
+      "address": "西尾市下町丸山5",
+      "salary": "月19.5～25万円（求人転載）",
+      "benefits": "未確認",
+      "hours": "121日、8～17時、残業なしとの転載",
+      "requirements": "未確認",
+      "work": "みりん・酒類・発酵調味料",
+      "notes": "23120-03790461。営業求人もあるが別条件",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": 19.5,
+      "days": 121,
+      "employment": "正社員",
+      "tags": [
+        "製造・品質・生産技術",
+        "食品・飲料"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://helloworkjob.jp/23120-03790461/",
+        "https://www.hatalike.jp/viewjob/586d92c0a30db1a6/"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 112,
+      "name": "株式会社あいや",
+      "official": "www.matcha.co.jp",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "生産調整事務",
+      "address": "西尾市上町横町屋敷15（本社）",
+      "salary": "月21.1万円～（求人一覧）",
+      "benefits": "退職金あり、詳細要確認",
+      "hours": "土日祝、8:15～17:30、当該部門残業30～40h",
+      "requirements": "業界未経験歓迎、その他要確認",
+      "work": "抹茶製造・受発注・生産調整、116名、資本金3000万、1888年設立",
+      "notes": "会社紹介の平均20hと職種別30～40hを区別。HDの商品企画求人は別法人",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": 21.1,
+      "days": null,
+      "employment": "正社員",
+      "tags": [
+        "製造・品質・生産技術",
+        "一般事務・総務・経理",
+        "食品・飲料"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.r-agent.com/viewjob/jk3993434a947b3968/",
+        "https://www.r-agent.com/company/c7058/"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 113,
+      "name": "株式会社明吉製作所",
+      "official": "www.akiyosi.credesi.net",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "製造・切削加工・検査",
+      "address": "西尾市細池町",
+      "salary": "未確認",
+      "benefits": "未確認",
+      "hours": "121日（求人広告・商工会資料）",
+      "requirements": "未確認",
+      "work": "NC旋盤等で部品加工",
+      "notes": "給与・募集継続・夜勤要確認",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": null,
+      "days": 121,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://nishio.or.jp/recruit.php?id=64&mode=detail",
+        "https://jp.indeed.com/viewjob?jk=e5299b14be6641c0"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 114,
+      "name": "株式会社稲垣金型製作所",
+      "official": "inagaki-gp.jp",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "金型製作・成形加工",
+      "address": "西尾市吉良町",
+      "salary": "面接による、経験者優遇",
+      "benefits": "未確認",
+      "hours": "公式募集ページ100日",
+      "requirements": "経験者優遇",
+      "work": "プラスチック金型・成形・三次元測定",
+      "notes": "掲載時点・中途募集継続・残業未確認",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://inagaki-gp.jp/pc/recruit.html"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 115,
+      "name": "株式会社畔柳工業",
+      "official": "kuroyanagi.co.jp",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "製造（試作板金・検査等）",
+      "address": "西尾市小島町船向5-18-1",
+      "salary": "未確認",
+      "benefits": "未確認",
+      "hours": "121日（UIJ求人）",
+      "requirements": "未確認",
+      "work": "試作車・特装車などの製造",
+      "notes": "新卒原票とUIJ求人の対象を区別",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": null,
+      "days": 121,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.uij-aichi.jp/introduction/kuroyanagi/entry-1271.html"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 116,
+      "name": "光進工業株式会社",
+      "official": "www.koushin-k.co.jp",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "製造・表面処理等",
+      "address": "西尾市（詳細未確認）",
+      "salary": "未確認",
+      "benefits": "未確認",
+      "hours": "隔週土・日、長期連休（商工会資料）",
+      "requirements": "未確認",
+      "work": "電着塗装・焼付塗装・機械加工",
+      "notes": "商工会資料の対象年度・中途求人未確定",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://nishio.or.jp/recruit.php?id=97&mode=detail"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 117,
+      "name": "株式会社光南",
+      "official": "www.kounan-inc.co.jp",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "購買調達（終了求人）・別職求人あり",
+      "address": "西尾市花蔵寺町宮後17-3",
+      "salary": "未確認",
+      "benefits": "未確認",
+      "hours": "終了した購買調達124日、別求人120日",
+      "requirements": "購買調達・発注経験（終了求人）",
+      "work": "製造業",
+      "notes": "職種・掲載期間が異なるため休日を混同しない",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://employment.en-japan.com/desc_1435503/",
+        "https://www.hellowork.mhlw.go.jp/kensaku/GECA110010.do?action=dispDetailBtn&kJKbn=1&kJNo=23120-04366761&screenId=GECA110010"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 118,
+      "name": "榊原工業株式会社",
+      "official": "sk-shell.jp",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "製造（職種未確定）",
+      "address": "西尾市内企業紹介掲載、就業先未確認",
+      "salary": "未確認",
+      "benefits": "未確認",
+      "hours": "未確認",
+      "requirements": "未確認",
+      "work": "鋳造用中子製造",
+      "notes": "公式製品・会社紹介確認、個別求人未取得",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://sk-shell.jp/"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 119,
+      "name": "株式会社鈴木研磨（市掲載：鈴木研磨工業所）",
+      "official": "www.suzukikenma.com",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "営業・製造職",
+      "address": "西尾市羽塚町坊山63-2",
+      "salary": "未確認",
+      "benefits": "未確認",
+      "hours": "未確認",
+      "requirements": "未確認",
+      "work": "機械部品、治工具、試作、研磨",
+      "notes": "公式2026/2/25募集案内。旧社名表記と公式現社名照合、条件未取得",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術",
+        "接客・販売"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.suzukikenma.com/"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 120,
+      "name": "株式会社南山園",
+      "official": "nanzanen.jp",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "茶製造・販売（職種未確定）",
+      "address": "西尾市紹介掲載、具体的就業先未確認",
+      "salary": "未確認",
+      "benefits": "未確認",
+      "hours": "未確認",
+      "requirements": "未確認",
+      "work": "茶栽培・製造・販売",
+      "notes": "公式事業と採用案内確認。西尾配属と中途条件未取得",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://nanzanen.jp/"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 121,
+      "name": "株式会社ハズ（市掲載：バズ）",
+      "official": "www.has-jp.com",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "機械技術職（求人転載）",
+      "address": "西尾市寺津町五十間南1-2",
+      "salary": "月20.81～30.3万円（転載）",
+      "benefits": "未確認",
+      "hours": "未確認",
+      "requirements": "未確認",
+      "work": "水道用鋳鉄異形管の設計・製造",
+      "notes": "市掲載のバズはリンク先公式名ハズ。別法人として二重登録しない。求人原票未確認",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": 20.81,
+      "days": null,
+      "employment": "正社員",
+      "tags": [
+        "製造・品質・生産技術"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.has-jp.com/",
+        "https://job.goo.to/works/automobile-manufacturing/city-aichi-nishio-city"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 122,
+      "name": "油圧機工業有限会社",
+      "official": "www.yuatsuki.com",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "機械開発・設計・製造等",
+      "address": "西尾市（詳細未確認）",
+      "salary": "未確認",
+      "benefits": "未確認",
+      "hours": "日祝隔週土曜（商工会資料）",
+      "requirements": "未確認",
+      "work": "油圧機械の開発・販売・保守",
+      "notes": "商工会資料時点・中途求人未確定",
+      "verified": "西尾市追加 2026/12/09｜個別資料・求人掲載の確認（原文または検索結果）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術",
+        "機械設計・CAD"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://nishio.or.jp/recruit.php?id=105&mode=detail"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "個別資料・求人掲載の確認（原文または検索結果）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 123,
+      "name": "アイシン機工株式会社",
+      "official": "aisin-kiko.jp",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "製造・物流・保全・検査（市採用資料）",
+      "address": "西尾市吉良町友国池上70-6、刈谷等",
+      "salary": "資料の学歴別初任給：19万／23万。中途給与・固定残業未確認",
+      "benefits": "賞与5.3ヶ月（2025）、退職金（資料）",
+      "hours": "121日、週休2日、工場8～16:50（資料）",
+      "requirements": "中途の応募要件未確認",
+      "work": "自動車部品、2760名、資本金41億、1956年（市資料）",
+      "notes": "配属・転勤あり。新卒等の資料値であり、中途求人として未確定。",
+      "verified": "西尾市追加 2026/12/09｜市採用資料（新卒等・中途条件未確定）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術"
+      ],
+      "regions": [
+        "西尾",
+        "刈谷"
+      ],
+      "sources": [
+        "https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/010/367/r8_win.pdf#page=5"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市採用資料（新卒等・中途条件未確定）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 124,
+      "name": "アイチセラテック株式会社",
+      "official": "www.aicera.co.jp",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "耐火物製造（市採用資料）",
+      "address": "西尾市楠村町明神後2",
+      "salary": "資料の学歴別初任給：19.1万／21.2万。中途給与・固定残業未確認",
+      "benefits": "賞与2回・昇給1回・退職金（資料）",
+      "hours": "123日、週休2日、8～17時（資料）",
+      "requirements": "中途の応募要件未確認",
+      "work": "耐火物、71名、資本金5000万、1938年（市資料）",
+      "notes": "東海市拠点への異動等確認。新卒等の資料値であり、中途求人として未確定。",
+      "verified": "西尾市追加 2026/12/09｜市採用資料（新卒等・中途条件未確定）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/010/367/r8_win.pdf#page=7"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市採用資料（新卒等・中途条件未確定）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 125,
+      "name": "朝日精密工業株式会社",
+      "official": "www.asahi-smt.jp",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "金型設計・製造・CAD/CAM（市採用資料）",
+      "address": "西尾市吉良町友国池上70-3",
+      "salary": "資料の学歴別初任給：19.5万／22万。中途給与・固定残業未確認",
+      "benefits": "賞与2回・資格支援（資料）",
+      "hours": "115日、完全週休2日、8～17時（資料）",
+      "requirements": "中途の応募要件未確認",
+      "work": "プラスチック金型、49名、資本金1200万、1956年（市資料）",
+      "notes": "資料では転勤なし。新卒等の資料値であり、中途求人として未確定。",
+      "verified": "西尾市追加 2026/12/09｜市採用資料（新卒等・中途条件未確定）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術",
+        "機械設計・CAD"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/010/367/r8_win.pdf#page=9"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市採用資料（新卒等・中途条件未確定）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 126,
+      "name": "旭鉄工株式会社",
+      "official": "www.asahi-tekko.co.jp",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "品質保証・生産技術・製造・工務（市採用資料）",
+      "address": "西尾工場寺津町一ノ割1-1、本社碧南",
+      "salary": "資料の学歴別初任給：19.15万／22.05万。中途給与・固定残業未確認",
+      "benefits": "賞与2回（資料）",
+      "hours": "121日、週休2日、8～17時、製造交替5:30～14:30/14:30～23:30（資料）",
+      "requirements": "中途の応募要件未確認",
+      "work": "自動車部品、406名、資本金2700万、1941年（市資料）",
+      "notes": "交替勤務・職種別配属確認。新卒等の資料値であり、中途求人として未確定。",
+      "verified": "西尾市追加 2026/12/09｜市採用資料（新卒等・中途条件未確定）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術"
+      ],
+      "regions": [
+        "西尾",
+        "碧南"
+      ],
+      "sources": [
+        "https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/010/367/r8_win.pdf#page=10"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市採用資料（新卒等・中途条件未確定）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 127,
+      "name": "朝日理化株式会社",
+      "official": "www.asahi-rk.jp",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "生産技術・製造（市採用資料）",
+      "address": "西尾市西浅井町尾ヶ山5-96",
+      "salary": "資料の学歴別初任給：19.5万／22万。中途給与・固定残業未確認",
+      "benefits": "賞与2回（資料）",
+      "hours": "115日、完全週休2日、8～17時ほか夜勤（資料）",
+      "requirements": "中途の応募要件未確認",
+      "work": "プラスチック射出成形、106名、資本金1200万、1974年（市資料）",
+      "notes": "夜勤の対象職種確認。新卒等の資料値であり、中途求人として未確定。",
+      "verified": "西尾市追加 2026/12/09｜市採用資料（新卒等・中途条件未確定）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/010/367/r8_win.pdf#page=12"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市採用資料（新卒等・中途条件未確定）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 128,
+      "name": "石川精機株式会社",
+      "official": "ishikawaseiki.com",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "生産技術・総務経理・製造（市採用資料）",
+      "address": "西尾市寺津町五十間7",
+      "salary": "資料の学歴別初任給：19万／21万。中途給与・固定残業未確認",
+      "benefits": "賞与2回・退職金・OJT（資料）",
+      "hours": "121日、週休2日、8～17:10/20～翌5:10（資料）",
+      "requirements": "中途の応募要件未確認",
+      "work": "製造、116名、資本金1000万、1980年（市資料）",
+      "notes": "総務経理の中途募集確認。新卒等の資料値であり、中途求人として未確定。",
+      "verified": "西尾市追加 2026/12/09｜市採用資料（新卒等・中途条件未確定）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術",
+        "一般事務・総務・経理"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/010/367/r8_win.pdf#page=14"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市採用資料（新卒等・中途条件未確定）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 129,
+      "name": "株式会社イナテック",
+      "official": "www.inatec-corp.com",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "品質・生産技術・製造・技術職（市採用資料）",
+      "address": "西尾市鳥羽町大入20-1",
+      "salary": "資料の学歴別初任給：19万／22万。中途給与・固定残業未確認",
+      "benefits": "賞与約5ヶ月、退職金・確定拠出年金（資料）",
+      "hours": "121日、完全土日、8～17時、部門別フレックス（資料）",
+      "requirements": "中途の応募要件未確認",
+      "work": "部品加工、404名、資本金4000万、1963年（市資料）",
+      "notes": "入社時有給10日の資料、部門差確認。新卒等の資料値であり、中途求人として未確定。",
+      "verified": "西尾市追加 2026/12/09｜市採用資料（新卒等・中途条件未確定）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/010/367/r8_win.pdf#page=19"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市採用資料（新卒等・中途条件未確定）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 130,
+      "name": "岩瀬鉄工株式会社",
+      "official": "iws-iron.jp",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "製造・保全（市採用資料）",
+      "address": "西尾市法光寺町流38-1、八ツ面等",
+      "salary": "資料の学歴別初任給：19.2万／20.6万。中途給与・固定残業未確認",
+      "benefits": "賞与2回、退職金、資格支援（資料）",
+      "hours": "121日、完全週休2日、8～17時/20～翌5時（資料）",
+      "requirements": "中途の応募要件未確認",
+      "work": "鉄工、61名、資本金1000万、1956年（市資料）",
+      "notes": "市内拠点異動・夜勤確認。新卒等の資料値であり、中途求人として未確定。",
+      "verified": "西尾市追加 2026/12/09｜市採用資料（新卒等・中途条件未確定）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/010/367/r8_win.pdf#page=21"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市採用資料（新卒等・中途条件未確定）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 131,
+      "name": "大野精工株式会社",
+      "official": "www.ohnoseiko.com",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "設計・技術・製造等（市採用資料）",
+      "address": "西尾市下羽角町大縄35-1",
+      "salary": "資料の学歴別初任給：19.5万／21.5万。中途給与・固定残業未確認",
+      "benefits": "賞与2回（資料）",
+      "hours": "117日、週休2日、土曜年2回、8～17時（資料）",
+      "requirements": "中途の応募要件未確認",
+      "work": "精密加工、111名、資本金1500万、2001年（市資料）",
+      "notes": "夜勤手当等、職種別確認。新卒等の資料値であり、中途求人として未確定。",
+      "verified": "西尾市追加 2026/12/09｜市採用資料（新卒等・中途条件未確定）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術",
+        "機械設計・CAD"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/010/367/r8_win.pdf#page=23"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市採用資料（新卒等・中途条件未確定）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 132,
+      "name": "株式会社オティックス",
+      "official": "www.otics.co.jp",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "設計・品質・生産技術・営業・製造（市採用資料）",
+      "address": "西尾市中畑町浜田下10、豊田・蒲郡等",
+      "salary": "資料の学歴別初任給：19.15万／23万。中途給与・固定残業未確認",
+      "benefits": "賞与2回、確定拠出年金（資料）",
+      "hours": "121日、週休2日、8～17時、一部交替・フレックス（資料）",
+      "requirements": "中途の応募要件未確認",
+      "work": "自動車部品、3468名（国内外）、資本金3000万、1949年（市資料）",
+      "notes": "配属地、単体とグループ人数の区別。新卒等の資料値であり、中途求人として未確定。",
+      "verified": "西尾市追加 2026/12/09｜市採用資料（新卒等・中途条件未確定）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術",
+        "機械設計・CAD",
+        "接客・販売"
+      ],
+      "regions": [
+        "西尾",
+        "豊田"
+      ],
+      "sources": [
+        "https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/010/367/r8_win.pdf#page=24"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市採用資料（新卒等・中途条件未確定）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 133,
+      "name": "金山化成株式会社",
+      "official": "www.kk-g.co.jp",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "設計・品質・生産技術・営業・製造（市採用資料）",
+      "address": "西尾市宮町260",
+      "salary": "資料の学歴別初任給：18.963万／22.2525万。中途給与・固定残業未確認",
+      "benefits": "賞与2回＋決算の場合、退職金等（資料）",
+      "hours": "121日表記に計画有給3日、完全週休2日、8～17時/17～翌2時（資料）",
+      "requirements": "中途の応募要件未確認",
+      "work": "成形加工、279名、資本金9511万、1960年（市資料）",
+      "notes": "有給除外時118日相当、他拠点異動。新卒等の資料値であり、中途求人として未確定。",
+      "verified": "西尾市追加 2026/12/09｜市採用資料（新卒等・中途条件未確定）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術",
+        "機械設計・CAD",
+        "接客・販売"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/010/367/r8_win.pdf#page=25"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市採用資料（新卒等・中途条件未確定）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 134,
+      "name": "木下製網株式会社",
+      "official": "www.muketsu.co.jp",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "製造（市採用資料）",
+      "address": "西尾市西幡豆町",
+      "salary": "資料の学歴別初任給：19.5万／22万。中途給与・固定残業未確認",
+      "benefits": "賞与2回（資料）",
+      "hours": "112日、週休2日、8～17時（資料）",
+      "requirements": "中途の応募要件未確認",
+      "work": "製網、105名、資本金1億、1948年（市資料）",
+      "notes": "資料では転勤なし。新卒等の資料値であり、中途求人として未確定。",
+      "verified": "西尾市追加 2026/12/09｜市採用資料（新卒等・中途条件未確定）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/010/367/r8_win.pdf#page=26"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市採用資料（新卒等・中途条件未確定）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 135,
+      "name": "株式会社キラ・コーポレーション",
+      "official": "www.kiracorp.co.jp",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "設計・営業・生産管理・製造（市採用資料）",
+      "address": "西尾市吉良町富好新田中川並39-1",
+      "salary": "資料の学歴別初任給：18.435万／21.635万。中途給与・固定残業未確認",
+      "benefits": "賞与2回、資格支援（資料）",
+      "hours": "115日、土日一部土曜出勤、8～17:05（資料）",
+      "requirements": "中途の応募要件未確認",
+      "work": "工作機械、101名、資本金7500万、1944年（市資料）",
+      "notes": "実務経験・配属条件確認。新卒等の資料値であり、中途求人として未確定。",
+      "verified": "西尾市追加 2026/12/09｜市採用資料（新卒等・中途条件未確定）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術",
+        "機械設計・CAD",
+        "接客・販売"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/010/367/r8_win.pdf#page=27"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市採用資料（新卒等・中途条件未確定）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 136,
+      "name": "株式会社キンテック",
+      "official": "www.kintec.co.jp",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "工務・生産管理・製造・保全（市採用資料）",
+      "address": "西尾市米津町雨堀52、安城等",
+      "salary": "資料の学歴別初任給：19.8万／23.5万。中途給与・固定残業未確認",
+      "benefits": "賞与2回、退職金3年以上（資料）",
+      "hours": "121日、週休2日、8～17:05ほか交替（資料）",
+      "requirements": "中途の応募要件未確認",
+      "work": "製造、168名（2025/10）、資本金5808万、1956年（市資料）",
+      "notes": "夜勤・安城への異動確認。新卒等の資料値であり、中途求人として未確定。",
+      "verified": "西尾市追加 2026/12/09｜市採用資料（新卒等・中途条件未確定）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術"
+      ],
+      "regions": [
+        "西尾",
+        "安城"
+      ],
+      "sources": [
+        "https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/010/367/r8_win.pdf#page=28"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市採用資料（新卒等・中途条件未確定）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 137,
+      "name": "寿金属工業株式会社",
+      "official": "www.kotobukikinzoku.co.jp",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "設計・生産技術・製造・保全（市採用資料）",
+      "address": "西尾市法光寺町北山1、碧南等",
+      "salary": "資料の学歴別初任給：19.5万／23.1万。中途給与・固定残業未確認",
+      "benefits": "賞与3回（資料）",
+      "hours": "120日、完全週休2日、8～17時/19～翌4時（資料）",
+      "requirements": "中途の応募要件未確認",
+      "work": "金属加工、359名、資本金6600万、1953年（市資料）",
+      "notes": "西尾・碧南配属と夜勤。新卒等の資料値であり、中途求人として未確定。",
+      "verified": "西尾市追加 2026/12/09｜市採用資料（新卒等・中途条件未確定）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術",
+        "機械設計・CAD"
+      ],
+      "regions": [
+        "西尾",
+        "碧南"
+      ],
+      "sources": [
+        "https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/010/367/r8_win.pdf#page=31"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市採用資料（新卒等・中途条件未確定）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 138,
+      "name": "阪部工業株式会社",
+      "official": "www.sakabekogyo.jp",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "鋳造・加工関連（市採用資料）",
+      "address": "西尾市中畑町水荒井8、上矢田町汐川1-1",
+      "salary": "資料の学歴別初任給：19.42万／22.9万。中途給与・固定残業未確認",
+      "benefits": "賞与2回（資料）",
+      "hours": "115日、週休2日、8～17時等複数交替（資料）",
+      "requirements": "中途の応募要件未確認",
+      "work": "鋳鉄・加工、259名、資本金1000万、1951年（市資料）",
+      "notes": "シフト・部署確認。新卒等の資料値であり、中途求人として未確定。",
+      "verified": "西尾市追加 2026/12/09｜市採用資料（新卒等・中途条件未確定）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/010/367/r8_win.pdf#page=33"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市採用資料（新卒等・中途条件未確定）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 139,
+      "name": "三周全工業株式会社",
+      "official": "sanshu-zen.jp",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "製造・溶接・プレス等（市採用資料）",
+      "address": "西尾市上矢田町郷後22",
+      "salary": "資料の学歴別初任給：19.8万／23.5万。中途給与・固定残業未確認",
+      "benefits": "賞与2回、前年度計3.69ヶ月（資料）",
+      "hours": "120日、週休2日、8～16:50（資料）",
+      "requirements": "中途の応募要件未確認",
+      "work": "部品製造、71名、資本金1000万、1973年（市資料）",
+      "notes": "教育制度と中途未経験条件確認。新卒等の資料値であり、中途求人として未確定。",
+      "verified": "西尾市追加 2026/12/09｜市採用資料（新卒等・中途条件未確定）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/010/367/r8_win.pdf#page=34"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市採用資料（新卒等・中途条件未確定）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 140,
+      "name": "柴田工業株式会社",
+      "official": "www.shibatakk.com",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "設計・生産技術・製造・保全・情報システム（市採用資料）",
+      "address": "西尾市下矢田町治部田15-1",
+      "salary": "資料の学歴別初任給：19万／22万。中途給与・固定残業未確認",
+      "benefits": "賞与2回（資料）",
+      "hours": "120日、完全週休2日、8～17時、部門別夜勤（資料）",
+      "requirements": "中途の応募要件未確認",
+      "work": "製造、178名、資本金2800万、1959年（市資料）",
+      "notes": "IT部門の中途募集確認。新卒等の資料値であり、中途求人として未確定。",
+      "verified": "西尾市追加 2026/12/09｜市採用資料（新卒等・中途条件未確定）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術",
+        "機械設計・CAD"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/010/367/r8_win.pdf#page=37"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市採用資料（新卒等・中途条件未確定）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 141,
+      "name": "株式会社杉浦製作所",
+      "official": "ssc-ltd.co.jp",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "設計・品質・生産技術・営業・人事総務・製造（市採用資料）",
+      "address": "西尾市寺津町宮越22",
+      "salary": "資料の学歴別初任給：高卒総合19.6万・一般18.8万／大卒総合22.8万・一般19.2万。中途給与・固定残業未確認",
+      "benefits": "賞与2回計5.1ヶ月、退職金等（資料）",
+      "hours": "121日（2025）、完全週休2日、8～17時、部門別交替・フレックス（資料）",
+      "requirements": "中途の応募要件未確認",
+      "work": "製造、551名、資本金4800万、1939年（市資料）",
+      "notes": "一般職と総合職の給与差、転勤確認。新卒等の資料値であり、中途求人として未確定。",
+      "verified": "西尾市追加 2026/12/09｜市採用資料（新卒等・中途条件未確定）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術",
+        "一般事務・総務・経理",
+        "機械設計・CAD",
+        "接客・販売"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/010/367/r8_win.pdf#page=38"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市採用資料（新卒等・中途条件未確定）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 142,
+      "name": "株式会社スギヤス",
+      "official": "www.bishamon.co.jp",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "設計・生産技術・営業・製造（市採用資料）",
+      "address": "本社高浜市本郷町4-3-21、西尾・高浜拠点",
+      "salary": "資料の学歴別初任給：18.85万／22.51万。中途給与・固定残業未確認",
+      "benefits": "2024賞与7.7ヶ月（決算込み）（資料）",
+      "hours": "120日、完全週休2日、8～17:10（資料）",
+      "requirements": "中途の応募要件未確認",
+      "work": "機械製造、337名、資本金8800万、1949年（市資料）",
+      "notes": "賞与は年度実績、勤務地別中途条件確認。新卒等の資料値であり、中途求人として未確定。",
+      "verified": "西尾市追加 2026/12/09｜市採用資料（新卒等・中途条件未確定）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術",
+        "機械設計・CAD",
+        "接客・販売"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/010/367/r8_win.pdf#page=39"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市採用資料（新卒等・中途条件未確定）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 143,
+      "name": "鈴木鉄工株式会社",
+      "official": "www.ns-tech.jp",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "生産技術・生産管理・製造・検査（市採用資料）",
+      "address": "西尾市西浅井町道坂1-1",
+      "salary": "資料の学歴別初任給：19.2528万／21万。中途給与・固定残業未確認",
+      "benefits": "賞与2回（資料）",
+      "hours": "121日、週休2日、8～17時（資料）",
+      "requirements": "中途の応募要件未確認",
+      "work": "鉄工、110名、資本金3000万、1983年（市資料）",
+      "notes": "西尾・碧南異動可能性。新卒等の資料値であり、中途求人として未確定。",
+      "verified": "西尾市追加 2026/12/09｜市採用資料（新卒等・中途条件未確定）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/010/367/r8_win.pdf#page=40"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市採用資料（新卒等・中途条件未確定）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 144,
+      "name": "株式会社セイワ",
+      "official": "www.seiwa-1.co.jp",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "生産技術・営業・製造（市採用資料）",
+      "address": "西尾市長縄町井ノ元10-1",
+      "salary": "資料の学歴別初任給：19.5万／22万＋手当。中途給与・固定残業未確認",
+      "benefits": "賞与2回（資料）",
+      "hours": "114日、週休2日、8～17時、部門差（資料）",
+      "requirements": "中途の応募要件未確認",
+      "work": "製造、65名、資本金2500万、1982年（市資料）",
+      "notes": "部署別時間・手当確認。新卒等の資料値であり、中途求人として未確定。",
+      "verified": "西尾市追加 2026/12/09｜市採用資料（新卒等・中途条件未確定）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術",
+        "接客・販売"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/010/367/r8_win.pdf#page=43"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市採用資料（新卒等・中途条件未確定）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 145,
+      "name": "中日本鋳工株式会社",
+      "official": "www.nakachuko.co.jp",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "設計・生産技術・製造・検査（市採用資料）",
+      "address": "西尾市港町6-6、吉良工場等",
+      "salary": "資料の学歴別初任給：20.6万／21.5万。中途給与・固定残業未確認",
+      "benefits": "賞与2回、入社時有給20日（資料）（資料）",
+      "hours": "120日、完全週休2日、交替あり、会社説明残業10h以下（資料）",
+      "requirements": "中途の応募要件未確認",
+      "work": "鋳造、178名、資本金3000万、1943年（市資料）",
+      "notes": "配属別残業・新卒有給の中途適用確認。新卒等の資料値であり、中途求人として未確定。",
+      "verified": "西尾市追加 2026/12/09｜市採用資料（新卒等・中途条件未確定）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術",
+        "機械設計・CAD"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/010/367/r8_win.pdf#page=48"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市採用資料（新卒等・中途条件未確定）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 146,
+      "name": "株式会社ニノミヤ",
+      "official": "www.ninomiya-gr.co.jp",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "生産技術・製造・検査（市採用資料）",
+      "address": "西尾市横手町川東新田17-1",
+      "salary": "資料の学歴別初任給：高卒製造20.5万・検査19.5万／大卒理26万・文25万・製造23万・検査22万。中途給与・固定残業未確認",
+      "benefits": "賞与2回、2025実績3.6ヶ月＋決算（資料）",
+      "hours": "118日＋指定有給3日、完全週休2日、6～15/8～17/13～22（資料）",
+      "requirements": "中途の応募要件未確認",
+      "work": "製造、128名、資本金2400万、1946年創業（市資料）",
+      "notes": "職種別初任給、計画有給区別。新卒等の資料値であり、中途求人として未確定。",
+      "verified": "西尾市追加 2026/12/09｜市採用資料（新卒等・中途条件未確定）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/010/367/r8_win.pdf#page=50"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市採用資料（新卒等・中途条件未確定）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 147,
+      "name": "丸藤精工株式会社",
+      "official": "www.marufuji-seiko.com",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "製造・検査（市採用資料）",
+      "address": "西尾市鵜ヶ池町五林88",
+      "salary": "資料の学歴別初任給：高卒機械21.1万（交替手当等込み）・検査18.5万（2025）。中途給与・固定残業未確認",
+      "benefits": "賞与2回、退職金（資料）",
+      "hours": "120日、完全週休2日、8～17時/20～翌5時（資料）",
+      "requirements": "中途の応募要件未確認",
+      "work": "精密加工、235名、資本金3570万、1964年（市資料）",
+      "notes": "交替込み給与と基本給を区別。新卒等の資料値であり、中途求人として未確定。",
+      "verified": "西尾市追加 2026/12/09｜市採用資料（新卒等・中途条件未確定）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/010/367/r8_win.pdf#page=57"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市採用資料（新卒等・中途条件未確定）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 148,
+      "name": "株式会社ミワテック",
+      "official": "www.miwagroup.jp",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "製造・検査・金型（市採用資料）",
+      "address": "西尾市東浅井町不毛93",
+      "salary": "資料の学歴別初任給：高卒軽作業18.62万・生産18.8万／大卒19.5～21万。中途給与・固定残業未確認",
+      "benefits": "賞与2回（資料）",
+      "hours": "120日、完全週休2日、8～17時/20～翌5時（資料）",
+      "requirements": "中途の応募要件未確認",
+      "work": "樹脂・金型、86名、資本金1000万、1973年（市資料）",
+      "notes": "交替・部門別待遇確認。新卒等の資料値であり、中途求人として未確定。",
+      "verified": "西尾市追加 2026/12/09｜市採用資料（新卒等・中途条件未確定）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/010/367/r8_win.pdf#page=58"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市採用資料（新卒等・中途条件未確定）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 149,
+      "name": "メイティックス株式会社",
+      "official": "www.matix.co.jp",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "技術・総合職・人事等（市採用資料）",
+      "address": "西尾市中畑町安左東18",
+      "salary": "資料の学歴別初任給：19万／23万。中途給与・固定残業未確認",
+      "benefits": "賞与2回（資料）",
+      "hours": "120日、週休2日、8～17時（資料）",
+      "requirements": "中途の応募要件未確認",
+      "work": "製造、220名、資本金4800万、1958年設立・1921年創業（市資料）",
+      "notes": "転勤・事務中途募集確認。新卒等の資料値であり、中途求人として未確定。",
+      "verified": "西尾市追加 2026/12/09｜市採用資料（新卒等・中途条件未確定）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/010/367/r8_win.pdf#page=59"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市採用資料（新卒等・中途条件未確定）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    },
+    {
+      "id": 150,
+      "name": "株式会社弥富製作所",
+      "official": "yatomiss.com",
+      "city": "1002204",
+      "category": "製造・品質・生産技術",
+      "job": "製造・検査・保全（市採用資料）",
+      "address": "西尾市鎌谷町元屋敷115",
+      "salary": "資料の学歴別初任給：19.54万／21.4万。中途給与・固定残業未確認",
+      "benefits": "賞与2回計4.2ヶ月（2025）、退職金（資料）",
+      "hours": "115日、完全週休2日、8～17時（資料）",
+      "requirements": "中途の応募要件未確認",
+      "work": "産業機械加工、48名、資本金1000万、1987年設立・1954年創業（市資料）",
+      "notes": "中途の初任給・残業・募集継続確認。新卒等の資料値であり、中途求人として未確定。",
+      "verified": "西尾市追加 2026/12/09｜市採用資料（新卒等・中途条件未確定）",
+      "monthly": null,
+      "days": null,
+      "employment": "その他・不明",
+      "tags": [
+        "製造・品質・生産技術"
+      ],
+      "regions": [
+        "西尾"
+      ],
+      "sources": [
+        "https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/010/367/r8_win.pdf#page=60"
+      ],
+      "stage1": "市内企業紹介の名称・リンク照合",
+      "stage2": "市採用資料（新卒等・中途条件未確定）",
+      "stage3": "職種・勤務地・雇用形態・旧/新卒条件の混同を防ぐ整合性点検。独立した第3出典の確認は未完了。"
+    }
+  ],
+  "counts": {
+    "requested": 82,
+    "new": 80,
+    "existing": 2,
+    "individualSources": 74,
+    "cityOnly": 6,
+    "pdf": 29
+  }
+}
