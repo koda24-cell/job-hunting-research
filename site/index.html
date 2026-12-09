@@ -82,6 +82,15 @@ details>summary{color:#294a70}
 #floatingColumns .floating-track{display:flex;width:max-content;will-change:transform}
 #floatingColumns .floating-cell{flex:none;box-sizing:border-box;background:#edf3f7;color:#3f5364;font-size:14px;font-weight:700;white-space:nowrap;padding:11px 10px;border-bottom:1px solid var(--line);overflow:hidden}
 @media(max-width:750px){#floatingColumns{display:none!important}}
+/* Keep a horizontal control available anywhere in the long desktop list. */
+#horizontalNav{position:fixed;bottom:8px;z-index:19;display:flex;align-items:center;gap:12px;padding:8px 14px;background:#fff;border:1px solid var(--line);border-radius:9px;box-shadow:0 2px 12px #17283d28}
+#horizontalNav[hidden]{display:none}
+#horizontalNav label{font-size:12px;font-weight:650;white-space:nowrap;color:var(--muted)}
+#horizontalNav input[type=range]{flex:1;min-width:0;width:auto;margin:0;padding:0;height:22px;border:0;background:transparent;accent-color:var(--accent);cursor:ew-resize}
+#horizontalNav output{font-size:12px;min-width:40px;text-align:right;color:var(--muted)}
+body.horizontal-nav-active #decisionNotice{bottom:60px}
+body.horizontal-nav-active main{padding-bottom:64px}
+@media(max-width:750px){#horizontalNav{display:none!important}body.horizontal-nav-active #decisionNotice{bottom:8px}}
 </style></head><body>
 <header class="header"><div class="headrow"><div><h1>企業判断ノート</h1><div class="sub">求人検索・候補整理・選考管理　｜　愛知県中心</div></div></div><div id="storage" class="sub" aria-live="polite">この端末に保存します。サーバーには送信しません。</div></header>
 <main>
@@ -106,7 +115,7 @@ details>summary{color:#294a70}
 </details><details class="columns"><summary>表示する項目を選ぶ</summary><div id="columns" class="checks"></div></details>
 <div class="sub filter-note">給与・休日は既存台帳の参考値（旧求人・固定残業込み等を含む）。推定手取りは愛知・40歳未満・扶養なし・社会保険加入・住民税あり・賞与別の概算（2026年税制、前年も同水準と仮定）。年俸÷12は月平均で実際の月給とは異なる場合あり。給与フィルターは従来どおり額面。職種・地域の分類は記録から整理した検索補助です。</div></section>
 <div class="summary"><span id="count" aria-live="polite"></span><div class="actions"><button id="compare" class="primary" disabled>比較（0）</button><button id="clearCompare">比較解除</button><button id="recoverDecisions">分類の確認・復元</button></div></div>
-<div id="floatingColumns" hidden aria-hidden="true"><div class="floating-track"></div></div><div class="layout"><div class="tablewrap" id="list"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table><div id="empty" class="empty" hidden>該当企業がありません。検索条件を変更してください。</div></div></div><dialog id="companyDialog" aria-labelledby="companyTitle"><div class="dialoghead"><h2 id="companyTitle">企業の詳細</h2><button id="closeCompany">閉じる</button></div><div id="detail" class="detail"></div></dialog>
+<div id="horizontalNav" hidden><label for="horizontalRange">左右スクロール</label><input id="horizontalRange" type="range" min="0" max="100" step="1" value="0" aria-label="企業一覧の横スクロール位置"><output id="horizontalPercent" for="horizontalRange">0%</output></div><div id="floatingColumns" hidden aria-hidden="true"><div class="floating-track"></div></div><div class="layout"><div class="tablewrap" id="list"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table><div id="empty" class="empty" hidden>該当企業がありません。検索条件を変更してください。</div></div></div><dialog id="companyDialog" aria-labelledby="companyTitle"><div class="dialoghead"><h2 id="companyTitle">企業の詳細</h2><button id="closeCompany">閉じる</button></div><div id="detail" class="detail"></div></dialog>
 <section id="decisionNotice" aria-live="polite" hidden></section><details class="panel data-tools"><summary>データ管理（必要なときだけ）</summary><div class="actions"><button id="add" class="primary">＋ 企業を追加</button><button id="export">バックアップ</button><button id="import">読み込み</button><input id="file" type="file" accept=".json,application/json" hidden></div></details><p class="foot">求人情報は2026年12月9日までの既存台帳に基づきます。新たな外部調査はしていません。評価・応募・メモ・候補・理由・予定はブラウザ内保存。初期データは公開台帳に基づきます。ここで変更した評価・応募・メモは端末内のみです。別ブラウザ・端末へはバックアップで移行してください。</p>
 </main><dialog id="dialog"><div class="dialoghead"><h2 id="dialogtitle">企業比較</h2><button id="close">閉じる</button></div><div id="dialogbody"></div></dialog>
 <script>
@@ -248,8 +257,24 @@ function syncFloatingColumns(){
  Object.assign(overlay.style,{left:g.left+'px',width:g.width+'px',top:g.top+'px',height:g.height+'px'});
  track.style.transform='translateX('+g.offset+'px)';overlay.hidden=false;
 }
+function horizontalNavGeometry(rect,clientLeft,clientWidth,scrollWidth,viewportWidth,viewportHeight){
+ const max=Math.max(0,scrollWidth-clientWidth),left=Math.max(0,rect.left+clientLeft),right=Math.min(viewportWidth,rect.left+clientLeft+clientWidth);
+ if(viewportWidth<=750||max<=1||rect.bottom<=0||rect.top>=viewportHeight||right<=left)return null;
+ return {max,left,width:right-left};
+}
+function syncHorizontalNav(){
+ const list=$('list'),nav=$('horizontalNav'),range=$('horizontalRange');
+ const g=horizontalNavGeometry(list.getBoundingClientRect(),list.clientLeft,list.clientWidth,list.scrollWidth,innerWidth,innerHeight);
+ nav.hidden=!g;document.body.classList.toggle('horizontal-nav-active',!!g);
+ if(!g)return;
+ nav.style.left=g.left+'px';nav.style.width=g.width+'px';
+ range.max=String(Math.ceil(g.max));range.value=String(Math.round(list.scrollLeft));
+ const percent=Math.min(100,Math.max(0,Math.round(list.scrollLeft/g.max*100)));
+ $('horizontalPercent').value=percent+'%';range.setAttribute('aria-valuetext',percent+'%');
+}
+$('horizontalRange').addEventListener('input',()=>{$('list').scrollLeft=Number($('horizontalRange').value);queueFloatingColumns()});
 function queueFloatingColumns(){
- if(!floatingFrame)floatingFrame=requestAnimationFrame(()=>{floatingFrame=0;syncFloatingColumns()});
+ if(!floatingFrame)floatingFrame=requestAnimationFrame(()=>{floatingFrame=0;syncFloatingColumns();syncHorizontalNav()});
 }
 window.addEventListener('scroll',queueFloatingColumns,{passive:true});
 window.addEventListener('resize',queueFloatingColumns,{passive:true});
