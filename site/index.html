@@ -160,7 +160,7 @@ function persist(){try{localStorage.setItem(key,JSON.stringify(payload()));$('st
 function option(p,v,t=v){const o=el('option','',t);o.value=v;p.append(o)}
 for(const [id,vals] of [['rating',ratings],['tag',tags],['region',regions],['progress',progresses],['reason',reasons]])for(const v of vals)option($(id),v);
 const extraFields=[['annualDays','年間休日'],['progress','選考状況'],['decision','候補・見送り'],['due','次の予定'],['memo','本人メモ'],['reasons','見送り理由'],['employment','雇用形態']];
-const allFields=[...fields,...extraFields];
+const allFields=[fields[0],...extraFields.filter(([k])=>k==='memo'||k==='reasons'),...fields.slice(1),...extraFields.filter(([k])=>k!=='memo'&&k!=='reasons')];
 
 // Derived display only: never overwrites locally stored salary, decisions, or notes.
 const upper={"1":35,"3":33.333333333333336,"4":35,"5":25,"6":30.6,"7":27.92,"12":35,"14":23.5,"16":40.7942,"20":35,"23":40,"28":40,"30":22.1,"33":30,"35":50,"36":48,"37":48,"38":25,"39":34,"41":26,"42":36,"43":30,"44":30,"45":48,"46":40,"47":70,"48":35,"49":23,"51":40,"53":30,"55":28,"65":33.333333333333336,"66":25,"67":25,"68":30},special={"8":[[19.5,null,"旧月給"],[20.405,null,"別掲載"]],"9":[[24.8,null,"時給1,550円・月160時間仮定"]],"17":[[24,null,"旧時給1,500円・月160時間仮定"]],"20":[[17,35,"旧未経験枠"],[24,35,"旧経験者別求人"]],"21":[[23,null,"EC運営"],[23,50,"旧別デザイナー求人"]],"22":[[26.8,34,"旧DTP職"],[24.5,32,"旧加工職"]],"30":[[20.322,null,"新卒採用一覧"],[20.3,22.1,"旧掲載"]],"35":[[30,50,"旧本採用"],[22.528,null,"旧試用期間"]],"50":[[37.5,51.666666666666664,"別求人の年俸÷12（月平均）"],[25,35,"旧求人の年収例÷12（月平均・賞与内訳不明）"]],"53":[[20,30,"本採用"],[15,null,"旧研修期間"]],"56":[[20.8,null,"旧時給1,300円・月160時間仮定"]],"65":[[21.75,33.333333333333336,"旧年俸÷12（月平均）"]]};
