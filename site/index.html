@@ -231,10 +231,10 @@ main[hidden]{display:none!important}
 #atlasCurtain[data-phase="cover"] .atlas-transition-glint{animation:atlas-glint .58s ease-out both}
 #atlasCurtain[data-direction="home"][data-phase="cover"] .atlas-sheet{animation-name:atlas-cover-back}
 #atlasCurtain[data-direction="home"][data-phase="reveal"] .atlas-sheet{animation-name:atlas-uncover-back}
-@keyframes atlas-cover{from{clip-path:polygon(0 0,0 0,0 100%,0 100%)}to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
-@keyframes atlas-uncover{from{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}to{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}}
-@keyframes atlas-cover-back{from{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
-@keyframes atlas-uncover-back{from{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}to{clip-path:polygon(0 0,0 0,0 100%,0 100%)}}
+@keyframes atlas-cover{from{clip-path:polygon(0 0,0 0,0 100%,0 100%)}50%{clip-path:polygon(0 0,64% 0,42% 100%,0 100%)}to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
+@keyframes atlas-uncover{from{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}50%{clip-path:polygon(64% 0,100% 0,100% 100%,42% 100%)}to{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}}
+@keyframes atlas-cover-back{from{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}50%{clip-path:polygon(58% 0,100% 0,100% 100%,36% 100%)}to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
+@keyframes atlas-uncover-back{from{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}50%{clip-path:polygon(0 0,58% 0,36% 100%,0 100%)}to{clip-path:polygon(0 0,0 0,0 100%,0 100%)}}
 @keyframes atlas-glint{to{transform:skewX(-18deg) translateX(600%)}}
 @keyframes atlas-seal-in{to{opacity:1;transform:scale(1)}}
 @keyframes atlas-reveal-copy{from{opacity:0;transform:translateY(17px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:translateY(0);clip-path:inset(0)}}
