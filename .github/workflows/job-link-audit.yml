@@ -1,0 +1,48 @@
+name: Daily public job link audit
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 21 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'tools/job-link-audit.cjs'
+      - 'tools/job-link-audit.test.cjs'
+      - '.github/workflows/job-link-audit.yml'
+permissions:
+  contents: write
+concurrency:
+  group: daily-job-link-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test parser and failure handling
+        run: node --test tools/job-link-audit.test.cjs
+      - name: Inspect registered public links and deadlines
+        run: node tools/job-link-audit.cjs site/app.js reports/job-audit-latest.json
+      - name: Store audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: job-link-audit
+          path: reports/job-audit-latest.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Save report only (no job data or personal state changes)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- reports/job-audit-latest.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update public job link audit report"
+          git pull --rebase origin main
+          git push origin HEAD:main
