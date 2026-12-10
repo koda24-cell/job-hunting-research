@@ -1,6 +1,14 @@
 /* Optional account sync. No data leaves this browser until an account is authenticated and linked. */
 (function(){
 'use strict';
+// Recovery emails can arrive at the main site instead of the reset page.
+const recoveryParams=new URLSearchParams(location.hash.slice(1));
+if(recoveryParams.get('type')==='recovery'&&(recoveryParams.has('access_token')||recoveryParams.has('error'))){
+ const destination=new URL('./reset-password.html',location.href);
+ destination.hash=location.hash;
+ location.replace(destination.href);
+ return;
+}
 const C=globalThis.JobSyncCore;if(!C)return;
 const META='job-sync-v1-meta', RECOVERY='job-sync-v1-recovery';
 let client=null, project='', owner='', busy=false, ready=false, paused=false, timer=null, knownRaw=null, observedSession='', remote=null;
