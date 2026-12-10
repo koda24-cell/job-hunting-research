@@ -7,7 +7,7 @@ const motion=window.matchMedia?.('(prefers-reduced-motion: reduce)');
 const DURATION=5000, REVEAL=4300, BIRD_END=1300, LINE_END=2100, CITY_START=1820;
 const NEAR=.75, FAR=145, PIXEL_BUDGET=760000;
 const MAX_FRAME_ADVANCE=120, MAX_STALL_CREDIT=3000;
-let ctx,w,h,f,cx,cy,camera,eye,sky,skyArt,arrivalPlate,arrivalPoint,ground,routePoints,birdColor,budget,previousFrame,slowFrames,stallCredit;
+let ctx,w,h,f,cx,cy,camera,eye,track,sky,skyArt,arrivalPlate,arrivalPoint,ground,streetLight,airLight,routePoints,birdColor,budget,previousFrame,slowFrames,stallCredit;
 let raf=0,begin=0,running=false,onComplete=null;
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const mix=(a,b,t)=>a+(b-a)*t;
@@ -60,23 +60,32 @@ for(let row=0;row<2;row++){
 // Each ray encounters the inner row first. Within a row, paint back to front.
 buildings.sort((a,b)=>b.row-a.row||b.z0-a.z0);
 const palette=[
- [[42,61,64],[24,43,49],[79,99,97]],
- [[33,59,63],[18,40,50],[78,111,108]],
- [[59,68,65],[35,50,55],[106,114,98]],
- [[26,49,55],[19,36,46],[72,92,94]]
+ [[25,41,53],[15,31,46],[58,77,83]],
+ [[27,46,61],[13,28,44],[63,84,92]],
+ [[39,50,58],[20,33,48],[80,92,94]],
+ [[22,38,52],[12,26,40],[54,73,86]]
 ];
-const haze=[85,117,114];
+const haze=[61,85,95];
 const colors=palette.map(faces=>faces.map(rgb=>Array.from({length:32},(_,i)=>
  'rgb('+rgb.map((v,k)=>Math.round(mix(v,haze[k],i/31))).join(',')+')'
 )));
 const glass=Array.from({length:32},(_,i)=>
- ['rgba(151,205,198,'+mix(.47,.05,i/31)+')','rgba(255,218,155,'+mix(.83,.08,i/31)+')']
+ ['rgba(136,183,202,'+mix(.28,.04,i/31)+')','rgba(255,186,101,'+mix(.77,.07,i/31)+')']
 );
 
 function radial(c,x,y,r,stops){
  const gradient=c.createRadialGradient(x,y,0,x,y,r);
  for(const [at,color] of stops)gradient.addColorStop(at,color);
  return gradient;
+}
+// A cached radial sprite is used for every lantern, at its projected size.
+function glowSprite(stops){
+ const sprite=document.createElement('canvas');
+ sprite.width=sprite.height=96;
+ const paint=sprite.getContext('2d');
+ paint.fillStyle=radial(paint,48,48,48,stops);
+ paint.fillRect(0,0,96,96);
+ return sprite;
 }
 function cubic(a,b,c,d,t){
  const u=1-t;
@@ -94,7 +103,9 @@ function resize(){
  prepareSky();
 
  ground=ctx.createLinearGradient(0,cy,0,h);
- ground.addColorStop(0,'#526e6e');ground.addColorStop(.27,'#233e48');ground.addColorStop(1,'#091c29');
+ ground.addColorStop(0,'#45565c');ground.addColorStop(.27,'#203341');ground.addColorStop(1,'#081524');
+ if(!streetLight)streetLight=glowSprite([[0,'#fff5cc'],[.08,'#ffc77fc9'],[.34,'#ed973049'],[1,'#e57e2300']]);
+ if(!airLight)airLight=glowSprite([[0,'#edc08e9b'],[.18,'#f1b57f53'],[.55,'#94a49c29'],[1,'#c3966a00']]);
  birdColor=ctx.createLinearGradient(-1,-.7,.38,.42);
  birdColor.addColorStop(0,'#879ea1');birdColor.addColorStop(.47,'#e4d6ad');birdColor.addColorStop(1,'#3e5159');
  routePoints=Array.from({length:173},(_,i)=>{
@@ -217,15 +228,99 @@ function bird(t,q){
  ctx.restore();
 }
 
-function X(x,z){return cx+x*f/z}
+function X(x,z){return cx+(x-track)*f/z}
 function Y(y,z){return cy+(eye-y)*f/z}
 function quad(ax,ay,bx,by,cx,cy,dx,dy){
  ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.lineTo(cx,cy);ctx.lineTo(dx,dy);ctx.closePath();
 }
+function flatPath(x0,x1,y,near,far){
+ quad(X(x0,near),Y(y,near),X(x1,near),Y(y,near),X(x1,far),Y(y,far),X(x0,far),Y(y,far));
+}
 function flat(x0,x1,y,near,far,fill){
  ctx.beginPath();
- quad(X(x0,near),Y(y,near),X(x1,near),Y(y,near),X(x1,far),Y(y,far),X(x0,far),Y(y,far));
+ flatPath(x0,x1,y,near,far);
  ctx.fillStyle=fill;ctx.fill();
+}
+const lamps=[];
+for(let z=12;z<245;z+=10){
+ lamps.unshift({x:4.32,z});
+ lamps.unshift({x:-4.32,z:z+4});
+}
+function sprite(image,x,y,rx,ry){
+ ctx.drawImage(image,x-rx,y-ry,rx*2,ry*2);
+}
+function wetRoad(quality){
+ flat(-4.55,4.55,0,NEAR,FAR,'#102333');
+ for(const side of [-1,1]){
+  const edge=side*4.55,outer=side*7.4;
+  flat(edge,outer,.19,NEAR,FAR,'#273b49');
+  flat(edge,edge+side*.09,.195,NEAR,FAR,'#a0ae9a5e');
+  flat(edge-side*.15,edge-side*.29,.015,NEAR,FAR,'#647d8a30');
+ }
+ // Batch the projected paving joints and wet highlights by material.
+ const step=2.6,offset=3-camera%step;
+ ctx.beginPath();
+ for(let z=offset;z<65;z+=step)if(z>NEAR)flatPath(-4.5,4.5,.016,z,z+.06);
+ ctx.fillStyle='#050f2169';ctx.fill();
+ for(let j=0;j<quality+1;j++){
+  ctx.beginPath();
+  for(let i=0;i<26;i++){
+   const z=offset+i*step,lane=(i%2===0?-1:1)*(.64+j*1.38);
+   const far=z+.74+(i%3)*.22;
+   if(far>NEAR)flatPath(lane-.11,lane+.23,.020,Math.max(NEAR,z+.16),far);
+  }
+  ctx.fillStyle=j===1?'#d2965e57':'#688a9f38';ctx.fill();
+ }
+}
+function lanterns(enter,quality){
+ for(const lamp of lamps){
+  const z=lamp.z-camera;
+  if(z<NEAR||z>116)continue;
+  const x=X(lamp.x,z),size=f/z;
+  if(x+size*2<0||x-size*2>w)continue;
+  const foot=Y(.2,z),head=Y(4.15,z),fade=1-z/137;
+  ctx.globalAlpha=enter*fade;
+  // The same warm light is projected down the wet surface in the street.
+  if(z>2.1){
+   const end=Y(.025,Math.max(NEAR,z-3.8));
+   const at=Y(.025,z+.9),reflection=X(lamp.x*.78,z);
+   if(end>at&&at<h)sprite(streetLight,reflection,(end+at)*.5,size*.49,(end-at)*.64);
+  }
+  ctx.fillStyle='#0a1825';
+  ctx.fillRect(x-size*.075,head,size*.15,foot-head);
+  ctx.fillStyle='#0c1d2a';
+  ctx.fillRect(x-size*.19,head-size*.08,size*.38,size*.51);
+  if(quality>1||z<52)sprite(streetLight,x,head+size*.15,size*.98,size*.96);
+  ctx.fillStyle='#ffe1a4';
+  ctx.fillRect(x-size*.089,head,size*.178,size*.31);
+  ctx.fillStyle='#7a6347';
+  ctx.fillRect(x-size*.014,head,size*.028,size*.31);
+ }
+ ctx.globalAlpha=enter;
+}
+function bridge(worldZ){
+ const near=worldZ-camera,far=near+2.15;
+ if(far<NEAR||near>112)return;
+ // Projected faces at both ends of the arch reveal its thickness as we pass beneath.
+ for(const z of [far,near]){
+  if(z<NEAR)continue;
+  const left=X(-5.8,z),right=X(5.8,z),top=Y(10.6,z),spring=Y(5.15,z);
+  ctx.beginPath();
+  ctx.moveTo(left,top);ctx.lineTo(right,top);ctx.lineTo(right,spring);ctx.lineTo(X(4.65,z),spring);
+  ctx.bezierCurveTo(X(3.9,z),Y(10.3,z),X(-3.9,z),Y(10.3,z),X(-4.65,z),spring);
+  ctx.lineTo(left,spring);ctx.closePath();
+  ctx.fillStyle=z===far?'#121f2b':'#263b49';ctx.fill();
+  ctx.strokeStyle='#526773';ctx.lineWidth=clamp(f/z*.07,.45,3.5);ctx.stroke();
+  ctx.fillStyle='#b18b596c';ctx.fillRect(left,top,right-left,clamp(f/z*.13,.45,4));
+  ctx.fillStyle='#d7b07968';
+  for(let x=-4.65;x<4.9;x+=.74)ctx.fillRect(X(x,z),Y(10.13,z),f/z*.23,f/z*.51);
+ }
+}
+function cornice(b,near,far,n,xa){
+ const band=b.y1-(b.style===1?1.4:.42);
+ ctx.beginPath();
+ quad(n,Y(band,near),xa,Y(band,far),xa,Y(band+.17,far),n,Y(band+.17,near));
+ ctx.fillStyle=b.style===1?'#d7b87956':'#99b6ad4a';ctx.fill();
 }
 function city(t){
  const p=clamp((t-LINE_END)/(REVEAL-LINE_END));
@@ -236,27 +331,14 @@ function city(t){
   cx=mix(w*.5,arrivalPoint[0],alignment);
   cy=mix(h*.49,arrivalPoint[1],alignment);
  }
- camera=2+128*(.70*p+.30*smooth(p));eye=mix(13.8,4.4,smooth(p*1.3));
- const enter=smooth((t-CITY_START)/470);
+ // Ease through the descent, then settle into the photographic plate.
+ camera=2+116*(.16*p+.84*smooth(p));eye=mix(12.4,3.35,smooth(p*1.26));
+ track=.66*Math.sin(p*Math.PI*1.65)*Math.sin(p*Math.PI);
+ const enter=smooth((t-CITY_START)/510);
+ const quality=budget===PIXEL_BUDGET?2:1;
  ctx.globalAlpha=enter;
  ctx.fillStyle=ground;ctx.fillRect(0,cy,w,h-cy);
- flat(-4.55,4.55,0,NEAR,FAR,'#102631');
- flat(-1.55,1.55,.008,NEAR,FAR,'#28414869');
- flat(-.33,.33,.012,NEAR,FAR,'#c8be8d12');
- for(let i=0;i<7;i++){
-  const z=22+i*11-camera%11;
-  const drift=Math.sin(i*2.8)*1.8;
-  flat(drift-.12,drift+.12,.019,z,z+4.6,i%2?'#c1aa7460':'#8cb9b449');
- }
- for(const sign of [-1,1]){
-  const edge=sign*4.55,outer=sign*7.4;
-  flat(edge,outer,.19,NEAR,FAR,'#365058');
-  flat(edge,edge+sign*.07,.195,NEAR,FAR,'#9da48994');
-  flat(sign*3.76,sign*3.82,.015,NEAR,FAR,'#71928e85');
- }
- for(let z=6-camera%6;z<72;z+=6){
-  flat(-.045,.045,.018,Math.max(NEAR,z),z+1.65,'#c4b58a99');
- }
+ wetRoad(quality);
  for(const b of buildings){
   const far=b.z1-camera,d=b.z0-camera;
   if(far<=NEAR||d>FAR)continue;
@@ -276,7 +358,11 @@ function city(t){
     ctx.fillRect(x1+width*.81,r,width*.035,g-r);
     if(b.y0>0){ctx.fillStyle='#efbe7880';ctx.fillRect(x1+width*.17,r,width*.66,Math.min(2,(g-r)*.18))}
    }
-   if(d<48&&b.y0===0){
+   if(d<52&&b.y0===0){
+    const span=x2-x1;
+    ctx.fillStyle='#06152353';
+    ctx.fillRect(x1+span*.095,r,span*.22,g-r);
+    ctx.fillRect(x1+span*.62,r,span*.22,g-r);
     ctx.fillStyle=glass[fog][0];
     const stride=(x2-x1)/5;
     const storey=(g-r)/Math.max(3,Math.round(b.y1/1.6));
@@ -287,11 +373,15 @@ function city(t){
    }
   }
   ctx.beginPath();quad(n,g,xa,fg,xa,fr,n,r);ctx.fillStyle=side[fog];ctx.fill();
-  if(near<71&&b.y0===0){
-   const band=b.y1-(b.style===1?1.4:.42);
+  if(near<71&&b.y0===0)cornice(b,near,far,n,xa);
+  if(near<52&&b.y0===0){
+   const height=Math.min(4.4,(b.y1-b.y0)*.44);
    ctx.beginPath();
-   quad(n,Y(band,near),xa,Y(band,far),xa,Y(band+.17,far),n,Y(band+.17,near));
-   ctx.fillStyle=b.style===1?'#d7b87956':'#99b6ad4a';ctx.fill();
+   quad(n,Y(height,near),xa,Y(height,far),xa,fg,n,g);
+   ctx.fillStyle='#020e1f40';ctx.fill();
+   ctx.beginPath();
+   quad(n,Y(height,near),xa,Y(height,far),xa,Y(height+.10,far),n,Y(height+.10,near));
+   ctx.fillStyle='#c89c654f';ctx.fill();
   }
   if(b.y1<eye)flat(b.x0,b.x1,b.y1,near,far,top[fog]);
   if(near<(budget===PIXEL_BUDGET?76:49)){
@@ -308,9 +398,10 @@ function city(t){
    }
   }
  }
- const arrival=smooth((t-3970)/680),radius=Math.max(16,h*(.14+.38*arrival));
- ctx.fillStyle=radial(ctx,cx,cy,radius,[[0,'#fff1cbbf'],[.08,'#eddbac91'],[.34,'#a4c1af45'],[1,'#abc6b100']]);
- ctx.fillRect(cx-radius,cy-radius,2*radius,2*radius);
+ bridge(87);
+ lanterns(enter,quality);
+ const arrival=smooth((t-3840)/730);
+ sprite(airLight,cx,cy+h*.03,h*(.36+.28*arrival),h*(.22+.22*arrival));
  ctx.globalAlpha=1;
 }
 function setUnderlying(disabled){
