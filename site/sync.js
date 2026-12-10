@@ -10,8 +10,8 @@ if(recoveryParams.get('type')==='recovery'&&(recoveryParams.has('access_token')|
  return;
 }
 const C=globalThis.JobSyncCore;if(!C)return;
-const META='job-sync-v1-meta', RECOVERY='job-sync-v1-recovery';
-let client=null, project='', owner='', busy=false, ready=false, paused=false, timer=null, knownRaw=null, observedSession='', remote=null;
+let META=profileStore.keys(activeProfile).meta, RECOVERY=profileStore.keys(activeProfile).recovery;
+let client=null, project='', owner='', busy=false, ready=false, paused=false, timer=null, knownRaw=null, observedSession=null, remote=null, switching=true, role='', subject='', sessionGeneration=0;
 const status=document.createElement('p'), account=document.createElement('p'), panel=document.createElement('details');
 panel.style.cssText='margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);color-scheme:light';
 const summary=document.createElement('summary');summary.textContent='アカウント・端末間同期';panel.append(summary);
@@ -26,11 +26,20 @@ const resetLink=document.createElement('a');resetLink.href='./reset-password.htm
 const buttons=document.createElement('div');buttons.className='actions';panel.append(buttons);
 function button(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;buttons.append(b);return b}
 const now=button('今すぐ同期',()=>run('auto')), upload=button('この端末のデータをクラウドに保存',()=>run('upload')), pull=button('クラウドから復元',()=>run('pull')), history=button('クラウド履歴',()=>showHistory()), recover=button('端末の復元前バックアップ',()=>downloadRecovery()), logout=button('ログアウト',()=>signOut());
-const help=document.createElement('p');help.className='sub';help.style.color='var(--muted)';help.textContent='初回は元のPCでJSONを読み込み、クラウドに保存してください。別端末では同じアカウントでログインします。未同期の編集が衝突した場合は自動上書きしません。ログアウト後も端末内データは残るため共有PCでは利用しないでください。';panel.append(help);
+const help=document.createElement('p');help.className='sub';help.style.color='var(--muted)';help.textContent='ログインなしでもゲストとして利用できます。招待アカウントは個別のデータ領域に保存します。ゲストからの引継ぎは明示操作のみ。ログアウトするとゲストに戻ります。ブラウザ保存は暗号化・同一OS利用者からの隔離ではないため、共有PCでは別ブラウザプロファイルを使ってください。';panel.append(help);
 const historyList=document.createElement('div');panel.append(historyList);
 const archive=button('旧資料・退避バックアップ',()=>showArchive());
+const invite=button('利用者を招待',()=>inviteUser()), transfer=button('ゲストデータを引き継ぐ',()=>transferGuest()), legacy=button('旧端末データを確認',()=>restoreUnboundLegacy());
 const storageEl=document.getElementById('storage');storageEl.after(panel);
-function show(message){status.textContent=message;summary.textContent='アカウント・端末間同期｜'+message.slice(0,55);for(const b of [now,upload,pull,history,archive,logout])b.disabled=!owner||busy;recover.disabled=!readRaw(RECOVERY);login.disabled=!client||busy;form.hidden=!!owner||!client;form.style.display=form.hidden?'none':'flex';account.textContent=owner?'ログイン中（本人専用のクラウド領域）':''}
+function show(message){status.textContent=message;summary.textContent='アカウント・端末間同期｜'+message.slice(0,55);
+ for(const b of [now,upload,pull,history,archive,logout])b.disabled=!owner||busy||switching;
+ archive.hidden=role!=='admin';invite.hidden=role!=='admin';invite.disabled=busy||switching;
+ transfer.hidden=!owner;transfer.disabled=!owner||busy||switching||!!knownRaw;
+ legacy.hidden=!!owner||switching||!!readRaw('job-sync-v1-meta')||!readRaw('job-judgment-v2');legacy.disabled=busy||!!knownRaw;
+ recover.disabled=switching||!readRaw(RECOVERY);
+ login.disabled=!client||busy||switching;form.hidden=!!owner||!client||switching;form.style.display=form.hidden?'none':'flex';
+ account.textContent=owner?(role==='admin'?'管理者アカウント':'招待アカウント')+'｜個別保存':'ゲストモード｜このブラウザだけに保存';
+}
 function readRaw(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function setRaw(k,v){localStorage.setItem(k,v)}
 function getMeta(){try{return JSON.parse(readRaw(META)||'null')}catch(e){return null}}
@@ -43,17 +52,20 @@ function backupLocal(v){setRaw(RECOVERY,JSON.stringify(v))}
 knownRaw=readRaw(key);
 const originalPersist=persist;
 persist=function(){
+ if(switching||profileLocked)return false;
  if(readRaw(key)!==knownRaw){paused=true;show('別タブの保存を検知。バックアップを出力してから再読み込みしてください。');return false}
  const ok=originalPersist();if(ok){knownRaw=readRaw(key);if(owner&&ready&&!paused){clearTimeout(timer);timer=setTimeout(()=>run('auto'),1800)}}return ok;
 };
 window.addEventListener('storage',e=>{if(e.key===key&&e.newValue!==knownRaw){paused=true;show('別タブで変更されました。同期を停止しました。再読み込みしてください。')}});
-function checkOwner(expected){if(!owner||owner!==expected)throw Error('ログイン状態が変わりました')}
-async function getRemote(){const {data,error}=await client.from('job_sync_current').select('revision,updated_at').maybeSingle();if(error)throw error;if(!data){const verified=await client.auth.getUser();if(verified.error||!verified.data?.user)throw Error('認証の有効期限が切れています。ログインし直してください。');}return data}
-async function getPayload(rev){const {data,error}=await client.from('job_sync_current').select('revision,payload,updated_at').eq('revision',rev).maybeSingle();if(error)throw error;if(!data)throw Error('クラウドが更新されました。再度同期してください。');C.validate(data.payload);return data}
+function context(){return {owner,id:subject,generation:sessionGeneration}}
+function checkOwner(expected){if(switching||!owner||owner!==expected.owner||subject!==expected.id||sessionGeneration!==expected.generation)throw Error('ログイン状態が変わりました')}
+async function getRemote(expected){checkOwner(expected);const {data,error}=await client.from('job_sync_current').select('revision,updated_at').eq('user_id',expected.id).maybeSingle();if(error)throw error;if(!data){const verified=await client.auth.getUser();if(verified.error||!verified.data?.user)throw Error('認証の有効期限が切れています。ログインし直してください。');}return data}
+async function getPayload(rev,expected){checkOwner(expected);const {data,error}=await client.from('job_sync_current').select('revision,payload,updated_at').eq('user_id',expected.id).eq('revision',rev).maybeSingle();if(error)throw error;if(!data)throw Error('クラウドが更新されました。再度同期してください。');C.validate(data.payload);return data}
 async function applyRemote(info,local,localHash,expected){
- const row=await getPayload(info.revision);checkOwner(expected);
+ const row=await getPayload(info.revision,expected);checkOwner(expected);
  const beforeRaw=knownRaw;
- if(await digest(current())!==localHash||readRaw(key)!==beforeRaw||knownRaw!==beforeRaw)throw Error('通信中に端末が編集されました。再度確認してください。');
+ const afterHash=await digest(current());checkOwner(expected);
+ if(afterHash!==localHash||readRaw(key)!==beforeRaw||knownRaw!==beforeRaw)throw Error('通信中に端末が編集されました。再度確認してください。');
  // No async boundary from comparison through local restore. Keep a recovery copy first.
  backupLocal(local);
  try{restore(row.payload);mergeBaseline();if(!originalPersist())throw Error('端末に保存できません');knownRaw=readRaw(key)}
@@ -62,18 +74,18 @@ async function applyRemote(info,local,localHash,expected){
 }
 async function saveRemote(info,local,hash,expected){
  checkOwner(expected);const revision=info?Number(info.revision):0;
- const {data,error}=await client.rpc('job_sync_save',{p_expected:revision,p_payload:local});
+ const {data,error}=await client.rpc('job_sync_save_scoped',{p_owner:expected.id,p_expected:revision,p_payload:local});
  if(error)throw error;checkOwner(expected);
  if(data===null||data===false){paused=true;show('競合：クラウドが先に更新されました。上書きしていません。');return}
  putMeta(Number(data),hash);paused=false;show('同期済み '+new Date().toLocaleString('ja-JP'));
  if(await digest(current())!==hash){clearTimeout(timer);timer=setTimeout(()=>run('auto'),1800)}
 }
 async function run(mode){
- if(!client||!owner||busy)return;
+ if(!client||!owner||busy||switching)return;
  if(mode==='auto'&&paused)return;
- busy=true;show('同期状況を確認中…');const expected=owner;
+ busy=true;show('同期状況を確認中…');const expected=context();
  try{
-  const local=current(),hash=await digest(local),meta=getMeta();remote=await getRemote();checkOwner(expected);
+  const local=current(),hash=await digest(local),meta=getMeta();remote=await getRemote(expected);checkOwner(expected);
   if(readRaw(key)!==knownRaw)throw Error('別タブの変更を検知。再読み込みしてください。');
   if(mode==='upload'){
    if(!confirm('現在の端末の '+local.data.length+' 件をクラウドへ保存しますか？ 既存クラウドデータは履歴に残ります。別アカウントのデータでないことを確認してください。')){show('保存を中止しました');return}
@@ -93,47 +105,114 @@ async function run(mode){
    case 'same':ready=true;show('同期済み '+new Date(remote.updated_at).toLocaleString('ja-JP'));break;
   }
  }catch(e){show(String(e.message||'').includes('save rate limit')?'保存間隔の制限により自動再試行します（端末内保存済み）':'同期できません（端末内保存は維持）：'+String(e.message||'通信エラー').slice(0,150))}
- finally{busy=false;show(status.textContent)}
+ finally{busy=false;show(status.textContent);if(owner&&expected.generation!==sessionGeneration)setTimeout(()=>run('auto'),0)}
 }
 async function showHistory(){
- if(!owner||busy)return;historyList.replaceChildren();const expected=owner;
- try{const {data,error}=await client.from('job_sync_history').select('revision,updated_at').order('revision',{ascending:false}).limit(20);if(error)throw error;checkOwner(expected);
+ if(!owner||busy)return;historyList.replaceChildren();const expected=context();
+ try{const {data,error}=await client.from('job_sync_history').select('revision,updated_at').eq('user_id',expected.id).order('revision',{ascending:false}).limit(20);if(error)throw error;checkOwner(expected);
   const p=document.createElement('p');p.textContent='過去のクラウド保存（最大20件）。JSONをダウンロードして既存の「読み込み」から復元できます。';historyList.append(p);
-  for(const row of data){const b=document.createElement('button');b.type='button';b.textContent='履歴 '+row.revision+'｜'+new Date(row.updated_at).toLocaleString('ja-JP');b.onclick=async()=>{try{checkOwner(expected);const {data,error}=await client.from('job_sync_history').select('payload').eq('revision',row.revision).single();if(error)throw error;checkOwner(expected);download(C.validate(data.payload),'企業判断ノート_履歴'+row.revision+'.json')}catch(e){show('履歴取得失敗')}};historyList.append(b)}
+  for(const row of data){const b=document.createElement('button');b.type='button';b.textContent='履歴 '+row.revision+'｜'+new Date(row.updated_at).toLocaleString('ja-JP');b.onclick=async()=>{try{checkOwner(expected);const {data,error}=await client.from('job_sync_history').select('payload').eq('user_id',expected.id).eq('revision',row.revision).single();if(error)throw error;checkOwner(expected);download(C.validate(data.payload),'企業判断ノート_履歴'+row.revision+'.json')}catch(e){show('履歴取得失敗')}};historyList.append(b)}
   if(!data.length)historyList.append(document.createTextNode('まだ履歴はありません。'));
  }catch(e){show('履歴を取得できません')}
 }
 async function showArchive(){
- if(!owner||busy)return;historyList.replaceChildren();const expected=owner;
+ if(role!=='admin'||!owner||busy||switching)return;historyList.replaceChildren();const expected=context();
  try{
-  const {data,error}=await client.from('job_sync_archive').select('name,archived_at').order('name');
+  const {data,error}=await client.from('job_sync_archive').select('name,archived_at').eq('user_id',expected.id).order('name');
   if(error)throw error;checkOwner(expected);
   const p=document.createElement('p');p.textContent='非公開領域に退避した旧資料です。現在の判断データには反映されません。';historyList.append(p);
   for(const row of data){const b=document.createElement('button');b.type='button';b.textContent=row.name;b.onclick=async()=>{
-   try{checkOwner(expected);const {data,error}=await client.from('job_sync_archive').select('content').eq('name',row.name).single();if(error)throw error;checkOwner(expected);
+   try{checkOwner(expected);const {data,error}=await client.from('job_sync_archive').select('content').eq('user_id',expected.id).eq('name',row.name).single();if(error)throw error;checkOwner(expected);
     const u=URL.createObjectURL(new Blob([data.content],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=row.name.split('/').pop().replace(/[^a-zA-Z0-9._-]/g,'_');a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)
    }catch(e){show('旧資料の取得に失敗しました')}
   };historyList.append(b)}
  }catch(e){show('旧資料を取得できません')}
 }
-function setSession(session){
- const next=session?.user?.id||'';if(next===observedSession)return;observedSession=next;clearTimeout(timer);owner=next?project+'|'+next:'';ready=false;paused=false;remote=null;historyList.replaceChildren();
- if(owner){show('ログイン済み・同期確認');setTimeout(()=>run('auto'),0)}
- else show('未ログイン・端末内保存');
+function openScope(scope){
+ activateProfile(scope);const k=profileStore.keys(scope);META=k.meta;RECOVERY=k.recovery;knownRaw=readRaw(key);switching=false;
 }
-async function signOut(){if(!client||busy)return;try{const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;setSession(null)}catch(e){show('ログアウトできませんでした')}}
-form.onsubmit=async e=>{e.preventDefault();if(!client||busy)return;busy=true;show('ログイン中…');try{const {data,error}=await client.auth.signInWithPassword({email:email.value.trim(),password:pass.value});pass.value='';if(error)throw error;setSession(data.session)}catch(e){pass.value='';show('ログインできません。メール・パスワード・接続設定を確認してください。')}finally{busy=false;show(status.textContent);if(owner)setTimeout(()=>run('auto'),0)}};
+function openGuest(message){
+ owner='';subject='';role='';ready=false;paused=false;remote=null;
+ try{openScope(profileStore.guest);show(message||'未ログイン・端末内保存');}
+ catch(e){switching=true;lockProfile();show('端末データの読み込みに失敗しました。元データは保持しています。')}
+}
+async function setSession(session){
+ const next=session?.user?.id||'';
+ if(next===observedSession)return;
+ observedSession=next;const generation=++sessionGeneration;
+ clearTimeout(timer);switching=true;owner='';subject='';role='';ready=false;paused=false;remote=null;historyList.replaceChildren();lockProfile();
+ if(!next){openGuest('未ログイン・端末内保存');localProgressLink();return}
+ show('アカウントの権限を確認しています…');
+ try{
+  const verified=await client.auth.getUser();if(generation!==sessionGeneration)return;
+  if(verified.error||verified.data?.user?.id!==next)throw Error('invalid session');
+  const {data:access,error}=await client.rpc('job_sync_access',{p_owner:next});if(generation!==sessionGeneration)return;
+  if(error||!['admin','member'].includes(access))throw Error('not invited');
+  const scope=profileStore.account(project,next);
+  profileStore.migrate(scope,C.validate);
+  openScope(scope);subject=next;owner=project+'|'+next;role=access;
+  show('ログイン済み・同期確認');localProgressLink();setTimeout(()=>run('auto'),0);
+ }catch(e){
+  if(generation!==sessionGeneration)return;
+  // Fail closed: never open the account profile on a missing/invalid authorization response.
+  openGuest('招待または認証の確認ができません。ゲストとして利用できます。再ログインしてください。');
+  try{await client.auth.signOut({scope:'local'})}catch(_){}
+  if(generation===sessionGeneration)observedSession=null;
+ }
+}
+async function inviteUser(){
+ if(role!=='admin'||!owner||busy||switching)return;
+ const raw=prompt('招待するメールアドレスを入力してください。登録には管理画面での招待メール送信が別途必要です。');
+ if(!raw?.trim())return;const e=raw.trim();
+ if(!confirm('このアドレスを招待対象に追加しますか？ 本人確認後もあなたのデータにはアクセスできません。'))return;
+ const expected=context();
+ try{checkOwner(expected);const {data,error}=await client.rpc('job_sync_invite',{p_email:e});checkOwner(expected);if(error||data!==true)throw Error('invite');show('招待対象に追加しました。Supabase管理画面から招待メールを送信してください。')}
+ catch(e){show('招待登録できません。管理者権限・メール形式・最大10枠を確認してください。')}
+}
+async function transferGuest(){
+ if(!owner||busy||switching||knownRaw)return;
+ const expected=context();busy=true;show('引継ぎ先を確認中…');
+ try{
+  const guest=profileStore.guestSnapshot(C.validate);if(!guest){show('引き継ぐゲストデータがありません');return}
+  const existing=await getRemote(expected);checkOwner(expected);
+  if(existing||knownRaw||readRaw(key)!==null){show('既存のアカウントデータがあるため自動引継ぎしません。JSONバックアップで確認してください。');return}
+  if(!confirm('このブラウザのゲストデータを今のアカウントにコピーしますか？ ゲスト側は変更しません。'))return;
+  checkOwner(expected);if(readRaw(key)!==null)throw Error('profile changed');
+  const before=current();try{restore(guest);mergeBaseline();if(!originalPersist())throw Error('save failed');knownRaw=readRaw(key)}catch(e){restore(before);mergeBaseline();throw e}
+  render();show('ゲストデータをコピーしました。「この端末のデータをクラウドに保存」で登録してください。');
+ }catch(e){if(expected.generation===sessionGeneration)show('引継ぎできませんでした。元のデータは保持されています。')}
+ finally{busy=false;show(status.textContent)}
+}
+function restoreUnboundLegacy(){
+ if(owner||switching||busy||knownRaw)return;
+ try{
+  const v=profileStore.unboundLegacy(C.validate);if(!v)return;
+  if(!confirm('旧版の端末データをゲスト領域にコピーします。このブラウザの以前の利用者のデータであることを確認してください。元ファイルは保持します。'))return;
+  const before=current();try{restore(v);mergeBaseline();if(!persist())throw Error('save failed')}catch(e){restore(before);mergeBaseline();throw e}render();show('旧端末データをゲストにコピーしました。');
+ }catch(e){show('旧端末データを読み込めません。元データは保持しています。')}
+}
+async function signOut(){if(!client||busy||switching)return;
+ if(!confirm('ログアウトしてゲストモードに戻りますか？ アカウントの端末内データは保持します。'))return;
+ lockProfile();switching=true;show('ログアウト中…');
+ try{const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;await setSession(null)}
+ catch(e){observedSession=null;const r=await client.auth.getSession();await setSession(r.data?.session||null);show('ログアウトできませんでした。認証状態を再確認してください。')}
+}
+form.onsubmit=async e=>{e.preventDefault();if(!client||busy||switching)return;busy=true;lockProfile();switching=true;show('ログイン中…');
+ try{const {data,error}=await client.auth.signInWithPassword({email:email.value.trim(),password:pass.value});pass.value='';if(error)throw error;await setSession(data.session)}
+ catch(e){pass.value='';observedSession=null;await setSession(null);show('ログインできません。メール・パスワード・接続設定を確認してください。')}
+ finally{busy=false;show(status.textContent);if(owner)setTimeout(()=>run('auto'),0)}
+};
 function validConfig(c){return c&&/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(c.url)&&typeof c.publishableKey==='string'&&/^sb_publishable_[A-Za-z0-9_-]+$/.test(c.publishableKey)}
 async function start(){
  try{const response=await fetch('./sync-config.json',{cache:'no-store'});if(!response.ok)throw Error('設定ファイルを取得できません');const cfg=await response.json();
-  if(!validConfig(cfg)){show('未設定・端末内保存（クラウド初期設定が必要）');return}
+  if(!validConfig(cfg)){openGuest('未設定・端末内保存（クラウド初期設定が必要）');return}
   project=cfg.url;await new Promise((resolve,reject)=>{const script=document.createElement('script');script.integrity='sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV';script.crossOrigin='anonymous';script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';script.onload=resolve;script.onerror=reject;document.head.append(script)});
   client=globalThis.supabase.createClient(cfg.url,cfg.publishableKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
   client.auth.onAuthStateChange((_event,session)=>setTimeout(()=>setSession(session),0));
-  const {data,error}=await client.auth.getSession();if(error)throw error;show('未ログイン・端末内保存');setSession(data.session);
+  const {data,error}=await client.auth.getSession();if(error)throw error;await setSession(data.session);
   setInterval(()=>{if(!document.hidden)run('auto')},30000);
   window.addEventListener('online',()=>run('auto'));window.addEventListener('focus',()=>run('auto'));
- }catch(e){show('クラウド接続を開始できません。端末内保存を継続します。')}
+ }catch(e){openGuest('クラウド接続を開始できません。ゲストモードで利用できます。')}
 }
 show('設定確認中・端末内保存');start();
 })();

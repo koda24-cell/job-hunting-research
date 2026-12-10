@@ -18,11 +18,13 @@ jobs:
           persist-credentials: false
       - name: Syntax and snapshot validation
         run: |
+          node --check site/profile-storage.js
           node --check site/app.js
           node --check site/sync.js
           node --check site/sync-core.js
           node --check site/reset-password.js
           node sync/test-core.cjs
+          node sync/test-profiles.cjs
           node sync/test-security.cjs
       - name: Verify pinned Supabase SDK against published npm package
         shell: bash
