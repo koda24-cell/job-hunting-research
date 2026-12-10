@@ -24,7 +24,7 @@ function readRaw(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function setRaw(k,v){localStorage.setItem(k,v)}
 function getMeta(){try{return JSON.parse(readRaw(META)||'null')}catch(e){return null}}
 function putMeta(rev,hash){setRaw(META,JSON.stringify({owner,revision:Number(rev),hash}));ready=true}
-function current(){return C.validate(payload())}
+function current(){return C.validate(JSON.parse(JSON.stringify(payload())))}
 async function digest(v){const raw=new TextEncoder().encode(C.canonical(C.comparable(v)));const bytes=await crypto.subtle.digest('SHA-256',raw);return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')}
 function download(v,name){const u=URL.createObjectURL(new Blob([JSON.stringify(v,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 function downloadRecovery(){const raw=readRaw(RECOVERY);if(raw)download(JSON.parse(raw),'企業判断ノート_復元前バックアップ.json')}
@@ -41,12 +41,13 @@ async function getRemote(){const {data,error}=await client.from('job_sync_curren
 async function getPayload(rev){const {data,error}=await client.from('job_sync_current').select('revision,payload,updated_at').eq('revision',rev).maybeSingle();if(error)throw error;if(!data)throw Error('クラウドが更新されました。再度同期してください。');C.validate(data.payload);return data}
 async function applyRemote(info,local,localHash,expected){
  const row=await getPayload(info.revision);checkOwner(expected);
- if(await digest(current())!==localHash||readRaw(key)!==knownRaw)throw Error('通信中に端末が編集されました。再度確認してください。');
+ const beforeRaw=knownRaw;
+ if(await digest(current())!==localHash||readRaw(key)!==beforeRaw||knownRaw!==beforeRaw)throw Error('通信中に端末が編集されました。再度確認してください。');
  // No async boundary from comparison through local restore. Keep a recovery copy first.
  backupLocal(local);
  try{restore(row.payload);mergeBaseline();if(!originalPersist())throw Error('端末に保存できません');knownRaw=readRaw(key)}
  catch(e){restore(local);mergeBaseline();throw e}
- const applied=current(),hash=await digest(applied);checkOwner(expected);putMeta(row.revision,hash);paused=false;render();show('同期済み・クラウド復元 '+new Date(row.updated_at).toLocaleString('ja-JP'));
+ const applied=current(),hash=await digest(applied);checkOwner(expected);putMeta(row.revision,hash);paused=false;render();if(await digest(current())!==hash){clearTimeout(timer);timer=setTimeout(()=>run('auto'),1800)}show('同期済み・クラウド復元 '+new Date(row.updated_at).toLocaleString('ja-JP'));
 }
 async function saveRemote(info,local,hash,expected){
  checkOwner(expected);const revision=info?Number(info.revision):0;
