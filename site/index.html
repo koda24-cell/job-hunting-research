@@ -589,4 +589,4 @@ syncMarkerTop();setMarkerMode('normal');render();
 // Optional local-only selection update from a link; never transmitted to the server.
 function localProgressLink(){const m=location.hash.match(/^#local-progress=(\d+):([^&]+)$/);if(!m)return;let next;try{next=decodeURIComponent(m[2])}catch(e){return}const r=data.find(x=>x.id===Number(m[1]));if(!r||!progresses.includes(next))return;if(confirm(r.name+' の選考状況を「'+next+'」にしますか？\n応募日・メモ・評価は保持します。')){if(changeProgress(r,next)){clearHeld();tab='selection';$('q').value=r.name;render()}}history.replaceState(null,'',location.pathname+location.search)}
 window.addEventListener('hashchange',localProgressLink);localProgressLink();
-</script></body></html>
+</script><script src="./sync-core.js" defer></script><script src="./sync.js" defer></script></body></html>
