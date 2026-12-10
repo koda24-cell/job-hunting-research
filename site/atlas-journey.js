@@ -5,7 +5,7 @@ const root=document.getElementById('careerIntro'),layer=root?.querySelector('.at
 const canvas=layer?.querySelector('canvas'),skip=layer?.querySelector('button');
 const motion=window.matchMedia?.('(prefers-reduced-motion: reduce)');
 const DURATION=5000, REVEAL=4300, BIRD_END=1300, LINE_END=2100, CITY_START=1820;
-const NEAR=.75, FAR=145, PIXEL_BUDGET=900000;
+const NEAR=.75, FAR=145, PIXEL_BUDGET=760000;
 const MAX_FRAME_ADVANCE=120, MAX_STALL_CREDIT=3000;
 let ctx,w,h,f,cx,cy,camera,eye,sky,skyArt,arrivalPlate,arrivalPoint,ground,routePoints,birdColor,budget,previousFrame,slowFrames,stallCredit;
 let raf=0,begin=0,running=false,onComplete=null;
@@ -339,7 +339,7 @@ function frame(now){
   if(t<REVEAL&&budget===PIXEL_BUDGET){
    slowFrames=interval>25?slowFrames+1:Math.max(0,slowFrames-1);
    if(slowFrames>=6){
-    budget=600000;
+    budget=520000;
     if(canvas.width*canvas.height>budget)resize();
    }
   }

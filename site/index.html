@@ -300,7 +300,7 @@ html.atlas-moving #careerIntro .atlas-orbit{animation-play-state:paused}
 #careerIntro .atlas-city-image{width:100%;height:100%;display:block;object-fit:cover;color:transparent}
 #careerIntro .atlas-city-backdrop::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#07101d7a,transparent 42%,transparent 67%,#050d18e0),linear-gradient(90deg,#040d17f0,#06111cc9 28%,#06111c47 56%,#06111c29)}
 #careerIntro.atlas-water-ready .atlas-city-backdrop{visibility:hidden}
-#careerIntro .atlas-air{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;mix-blend-mode:screen}
+#careerIntro .atlas-air{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 #careerIntro .atlas-air::before,#careerIntro .atlas-air::after{content:"";position:absolute;inset:22% -16% 4% 19%;animation:atlas-airflow 23s ease-in-out infinite alternate}
 #careerIntro .atlas-air::before{background:radial-gradient(ellipse 49% 16% at 66% 57%,#b6dfc626,transparent 100%),radial-gradient(ellipse 35% 10% at 43% 69%,#79aeb226,transparent 100%)}
 #careerIntro .atlas-air::after{inset:0;background:radial-gradient(ellipse 23% 25% at 52% 65%,#ffe1a52f,transparent 100%);animation:atlas-beacon 9s ease-in-out infinite alternate}
@@ -322,6 +322,7 @@ html.atlas-moving #careerIntro .atlas-orbit{animation-play-state:paused}
 #careerIntro .atlas-start{box-shadow:0 6px 30px #ecc88927}
 #careerIntro .atlas-guest{background:#07162199}
 #careerIntro .atlas-top,#careerIntro .atlas-bottom{z-index:1;text-shadow:0 2px 12px #030810}
+#careerIntro.atlas-journey-active:not(:has(.atlas-journey[data-phase="reveal"])) .atlas-air{visibility:hidden}
 #careerIntro.atlas-journey-active .atlas-air *,
 #careerIntro.atlas-journey-active .atlas-air::before,
 #careerIntro.atlas-journey-active .atlas-air::after,
