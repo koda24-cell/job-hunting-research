@@ -5,6 +5,7 @@ const dns=require('node:dns').promises;
 const https=require('node:https');
 const crypto=require('node:crypto');
 const net=require('node:net');
+const {URL}=require('node:url');
 const path=require('node:path');
 function parseConst(source,name){
   const m=source.match(new RegExp('^const '+name+'=(.*);\\s*$','m'));
@@ -29,13 +30,17 @@ function buildInventory(source,today=jstDate()){
   if(!Array.isArray(seed)||new Set(seed.map(x=>x.id)).size!==seed.length)throw Error('duplicate or invalid IDs');
   const rows=seed.map(r=>{
     const link=links[r.id]||{},same=String(link.name||'').normalize('NFKC')===String(r.name||'').normalize('NFKC');
-    const due=deadline(r.notes);
+    let due=deadline(r.notes);
+    // Match the legacy deadline formats already recognized by the site.
+    if(!due&&/製版・印刷オペレーター/.test(r.job||'')){const m=String(r.notes||'').match(/旧求人掲載期限(\d{4})\/(\d{1,2})\/(\d{1,2})、継続不明/);if(m)due=deadline('掲載予定期限：'+m.slice(1).join('/'))}
+    if(!due&&/機械設計（2D\/3DCAD）/.test(r.job||'')){const m=String(r.notes||'').match(/【(\d{4})\/\d{1,2}\/\d{1,2} 再検査】掲載予定終了(\d{1,2})\/(\d{1,2})（本日）/);if(m)due=deadline('掲載予定期限：'+m.slice(1).join('/'))}
     const closed=/(?:募集終了|掲載終了|募集停止|受付終了)[）)\s]*$/.test(r.job||'')||same&&/(?:募集終了|掲載終了|募集停止|受付終了)[）)\s]*$/.test(link.label||'')||/^\s*募集状況\s*[:：]\s*(?:募集終了|掲載終了|募集停止|受付終了|応募終了)\s*$/m.test(r.notes||'');
+    const legacyClosed=/製品デザイン補助・パッケージ作図/.test(r.job||'')&&/旧安城デザイン補助求人は掲載終了/.test(r.notes||'');
     const fields=['job','address','salary','benefits','hours','requirements','work'];
     const missing=fields.filter(k=>!r[k]||/^(?:未確認|不明|詳細(?:未確認|要確認)|個別給与未確認)[。.]?$/.test(r[k]));
     if(r.monthly==null)missing.push('monthly');if(r.days==null)missing.push('days');
     const apply=same?normalizeUrl(link.apply):null,official=same?normalizeUrl(link.official):null;
-    return {id:r.id,regions:r.regions||[],deadline:due,statusHint:closed?'recorded_closed':due&&due<today?'deadline_elapsed':due===today?'deadline_today':'unknown',apply,official,linkNameMismatch:!!links[r.id]&&!same,missing};
+    return {id:r.id,regions:r.regions||[],deadline:due,statusHint:closed||legacyClosed?'recorded_closed':due&&due<today?'deadline_elapsed':due===today?'deadline_today':'unknown',apply,official,linkNameMismatch:!!links[r.id]&&!same,missing};
   });
   return rows;
 }
