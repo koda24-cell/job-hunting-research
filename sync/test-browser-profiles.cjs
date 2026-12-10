@@ -51,9 +51,20 @@ async function main(){
  await until('document.querySelector(".atlas-water").dataset.state==="idle"');
  assert.equal(await ev('document.querySelectorAll(".atlas-ripple").length'),0,'no circle elements');
  assert.equal(await ev('document.getElementById("careerIntro").classList.contains("atlas-water-ready")'),true,'real scene texture is visible');
- await ev('document.getElementById("careerIntro").dispatchEvent(new PointerEvent("pointermove",{pointerType:"mouse",clientX:180,clientY:120}))');
+ // Pause the unrelated orbit and allow the opening to complete before comparing actual rendered pixels.
+ await ev('document.querySelector(".atlas-orbit").style.animationPlayState="paused"');
+ await sleep(1500);
+ const clip={x:350,y:110,width:260,height:250,scale:1};
+ const snap=async()=> (await cmd('Page.captureScreenshot',{format:'png',clip,captureBeyondViewport:false})).data;
+ const still=await snap();
+ await ev('document.getElementById("careerIntro").dispatchEvent(new PointerEvent("pointermove",{pointerType:"mouse",clientX:430,clientY:220}))');
  assert.equal(await ev('document.querySelector(".atlas-water").dataset.state'),'refracting','pointer movement starts shader');
+ await sleep(240);
+ const bent=await snap();
+ assert.notEqual(bent,still,'rendered background changes during refraction');
  await until('document.querySelector(".atlas-water").dataset.state==="idle"');
+ assert.equal(await snap(),still,'background returns to identical pixels after wave ends');
+ console.log('WebGL background refraction verified with actual before/during/after screenshots.');
  await ev('document.getElementById("careerIntro").dispatchEvent(new PointerEvent("pointerdown",{pointerType:"touch",clientX:260,clientY:200}))');
  assert.equal(await ev('document.querySelector(".atlas-water").dataset.state'),'refracting','touch activates shader');
  await until('document.querySelector(".atlas-water").dataset.state==="idle"');

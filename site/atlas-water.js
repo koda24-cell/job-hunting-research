@@ -4,27 +4,31 @@
 const root=document.getElementById('careerIntro'),canvas=root?.querySelector('.atlas-water'),map=root?.querySelector('.atlas-map');
 const motion=window.matchMedia?.('(prefers-reduced-motion: reduce)');
 const MAX=6,DURATION=920;
-const waves=new Float32Array(MAX*4);
+const waves=new Float32Array(MAX*4),gpuWaves=new Float32Array(MAX*4);
 let gl,program,texture,buffer,uniforms,scene,raf=0,resizeRaf=0,generation=0,initialized=false,ready=false,lastTime=-Infinity,lastX=0,lastY=0,next=0,width=0,height=0,started=false,unavailable=false;
 let mapImage=null;
 const vertex='attribute vec2 a_pos;void main(){gl_Position=vec4(a_pos,0.,1.);}';
 const fragment=`
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
 precision mediump float;
+#endif
 uniform sampler2D u_scene;
 uniform vec2 u_pixels;
 uniform vec2 u_size;
 uniform vec4 u_wave[6];
-uniform float u_now;
 void main(){
  vec2 uv=vec2(gl_FragCoord.x/u_pixels.x,1.-gl_FragCoord.y/u_pixels.y);
  vec2 p=uv*u_size;
  vec2 displacement=vec2(0.);
  for(int i=0;i<6;i++){
-  vec4 w=u_wave[i];float t=(u_now-w.z)/920.;
+  vec4 w=u_wave[i];float t=w.z;
   if(w.w>0.&&t>=0.&&t<1.){
    vec2 delta=p-w.xy;float d=length(delta);
    float radius=18.+t*245.;
    float q=d-radius;
+   if(abs(q)>65.)continue;
    float band=exp(-q*q/1150.);
    float life=smoothstep(0.,.09,t)*(1.-smoothstep(.40,1.,t));
    float refraction=sin(q*.105)*band*life*w.w;
@@ -54,7 +58,7 @@ function initialize(){
   texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-  uniforms={pixels:gl.getUniformLocation(program,'u_pixels'),size:gl.getUniformLocation(program,'u_size'),wave:gl.getUniformLocation(program,'u_wave[0]'),now:gl.getUniformLocation(program,'u_now')};
+  uniforms={pixels:gl.getUniformLocation(program,'u_pixels'),size:gl.getUniformLocation(program,'u_size'),wave:gl.getUniformLocation(program,'u_wave[0]')};
   gl.uniform1i(gl.getUniformLocation(program,'u_scene'),0);
   scene=document.createElement('canvas');initialized=true;return true;
  }catch(_){unavailable=true;canvas.dataset.state='unavailable';return false}
@@ -64,8 +68,9 @@ function loadMap(){
  if(!map)return Promise.resolve(null);
  return new Promise(resolve=>{
   const clone=map.cloneNode(true);clone.setAttribute('xmlns','http://www.w3.org/2000/svg');clone.setAttribute('width','600');clone.setAttribute('height','600');
+  const originals=map.querySelectorAll('*');
   clone.querySelectorAll('*').forEach((el,i)=>{
-   const original=map.querySelectorAll('*')[i],style=getComputedStyle(original);
+   const style=getComputedStyle(originals[i]);
    for(const name of ['fill','stroke','stroke-opacity','fill-opacity','stroke-width','font-size','font-family','letter-spacing'])el.style.setProperty(name,style.getPropertyValue(name));
   });
   const img=new Image();img.onload=()=>{mapImage=img;resolve(img)};img.onerror=()=>resolve(null);
@@ -74,7 +79,8 @@ function loadMap(){
 }
 function render(now){
  if(!ready||!gl||gl.isContextLost())return;
- gl.useProgram(program);gl.uniform4fv(uniforms.wave,waves);gl.uniform1f(uniforms.now,now);
+ for(let i=0;i<MAX;i++){const j=i*4;gpuWaves[j]=waves[j];gpuWaves[j+1]=waves[j+1];gpuWaves[j+2]=Math.max(0,Math.min(1,(now-waves[j+2])/DURATION));gpuWaves[j+3]=waves[j+3]}
+ gl.useProgram(program);gl.uniform4fv(uniforms.wave,gpuWaves);
  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
 }
 function clear(){
