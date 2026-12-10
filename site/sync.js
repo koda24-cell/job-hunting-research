@@ -46,7 +46,7 @@ let atlasMoving=false;
 function clearAtlasRipples(){globalThis.AtlasWater?.stop()}
 function clearAtlasStage(){intro?.classList.remove('atlas-stage-active')}
 function playAtlasStage(){if(intro?.open&&!document.hidden&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)intro.classList.add('atlas-stage-active')}
-intro?.addEventListener('close',()=>{if(!intro.open){intro.classList.remove('atlas-first-opening');clearAtlasStage()}});
+intro?.addEventListener('close',()=>{if(!intro.open){intro.classList.remove('atlas-first-opening','atlas-cinematic-home');clearAtlasStage()}});
 function enterAtlasJobs(openAccount=false,focus=true){
  rememberAtlasView('jobs');globalThis.AtlasJourney?.stop();clearAtlasRipples();clearAtlasStage();intro.classList.remove('atlas-first-opening');if(intro.open)intro.close();
  if(openAccount&&!owner){panel.open=true;if(focus)focusAtlasJobs(true)}
@@ -109,7 +109,14 @@ if(intro&&introStart&&introGuest&&introStatus&&introHome&&typeof intro.showModal
  atlasCurtain?.addEventListener('cancel',e=>e.preventDefault());
  if(atlasView!=='jobs'){
   intro.classList.add('atlas-first-opening');intro.showModal();
-  if(!globalThis.AtlasJourney?.start(()=>globalThis.AtlasWater?.start())){playAtlasStage();globalThis.AtlasWater?.start()}
+  if(!globalThis.AtlasJourney?.start(()=>{
+   globalThis.AtlasWater?.start();
+   playAtlasStage();
+  })){
+   intro.classList.remove('atlas-first-opening');
+   intro.classList.add('atlas-cinematic-home');
+   globalThis.AtlasWater?.start();
+  }
  }
 }
 function updateIntro(){
