@@ -37,7 +37,7 @@ let atlasView=new URL(location.href).searchParams.get('view');
 if(!['home','jobs'].includes(atlasView))atlasView=null;
 function rememberAtlasView(view){
  atlasView=view;const url=new URL(location.href);url.searchParams.set('view',view);
- try{history.replaceState(history.state,'',url.href)}catch(_){}
+ try{window.history.replaceState(window.history.state,'',url.href)}catch(_){}
 }
 function enterAtlasJobs(openAccount=false){
  rememberAtlasView('jobs');if(intro.open)intro.close();

@@ -38,7 +38,7 @@ assert.match(sync,/introGuest\.disabled=switching\|\|!!owner/);
 assert.match(html,/id="atlasHome"/);
 assert.match(sync,/if\(atlasView!=='jobs'\)intro\.showModal\(\)/);
 assert.match(sync,/if\(owner&&!switching&&atlasView===null&&intro\.open\)enterAtlasJobs\(\)/);
-assert.match(sync,/history\.replaceState\(history\.state,'',url\.href\)/);
+assert.match(sync,/window\.history\.replaceState\(window\.history\.state,'',url\.href\)/);
 assert.match(resetJs,/params.get\('type'\)==='invite'/);
 assert.match(sync,/job_sync_archive/);
 for(const code of [app,sync,resetJs])assert.doesNotMatch(code,/\b(?:eval\s*\(|new Function\s*\(|document\.write\s*\(|insertAdjacentHTML\s*\(|innerHTML\s*=)/);
