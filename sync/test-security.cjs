@@ -27,3 +27,11 @@ assert.deepEqual(Object.keys(config).sort(),['publishableKey','url']);
 assert.match(config.publishableKey,/^sb_publishable_/);
 assert.match(config.url,/^https:\/\/[a-z0-9-]+\.supabase\.co$/);
 console.log('Static site security checks passed');
+
+for(const code of [sync,resetJs]){
+ assert(code.includes('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js'));
+ assert(code.includes("integrity='sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV'"));
+ assert(code.includes("crossOrigin='anonymous'"));
+}
+for(const h of [html,reset])assert(h.includes('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js'));
+console.log('Runtime SDK SRI pin verified in both loaders');

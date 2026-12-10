@@ -35,5 +35,34 @@ jobs:
           bundle=$(node -e "const p=require('./package/package.json'); const f=p.jsdelivr||p.unpkg||'dist/umd/supabase.js'; if(!/^[.\/a-zA-Z0-9_-]+[.]js$/.test(f)||f.includes('..'))process.exit(1); process.stdout.write(f.replace(/^\.\//,''));")
           curl --fail --silent --show-error --location --proto '=https' --max-time 60 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js' -o cdn.js
           cmp "package/$bundle" cdn.js
-          echo "SDK_SRI=sha384-$(openssl dgst -sha384 -binary cdn.js | openssl base64 -A)"
+          actual="sha384-$(openssl dgst -sha384 -binary cdn.js | openssl base64 -A)"
+          test "$actual" = 'sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV'
+          echo "SDK_SRI=$actual"
           echo "Pinned CDN bytes match npm package."
+      - name: Inspect public authentication settings (read only)
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const cfg=JSON.parse(fs.readFileSync('site/sync-config.json','utf8'));
+          (async()=>{
+            const res=await fetch(cfg.url+'/auth/v1/settings',{headers:{apikey:cfg.publishableKey}});
+            if(!res.ok)throw Error('Auth settings request returned '+res.status);
+            const v=await res.json();
+            console.log('Public signup disabled:',v.disable_signup===true?'yes':v.disable_signup===false?'no':'not reported');
+            if(v.disable_signup!==true)console.log('::warning::Disable public signup in Supabase Authentication > Sign In / Providers.');
+          })().catch(e=>{console.error(e.message);process.exitCode=1});
+          NODE
+      - name: Browser smoke test (no login or personal data)
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/job-site-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do if curl -fsS http://127.0.0.1:8765/site/ >/dev/null; then break; fi; sleep 1; done
+          timeout 60s google-chrome --headless --no-sandbox --disable-dev-shm-usage --disable-gpu --user-data-dir="$(mktemp -d)" --virtual-time-budget=15000 --dump-dom http://127.0.0.1:8765/site/ > /tmp/job-site.html 2>/tmp/job-site-chrome.log
+          grep -q 'アカウント・端末間同期' /tmp/job-site.html
+          grep -q '未ログイン・端末内保存' /tmp/job-site.html
+          grep -q 'アビリブ' /tmp/job-site.html
+          timeout 60s google-chrome --headless --no-sandbox --disable-dev-shm-usage --disable-gpu --user-data-dir="$(mktemp -d)" --virtual-time-budget=15000 --dump-dom http://127.0.0.1:8765/site/reset-password.html > /tmp/job-reset.html 2>/tmp/job-reset-chrome.log
+          grep -q '登録したメールアドレスへ再設定用メールを送ります' /tmp/job-reset.html
+          echo "Browser smoke checks passed (public site, authentication SDK and recovery form)."

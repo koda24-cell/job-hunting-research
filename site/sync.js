@@ -127,7 +127,7 @@ function validConfig(c){return c&&/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(c.
 async function start(){
  try{const response=await fetch('./sync-config.json',{cache:'no-store'});if(!response.ok)throw Error('設定ファイルを取得できません');const cfg=await response.json();
   if(!validConfig(cfg)){show('未設定・端末内保存（クラウド初期設定が必要）');return}
-  project=cfg.url;await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0';script.onload=resolve;script.onerror=reject;document.head.append(script)});
+  project=cfg.url;await new Promise((resolve,reject)=>{const script=document.createElement('script');script.integrity='sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV';script.crossOrigin='anonymous';script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';script.onload=resolve;script.onerror=reject;document.head.append(script)});
   client=globalThis.supabase.createClient(cfg.url,cfg.publishableKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
   client.auth.onAuthStateChange((_event,session)=>setTimeout(()=>setSession(session),0));
   const {data,error}=await client.auth.getSession();if(error)throw error;show('未ログイン・端末内保存');setSession(data.session);

@@ -11,7 +11,7 @@ let client;
 try{
  const res=await fetch('./sync-config.json',{cache:'no-store'});if(!res.ok)throw Error('config');
  const cfg=await res.json();if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(cfg.url)||!/^sb_publishable_[A-Za-z0-9_-]+$/.test(cfg.publishableKey))throw Error('config');
- await new Promise((resolve,reject)=>{const el=document.createElement('script');el.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0';el.onload=resolve;el.onerror=reject;document.head.append(el)});
+ await new Promise((resolve,reject)=>{const el=document.createElement('script');el.integrity='sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV';el.crossOrigin='anonymous';el.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';el.onload=resolve;el.onerror=reject;document.head.append(el)});
  client=globalThis.supabase.createClient(cfg.url,cfg.publishableKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,flowType:'implicit'}});
  if(!error&&isRecovery&&access&&refresh){
   const r=await client.auth.setSession({access_token:access,refresh_token:refresh});
