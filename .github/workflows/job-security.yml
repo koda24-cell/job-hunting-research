@@ -1,0 +1,39 @@
+name: Job notebook security checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 22 * * 0'
+permissions:
+  contents: read
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Syntax and snapshot validation
+        run: |
+          node --check site/app.js
+          node --check site/sync.js
+          node --check site/sync-core.js
+          node --check site/reset-password.js
+          node sync/test-core.cjs
+          node sync/test-security.cjs
+      - name: Verify pinned Supabase SDK against published npm package
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          cd "$tmp"
+          npm pack @supabase/supabase-js@2.120.0 --ignore-scripts --silent
+          tar -xzf supabase-supabase-js-2.120.0.tgz
+          bundle=$(node -e "const p=require('./package/package.json'); const f=p.jsdelivr||p.unpkg||'dist/umd/supabase.js'; if(!/^[.\/a-zA-Z0-9_-]+[.]js$/.test(f)||f.includes('..'))process.exit(1); process.stdout.write(f.replace(/^\.\//,''));")
+          curl --fail --silent --show-error --location --proto '=https' --max-time 60 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0' -o cdn.js
+          cmp "package/$bundle" cdn.js
+          echo "SDK_SRI=sha384-$(openssl dgst -sha384 -binary cdn.js | openssl base64 -A)"
+          echo "Pinned CDN bytes match npm package."

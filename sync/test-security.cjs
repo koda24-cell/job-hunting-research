@@ -1,0 +1,29 @@
+const assert=require('node:assert/strict'),fs=require('node:fs');
+const read=p=>fs.readFileSync(p,'utf8');
+const html=read('site/index.html'),reset=read('site/reset-password.html'),app=read('site/app.js'),sync=read('site/sync.js'),resetJs=read('site/reset-password.js');
+for(const h of [html,reset]){
+ assert.match(h,/Content-Security-Policy/);
+ assert.match(h,/default-src 'none'/);
+ assert.match(h,/object-src 'none'/);
+ assert.match(h,/form-action 'none'/);
+ assert.doesNotMatch(h,/<script(?:\s[^>]*)?>\s*[^<\s]/i);
+ assert.match(h,/name="referrer" content="no-referrer"/);
+}
+assert(html.indexOf('src="./sync-core.js"')<html.indexOf('src="./app.js"'));
+assert(html.indexOf('src="./app.js"')<html.indexOf('src="./sync.js"'));
+assert(!fs.existsSync('site/private-initial-data.json'));
+const states=JSON.parse(app.match(/const initialState=(\{[\s\S]*?\});/)[1]);
+const rows=JSON.parse(app.match(/const seed=(\[[\s\S]*?\]);/)[1]);
+assert.equal(rows.length,222);
+assert.equal(Object.keys(states).length,222);
+assert(Object.values(states).every(s=>s.rating==='未記入'&&s.decision==='未判断'&&s.progress==='未応募'&&!s.memo&&!s.appliedDate));
+assert(rows.every(x=>x.employment!=='応募済み'));
+assert.match(app,/JobSyncCore\.validateImport/);
+assert.match(app,/job-sync-v1-recovery/);
+assert.match(sync,/job_sync_archive/);
+for(const code of [app,sync,resetJs])assert.doesNotMatch(code,/\b(?:eval\s*\(|new Function\s*\(|document\.write\s*\(|insertAdjacentHTML\s*\(|innerHTML\s*=)/);
+const config=JSON.parse(read('site/sync-config.json'));
+assert.deepEqual(Object.keys(config).sort(),['publishableKey','url']);
+assert.match(config.publishableKey,/^sb_publishable_/);
+assert.match(config.url,/^https:\/\/[a-z0-9-]+\.supabase\.co$/);
+console.log('Static site security checks passed');
