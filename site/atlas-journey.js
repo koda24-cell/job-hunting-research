@@ -304,11 +304,12 @@ function bridge(worldZ){
  // Projected faces at both ends of the arch reveal its thickness as we pass beneath.
  for(const z of [far,near]){
   if(z<NEAR)continue;
-  const left=X(-5.8,z),right=X(5.8,z),top=Y(10.6,z),spring=Y(5.15,z);
+  const left=X(-5.8,z),right=X(5.8,z),top=Y(10.6,z),spring=Y(5.15,z),base=Y(0,z);
   ctx.beginPath();
-  ctx.moveTo(left,top);ctx.lineTo(right,top);ctx.lineTo(right,spring);ctx.lineTo(X(4.65,z),spring);
+  ctx.moveTo(left,top);ctx.lineTo(right,top);ctx.lineTo(right,base);
+  ctx.lineTo(X(4.65,z),base);ctx.lineTo(X(4.65,z),spring);
   ctx.bezierCurveTo(X(3.9,z),Y(10.3,z),X(-3.9,z),Y(10.3,z),X(-4.65,z),spring);
-  ctx.lineTo(left,spring);ctx.closePath();
+  ctx.lineTo(X(-4.65,z),base);ctx.lineTo(left,base);ctx.closePath();
   ctx.fillStyle=z===far?'#121f2b':'#263b49';ctx.fill();
   ctx.strokeStyle='#526773';ctx.lineWidth=clamp(f/z*.07,.45,3.5);ctx.stroke();
   ctx.fillStyle='#b18b596c';ctx.fillRect(left,top,right-left,clamp(f/z*.13,.45,4));
