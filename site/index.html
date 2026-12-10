@@ -258,19 +258,20 @@ html.atlas-moving #careerIntro .atlas-orbit{animation-play-state:paused}
 #careerIntro[open].atlas-first-opening .atlas-copy>.atlas-tagline{animation-delay:.48s}
 #careerIntro[open].atlas-first-opening .atlas-copy>.atlas-desc{animation-delay:.53s}
 #careerIntro[open].atlas-first-opening .atlas-copy>.atlas-actions,#careerIntro[open].atlas-first-opening .atlas-copy>.atlas-status{animation-delay:.58s}
-#careerIntro .atlas-ripple-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:3;contain:layout paint}
-#careerIntro .atlas-ripple{position:absolute;left:0;top:0;width:112px;height:112px;margin:-56px 0 0 -56px;border:1px solid #e5e2bd;border-radius:50%;opacity:0;pointer-events:none;box-sizing:border-box}
-#careerIntro .atlas-ripple::after{content:"";position:absolute;inset:14px;border:1px solid #9ed5ca99;border-radius:50%}
+#careerIntro .atlas-water{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;visibility:hidden}
+#careerIntro.atlas-water-ready .atlas-water{visibility:visible}
+#careerIntro.atlas-water-ready .atlas-grid,#careerIntro.atlas-water-ready .atlas-map{visibility:hidden}
+@media(prefers-reduced-motion:reduce){#careerIntro .atlas-water{display:none!important}#careerIntro.atlas-water-ready .atlas-grid,#careerIntro.atlas-water-ready .atlas-map{visibility:visible}}
 @keyframes atlas-opening-sweep{from{transform:translate3d(0,0,0) skewX(-12deg)}to{transform:translate3d(-125%,0,0) skewX(-12deg)}}
 @keyframes atlas-opening-visibility{0%,99%{visibility:visible}100%{visibility:hidden}}
 @keyframes atlas-map-arrive{from{transform:translate3d(18px,-50%,0) scale(.98);opacity:0}to{transform:translate3d(0,-50%,0) scale(1)}}
-@media(prefers-reduced-motion:reduce){#careerIntro .atlas-opening,#careerIntro .atlas-ripple-layer{display:none!important}#careerIntro .atlas-map{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#careerIntro .atlas-opening{display:none!important}#careerIntro .atlas-map{animation:none!important}}
 
 </style></head><body>
 <dialog id="careerIntro" aria-labelledby="atlasTitle" aria-describedby="atlasTagline">
   <div class="atlas-grid" aria-hidden="true"></div>
   <div class="atlas-opening" aria-hidden="true"><div class="atlas-opening-sheet"></div></div>
-  <div class="atlas-ripple-layer" aria-hidden="true"></div>
+  <canvas class="atlas-water" aria-hidden="true"></canvas>
   <div class="atlas-top"><span class="atlas-brand">✳ &nbsp; ATLAS.</span><span>CAREER WORKSPACE</span></div>
   <div class="atlas-body">
     <div class="atlas-orbit" aria-hidden="true"><span class="atlas-star"></span></div><svg class="atlas-map" viewBox="0 0 600 600" aria-hidden="true">
@@ -321,4 +322,4 @@ html.atlas-moving #careerIntro .atlas-orbit{animation-play-state:paused}
 <div id="horizontalNav" hidden><label for="horizontalRange">左右スクロール</label><input id="horizontalRange" type="range" min="0" max="100" step="1" value="0" aria-label="企業一覧の横スクロール位置"><output id="horizontalPercent" for="horizontalRange">0%</output></div><div id="floatingColumns" hidden aria-hidden="true"><div class="floating-track"></div></div><div class="layout"><div class="tablewrap" id="list"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table><div id="empty" class="empty" hidden>該当企業がありません。検索条件を変更してください。</div></div></div><dialog id="companyDialog" aria-labelledby="companyTitle"><div class="dialoghead"><h2 id="companyTitle">企業の詳細</h2><button id="closeCompany">閉じる</button></div><div id="detail" class="detail"></div></dialog>
 <section id="decisionNotice" aria-live="polite" hidden></section><details class="panel data-tools"><summary>データ管理（必要なときだけ）</summary><div class="actions"><button id="add" class="primary">＋ 企業を追加</button><button id="export">バックアップ</button><button id="import">読み込み</button><input id="file" type="file" accept=".json,application/json" hidden></div></details><p class="foot">求人情報は2026年12月9日までの既存台帳・追加求人調査に基づきます。募集継続・未確認項目は応募前に確認してください。ゲストの判断は端末内保存。招待アカウントの判断はアカウントごとに端末保存・クラウド同期します。共有PCではブラウザプロファイルを分け、利用後はログアウトしてください。</p>
 </main><dialog id="dialog"><div class="dialoghead"><h2 id="dialogtitle">企業比較</h2><button id="close">閉じる</button></div><div id="dialogbody"></div></dialog>
-<script src="./profile-storage.js?v=20261210-listfix1" defer></script><script src="./sync-core.js?v=20261210-listfix1" defer></script><script src="./app.js?v=20261210-listfix1" defer></script><script src="./sync.js?v=20261210-atlas5" defer></script></body></html>
+<script src="./profile-storage.js?v=20261210-listfix1" defer></script><script src="./sync-core.js?v=20261210-listfix1" defer></script><script src="./app.js?v=20261210-listfix1" defer></script><script src="./atlas-water.js?v=20261210-atlas6" defer></script><script src="./sync.js?v=20261210-atlas6" defer></script></body></html>

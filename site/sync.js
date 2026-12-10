@@ -42,39 +42,9 @@ function rememberAtlasView(view){
 const atlasCurtain=document.getElementById('atlasCurtain'),atlasSheet=atlasCurtain?.querySelector('.atlas-sheet'),atlasTransitionLabel=document.getElementById('atlasTransitionLabel');
 let atlasMoving=false;
 
-// Decorative home effects. A fixed pool avoids DOM churn and unlimited concurrent animations.
-const atlasRippleLayer=intro?.querySelector('.atlas-ripple-layer'),atlasMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)');
-const atlasRipples=[];let atlasRippleIndex=0,atlasLastRipple=-Infinity,atlasLastX=0,atlasLastY=0;
-if(atlasRippleLayer){
- for(let i=0;i<8;i++){const ring=document.createElement('span');ring.className='atlas-ripple';atlasRippleLayer.append(ring);atlasRipples.push({ring,animation:null})}
-}
-function clearAtlasRipples(){
- for(const item of atlasRipples){item.animation?.cancel();item.animation=null}
- atlasLastRipple=-Infinity;
-}
-function emitAtlasRipple(e,pressed=false){
- if(!intro?.open||atlasMoving||document.hidden||atlasMotion?.matches||!atlasRipples.length)return;
- if(!pressed&&e.pointerType==='touch')return;
- const now=performance.now(),x=e.clientX,y=e.clientY;
- if(!Number.isFinite(x)||!Number.isFinite(y))return;
- if(now-atlasLastRipple<(pressed?45:85))return;
- if(!pressed&&Math.hypot(x-atlasLastX,y-atlasLastY)<18&&now-atlasLastRipple<250)return;
- const item=atlasRipples[atlasRippleIndex++%atlasRipples.length];
- if(typeof item.ring.animate!=='function')return;
- atlasLastRipple=now;atlasLastX=x;atlasLastY=y;item.animation?.cancel();
- const position='translate3d('+x+'px,'+y+'px,0) ';
- item.animation=item.ring.animate([
-  {transform:position+'scale(.12)',opacity:.72},
-  {transform:position+'scale(.58)',opacity:.42,offset:.35},
-  {transform:position+'scale(1.48)',opacity:0}
- ],{duration:760,easing:'cubic-bezier(.16,.6,.25,1)'});
-}
-intro?.addEventListener('pointermove',e=>emitAtlasRipple(e),{passive:true});
-intro?.addEventListener('pointerdown',e=>emitAtlasRipple(e,true),{passive:true});
-intro?.addEventListener('close',()=>{if(!intro.open){clearAtlasRipples();intro.classList.remove('atlas-first-opening')}});
-atlasMotion?.addEventListener?.('change',()=>{if(atlasMotion.matches)clearAtlasRipples()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)clearAtlasRipples()});
-
+// Home effects are isolated from account and data logic.
+function clearAtlasRipples(){globalThis.AtlasWater?.stop()}
+intro?.addEventListener('close',()=>{if(!intro.open)intro.classList.remove('atlas-first-opening')});
 function enterAtlasJobs(openAccount=false,focus=true){
  rememberAtlasView('jobs');clearAtlasRipples();intro.classList.remove('atlas-first-opening');if(intro.open)intro.close();
  if(openAccount&&!owner){panel.open=true;if(focus)focusAtlasJobs(true)}
@@ -85,7 +55,7 @@ function focusAtlasJobs(openAccount){
  else introHome.focus({preventScroll:true});
 }
 function openAtlasHome(){
- rememberAtlasView('home');if(!intro.open)intro.showModal();
+ rememberAtlasView('home');if(!intro.open)intro.showModal();globalThis.AtlasWater?.start();
 }
 // Allow the covered destination to commit layout before revealing it. Background tabs cannot strand navigation.
 function atlasPaint(){return new Promise(resolve=>{
@@ -126,7 +96,7 @@ async function transitionAtlas(view,openAccount=false){
   if(atlasCurtain.open)atlasCurtain.close();
   delete atlasCurtain.dataset.phase;delete atlasCurtain.dataset.direction;
   document.documentElement.classList.remove('atlas-moving');
-  atlasMoving=false;focus();
+  atlasMoving=false;if(intro.open)globalThis.AtlasWater?.start();focus();
  }
 }
 if(intro&&introStart&&introGuest&&introStatus&&introHome&&typeof intro.showModal==='function'){
@@ -135,7 +105,7 @@ if(intro&&introStart&&introGuest&&introStatus&&introHome&&typeof intro.showModal
  introGuest.addEventListener('click',()=>{if(switching||owner)return;transitionAtlas('jobs')});
  intro.addEventListener('cancel',e=>{e.preventDefault();if(!switching)transitionAtlas('jobs')});
  atlasCurtain?.addEventListener('cancel',e=>e.preventDefault());
- if(atlasView!=='jobs'){intro.classList.add('atlas-first-opening');intro.showModal();}
+ if(atlasView!=='jobs'){intro.classList.add('atlas-first-opening');intro.showModal();globalThis.AtlasWater?.start();}
 }
 function updateIntro(){
  if(!intro||!introGuest||!introStatus||!introStart||!introHome)return;
