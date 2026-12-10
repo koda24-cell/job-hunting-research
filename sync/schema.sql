@@ -23,14 +23,17 @@ create policy job_sync_current_owner on public.job_sync_current for select to au
 drop policy if exists job_sync_history_owner on public.job_sync_history;
 create policy job_sync_history_owner on public.job_sync_history for select to authenticated using ((select auth.uid())=user_id);
 -- A transactional compare-and-swap. Only authenticated user ID is used; clients cannot specify owners.
-create or replace function public.job_sync_save(p_expected bigint,p_payload jsonb)
+create schema if not exists job_sync_private;
+revoke all on schema job_sync_private from public,anon,authenticated;
+grant usage on schema job_sync_private to authenticated;
+create or replace function job_sync_private.job_sync_save(p_expected bigint,p_payload jsonb)
 returns bigint language plpgsql security definer set search_path='' as $$
 declare
  uid uuid := auth.uid();
  old_row public.job_sync_current%rowtype;
  new_rev bigint;
 begin
- if uid is null then raise exception 'authentication required' using errcode='42501'; end if;
+ if uid is null or coalesce((auth.jwt()->>'is_anonymous')::boolean,false) then raise exception 'authentication required' using errcode='42501'; end if;
  if p_expected is null or p_expected<0 or p_payload is null
     or jsonb_typeof(p_payload) is distinct from 'object'
     or p_payload->>'version' is distinct from '2'
@@ -55,6 +58,12 @@ begin
  return new_rev;
 end;
 $$;
+revoke all on function job_sync_private.job_sync_save(bigint,jsonb) from public,anon,authenticated;
+grant execute on function job_sync_private.job_sync_save(bigint,jsonb) to authenticated;
+create or replace function public.job_sync_save(p_expected bigint,p_payload jsonb)
+returns bigint language sql security invoker set search_path='' as $
+ select job_sync_private.job_sync_save(p_expected,p_payload);
+$;
 revoke all on function public.job_sync_save(bigint,jsonb) from public,anon,authenticated;
 grant execute on function public.job_sync_save(bigint,jsonb) to authenticated;
 commit;
