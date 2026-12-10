@@ -17,3 +17,16 @@ assert.equal(C.canonical(C.comparable(a)),C.canonical(C.comparable({...a,exporte
 assert.throws(()=>C.validate({...a,data:[...a.data,...a.data]}));
 assert.throws(()=>C.validate({...a,state:{}}));
 console.log('14 sync core assertions passed');
+
+const valid={version:2,data:[{id:1,name:'安全な企業'}],state:{1:{memo:'<script>alert(1)</script>'}}};
+assert.equal(C.validateImport(valid),valid);
+assert.equal(C.validateImport({version:1,notes:{1:{memo:'old'}}}).version,1);
+assert.throws(()=>C.validateImport(JSON.parse('{"version":1,"notes":{"__proto__":{}}}')));
+assert.throws(()=>C.validate({...valid,state:{1:{},2:{}}}));
+assert.throws(()=>C.validate({...valid,data:[{id:9007199254740992,name:'unsafe'}],state:{9007199254740992:{}}}));
+assert.throws(()=>C.validate({...valid,state:{1:{memo:'x'.repeat(200001)}}}));
+assert.throws(()=>C.validate({...valid,savedSearches:{}}));
+assert.throws(()=>C.validate({...valid,decisionHistory:Array.from({length:51},()=>({}))}));
+assert.throws(()=>C.validate({...valid,state:{1:JSON.parse('{"constructor":{"prototype":{}}}')}}));
+assert.throws(()=>C.validate({...valid,state:{1:{a:Array.from({length:20},()=>('あ'.repeat(60000)))}}}));
+console.log('24 sync/security assertions passed');
