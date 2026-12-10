@@ -30,10 +30,10 @@ jobs:
           set -euo pipefail
           tmp=$(mktemp -d)
           cd "$tmp"
-          npm pack @supabase/supabase-js@2.120.0 --ignore-scripts --silent
+          npm pack @supabase/supabase-js@2.120.0 --ignore-scripts --silent --registry=https://registry.npmjs.org
           tar -xzf supabase-supabase-js-2.120.0.tgz
           bundle=$(node -e "const p=require('./package/package.json'); const f=p.jsdelivr||p.unpkg||'dist/umd/supabase.js'; if(!/^[.\/a-zA-Z0-9_-]+[.]js$/.test(f)||f.includes('..'))process.exit(1); process.stdout.write(f.replace(/^\.\//,''));")
-          curl --fail --silent --show-error --location --proto '=https' --max-time 60 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0' -o cdn.js
+          curl --fail --silent --show-error --location --proto '=https' --max-time 60 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js' -o cdn.js
           cmp "package/$bundle" cdn.js
           echo "SDK_SRI=sha384-$(openssl dgst -sha384 -binary cdn.js | openssl base64 -A)"
           echo "Pinned CDN bytes match npm package."
