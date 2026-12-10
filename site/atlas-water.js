@@ -94,7 +94,7 @@ function stop(){
  root?.classList.remove('atlas-water-ready');
  if(canvas&&!unavailable)canvas.dataset.state='stopped';
 }
-function allowed(){return !!root?.open&&!document.hidden&&!motion?.matches&&!document.documentElement.classList.contains('atlas-moving')}
+function allowed(){return !!root?.open&&!document.hidden&&!motion?.matches&&!document.documentElement.classList.contains('atlas-moving')&&!root.classList.contains('atlas-journey-active')}
 async function rebuild(){
  if(!started||!allowed()||!initialize())return;
  const seq=++generation;
