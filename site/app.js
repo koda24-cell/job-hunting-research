@@ -9,7 +9,8 @@ const progresses=['未応募','応募準備中','応募済み','書類選考中'
 const reasons=['給与・手取り','休日・休暇','残業・勤務時間','実務経験・資格','仕事内容','勤務地・通勤','雇用形態','研修・配属','会社規模・体制','選考結果','募集終了','情報の不透明さ','その他'];
 const tags=["キャラクター・イラスト","ゲーム・2D","アニメ・背景美術","VTuber・Live2D","3D・CG","AI・生成","映像・モーション","Web・グラフィック","印刷・DTP・製版","グッズ・EC","看板・空間・ディスプレイ","技術イラスト・製造","事務・営業・支援","その他・未特定","農業・金融・協同組合","接客・販売","医療・介護・福祉","一般事務・総務・経理","宿泊・飲食・サービス","機械設計・CAD","物流・運輸","建設・施工・住宅","製造・品質・生産技術","食品・飲料","IT・社内SE・制御"];
 const regions=['名古屋','刈谷','安城','岡崎','西尾','豊田','知立','大府','碧南','半田','豊明','日進','春日井','小牧','豊橋','東海','清須','その他・未確定'];
-const key='job-judgment-v2',oldkey='aichi-job-notes-v1';
+const profileStore=ProfileStorage.makeStore(localStorage,'job-notebook',{data:'job-judgment-v2',meta:'job-sync-v1-meta'});
+let activeProfile=profileStore.guest, key=profileStore.keys(activeProfile).data, profileRecoveryKey=profileStore.keys(activeProfile).recovery, profileEpoch=0, profileLocked=true;
 const $=id=>document.getElementById(id), el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}, copy=o=>JSON.parse(JSON.stringify(o));
 const safeText=(v,n=100000)=>typeof v==='string'?v.slice(0,n):'';
 const norm=x=>String(x??'').normalize('NFKC').toLocaleLowerCase('ja');
@@ -25,7 +26,7 @@ const validDecisions=['未判断','候補','見送り'];
 for(const [id,v] of Object.entries(state))state[id]=cleanState(v);
 function rowState(r){return state[r.id]??=cleanState({})}
 function restore(v){if(v.version!==2||!Array.isArray(v.data)||!v.state||typeof v.state!=='object')throw Error('バックアップ形式が違います');if(v.data.length>5000)throw Error('企業数が上限を超えています');const next=v.data.map(cleanRow);if(new Set(next.map(r=>r.id)).size!==next.length)throw Error('企業IDが重複しています');const st={};for(const r of next)st[r.id]=cleanState(v.state[r.id]);data=next;state=st;savedSearches=Array.isArray(v.savedSearches)?v.savedSearches.filter(v=>v&&typeof v.name==='string'&&v.filters&&typeof v.filters==='object').slice(0,100):[];selected=data[0]?.id??null;comparing.clear();heldRows.clear();decisionHistory=Array.isArray(v.decisionHistory)?v.decisionHistory.filter(x=>x&&Number.isInteger(x.id)&&typeof x.name==='string'&&validDecisions.includes(x.before)&&validDecisions.includes(x.after)&&x.before!==x.after).slice(-50):[]}
-try{const v=localStorage.getItem(key);if(v)restore(JSON.parse(v));else{const old=JSON.parse(localStorage.getItem(oldkey)||'{}');for(const r of data){if(old[r.id]){const o=old[r.id],st=rowState(r);if(ratings.includes(normalizedRating(o.rating)))st.rating=normalizedRating(o.rating);if(typeof o.memo==='string')st.memo=o.memo;}}}}catch(e){$('storage').textContent='保存記録を読み込めませんでした。バックアップを確認してください。'}
+// Profile data is loaded only after the session has been resolved by sync.js.
 
 // Restore local edits, then merge missing baseline companies. Preserve locally edited rows and state.
 // A manually added company using a baseline ID is moved to a free ID if its name differs.
@@ -125,8 +126,25 @@ function mergeBaseline(){
 }
 mergeBaseline();
 
+function lockProfile(){
+ profileLocked=true;profileEpoch++;
+ document.querySelector('main').hidden=true;document.querySelector('main').inert=true;
+ $('markerToolbar').inert=true;
+ for(const id of ['dialog','companyDialog']){const d=$(id);if(d.open)d.close()}
+ $('dialogbody').replaceChildren();$('detail').replaceChildren();$('decisionNotice').hidden=true;$('decisionNotice').replaceChildren();
+}
+function activateProfile(scope){
+ lockProfile();
+ activeProfile=scope;const scoped=profileStore.keys(scope);key=scoped.data;profileRecoveryKey=scoped.recovery;
+ // Never use an in-memory snapshot from the previously active profile.
+ restore({version:2,data:seed.map(cleanRow),state:Object.fromEntries(seed.map(r=>[r.id,cleanState({})])),savedSearches:[],decisionHistory:[]});
+ const raw=localStorage.getItem(key);
+ if(raw)restore(JobSyncCore.validateImport(JSON.parse(raw)));
+ mergeBaseline();$('reset').click();setMarkerMode('normal');
+ profileLocked=false;document.querySelector('main').hidden=false;document.querySelector('main').inert=false;$('markerToolbar').inert=false;
+}
 function payload(){return {version:2,data,state,savedSearches,decisionHistory,exportedAt:new Date().toISOString()}}
-function persist(){try{localStorage.setItem(key,JSON.stringify(payload()));$('storage').textContent='端末に保存済み';return true}catch(e){$('storage').textContent='端末への保存に失敗しました。バックアップを出力してください。';return false}}
+function persist(){if(profileLocked)return false;try{localStorage.setItem(key,JSON.stringify(payload()));$('storage').textContent='端末に保存済み';return true}catch(e){$('storage').textContent='端末への保存に失敗しました。バックアップを出力してください。';return false}}
 function option(p,v,t=v){const o=el('option','',t);o.value=v;p.append(o)}
 for(const [id,vals] of [['rating',ratings],['tag',tags],['region',regions],['progress',progresses],['reason',reasons]])for(const v of vals)option($(id),v);
 const extraFields=[['progress','選考状況'],['decision','候補・見送り'],['due','次の予定'],['memo','本人メモ'],['reasons','見送り理由'],['employment','雇用形態']];
@@ -455,7 +473,7 @@ function editCompany(r){const d=showDialog(r?'求人情報を編集':'企業を�
 $('add').onclick=()=>editCompany(null);
 $('export').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(payload(),null,2)],{type:'application/json'})),a=el('a');a.href=u;a.download='企業判断ノート_バックアップ.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 $('import').onclick=()=>$('file').click();
-$('file').onchange=async e=>{let previous=null;try{const f=e.target.files[0];if(!f)return;if(f.size>JobSyncCore.MAX_BYTES)throw Error('バックアップが3MBを超えています');const v=JobSyncCore.validateImport(JSON.parse(await f.text()));if(!confirm('読み込むデータを反映しますか？ 復元前のデータを端末にも保存します。'))return;previous=copy(payload());localStorage.setItem('job-sync-v1-recovery',JSON.stringify(previous));if(v.version===2){restore(v);mergeBaseline()}else{for(const r of data){const x=v.notes[r.id];if(x){const st=rowState(r);if(ratings.includes(normalizedRating(x.rating)))st.rating=normalizedRating(x.rating);if(typeof x.memo==='string')st.memo=safeText(x.memo);}}}if(!persist())throw Error('保存に失敗しました。現在のデータは変更していません。');previous=null;$('reset').click()}catch(e){if(previous){restore(previous);mergeBaseline();render()}alert('読み込み失敗：'+e.message)}finally{e.target.value=''}};
+$('file').onchange=async e=>{let previous=null;const importEpoch=profileEpoch;try{if(profileLocked)return;const f=e.target.files[0];if(!f)return;if(f.size>JobSyncCore.MAX_BYTES)throw Error('バックアップが3MBを超えています');const v=JobSyncCore.validateImport(JSON.parse(await f.text()));if(profileLocked||importEpoch!==profileEpoch)throw Error('アカウントが切り替わりました');if(!confirm('読み込むデータを反映しますか？ 復元前のデータを端末にも保存します。'))return;previous=copy(payload());localStorage.setItem(profileRecoveryKey,JSON.stringify(previous));if(v.version===2){restore(v);mergeBaseline()}else{for(const r of data){const x=v.notes[r.id];if(x){const st=rowState(r);if(ratings.includes(normalizedRating(x.rating)))st.rating=normalizedRating(x.rating);if(typeof x.memo==='string')st.memo=safeText(x.memo);}}}if(!persist())throw Error('保存に失敗しました。現在のデータは変更していません。');previous=null;$('reset').click()}catch(e){if(previous&&importEpoch===profileEpoch&&!profileLocked){restore(previous);mergeBaseline();render()}alert('読み込み失敗：'+e.message)}finally{e.target.value=''}};
 const mainMarkerBar=$('markerToolbar');
 for(const b of mainMarkerBar.querySelectorAll('button[data-marker-mode]'))b.addEventListener('click',()=>setMarkerMode(b.dataset.markerMode));
 function syncMarkerTop(){const h=Math.ceil(mainMarkerBar.getBoundingClientRect().height);const v=h+'px';if(document.body.style.getPropertyValue('--marker-top-height')!==v)document.body.style.setProperty('--marker-top-height',v);queueFloatingColumns()}
@@ -463,5 +481,5 @@ window.addEventListener('resize',syncMarkerTop,{passive:true});
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(syncMarkerTop).observe(mainMarkerBar);
 syncMarkerTop();setMarkerMode('normal');render();
 // Optional local-only selection update from a link; never transmitted to the server.
-function localProgressLink(){const m=location.hash.match(/^#local-progress=(\d+):([^&]+)$/);if(!m)return;let next;try{next=decodeURIComponent(m[2])}catch(e){return}const r=data.find(x=>x.id===Number(m[1]));if(!r||!progresses.includes(next))return;if(confirm(r.name+' の選考状況を「'+next+'」にしますか？\n応募日・メモ・評価は保持します。')){if(changeProgress(r,next)){clearHeld();tab='selection';$('q').value=r.name;render()}}history.replaceState(null,'',location.pathname+location.search)}
-window.addEventListener('hashchange',localProgressLink);localProgressLink();
+function localProgressLink(){if(profileLocked)return;const m=location.hash.match(/^#local-progress=(\d+):([^&]+)$/);if(!m)return;let next;try{next=decodeURIComponent(m[2])}catch(e){return}const r=data.find(x=>x.id===Number(m[1]));if(!r||!progresses.includes(next))return;if(confirm(r.name+' の選考状況を「'+next+'」にしますか？\n応募日・メモ・評価は保持します。')){if(changeProgress(r,next)){clearHeld();tab='selection';$('q').value=r.name;render()}}history.replaceState(null,'',location.pathname+location.search)}
+window.addEventListener('hashchange',localProgressLink);

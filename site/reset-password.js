@@ -2,7 +2,8 @@
 'use strict';
 const $=id=>document.getElementById(id), msg=t=>{$('status').textContent=t};
 const params=new URLSearchParams(location.hash.slice(1));
-const isRecovery=params.get('type')==='recovery';
+const isInvite=params.get('type')==='invite';
+const isRecovery=isInvite||params.get('type')==='recovery';
 const access=params.get('access_token'),refresh=params.get('refresh_token');
 const error=params.has('error')||new URLSearchParams(location.search).has('error');
 if(location.hash||location.search)history.replaceState(null,'',location.pathname);
@@ -16,13 +17,13 @@ try{
  if(!error&&isRecovery&&access&&refresh){
   const r=await client.auth.setSession({access_token:access,refresh_token:refresh});
   if(r.error||!r.data.session)throw Error('recovery');
-  $('change').hidden=false;msg('新しいパスワードを設定してください。');
+  $('change').hidden=false;msg(isInvite?'招待を受け取りました。新しいパスワードを設定してください。':'新しいパスワードを設定してください。');
  }else{
   const current=await client.auth.getUser();
   if(!error&&!isRecovery&&current.data?.user&&!current.error){
    $('change').hidden=false;msg('ログイン済みのアカウントのパスワードを変更できます。');
   }else{
-   $('request').hidden=false;$('otp').hidden=false;msg(error||isRecovery?'リンクが無効または期限切れです。再設定メールを送り直してください。':'登録したメールアドレスへ再設定用メールを送ります。認証コードがある場合は下に入力してください。');
+   $('request').hidden=false;$('otp').hidden=false;msg(error||isRecovery?(isInvite?'招待リンクが無効または期限切れです。管理者に再招待を依頼してください。':'リンクが無効または期限切れです。再設定メールを送り直してください。'):'登録したメールアドレスへ再設定用メールを送ります。認証コードがある場合は下に入力してください。');
   }
  }
 }catch(e){msg('再設定ページを開始できませんでした。再読み込みしてから、新しい再設定メールを発行してください。');return}

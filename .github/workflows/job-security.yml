@@ -18,11 +18,13 @@ jobs:
           persist-credentials: false
       - name: Syntax and snapshot validation
         run: |
+          node --check site/profile-storage.js
           node --check site/app.js
           node --check site/sync.js
           node --check site/sync-core.js
           node --check site/reset-password.js
           node sync/test-core.cjs
+          node sync/test-profiles.cjs
           node sync/test-security.cjs
       - name: Verify pinned Supabase SDK against published npm package
         shell: bash
@@ -63,6 +65,7 @@ jobs:
           grep -q 'アカウント・端末間同期' /tmp/job-site.html
           grep -q '未ログイン・端末内保存' /tmp/job-site.html
           grep -q 'アビリブ' /tmp/job-site.html
+          node sync/test-browser-profiles.cjs
           timeout 60s google-chrome --headless --no-sandbox --disable-dev-shm-usage --disable-gpu --user-data-dir="$(mktemp -d)" --virtual-time-budget=15000 --dump-dom http://127.0.0.1:8765/site/reset-password.html > /tmp/job-reset.html 2>/tmp/job-reset-chrome.log
           grep -q '登録したメールアドレスへ再設定用メールを送ります' /tmp/job-reset.html
           echo "Browser smoke checks passed (public site, authentication SDK and recovery form)."
