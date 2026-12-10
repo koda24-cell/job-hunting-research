@@ -6,7 +6,8 @@ const canvas=layer?.querySelector('canvas'),skip=layer?.querySelector('button');
 const motion=window.matchMedia?.('(prefers-reduced-motion: reduce)');
 const DURATION=5000, REVEAL=4300, BIRD_END=1300, LINE_END=2100, CITY_START=1820;
 const NEAR=.75, FAR=145, PIXEL_BUDGET=900000;
-let ctx,w,h,f,cx,cy,camera,eye,sky,ground,routePoints,birdColor,budget,previousFrame,slowFrames;
+const MAX_FRAME_ADVANCE=120, MAX_STALL_CREDIT=3000;
+let ctx,w,h,f,cx,cy,camera,eye,sky,ground,routePoints,birdColor,budget,previousFrame,slowFrames,stallCredit;
 let raf=0,begin=0,running=false,onComplete=null;
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const mix=(a,b,t)=>a+(b-a)*t;
@@ -285,13 +286,17 @@ function finish(reason,notify=true){
 function frame(now){
  raf=0;if(!running)return;
  if(!root.open){finish('stopped',false);return}
- const t=Math.max(0,now-begin);
+ const interval=now-previousFrame;
+ // Absorb a bounded amount of main-thread stalls so a cold start cannot jump
+ // straight past a shot. Normal frames still follow the rAF clock.
+ stallCredit=Math.min(MAX_STALL_CREDIT,stallCredit+Math.max(0,interval-MAX_FRAME_ADVANCE));
+ const t=Math.max(0,now-begin-stallCredit);
  if(t>=DURATION){finish('done');return}
  try{
   // Reallocate the canvas once, after sustained misses. A single startup stall
   // or a resumed tab does not dictate the quality of the remaining sequence.
-  if(previousFrame&&t<REVEAL&&budget===PIXEL_BUDGET){
-   slowFrames=now-previousFrame>25?slowFrames+1:Math.max(0,slowFrames-1);
+  if(t<REVEAL&&budget===PIXEL_BUDGET){
+   slowFrames=interval>25?slowFrames+1:Math.max(0,slowFrames-1);
    if(slowFrames>=6){
     budget=600000;
     if(canvas.width*canvas.height>budget)resize();
@@ -316,9 +321,9 @@ function start(callback){
  if(running||!root?.open||!layer||!canvas||!skip||motion?.matches||document.hidden)return false;
  try{
   ctx=canvas.getContext('2d',{alpha:false});if(!ctx)return false;
-  budget=PIXEL_BUDGET;previousFrame=0;slowFrames=0;resize();running=true;onComplete=callback;
+  budget=PIXEL_BUDGET;slowFrames=0;stallCredit=0;resize();running=true;onComplete=callback;
   root.classList.add('atlas-journey-active','atlas-cinematic-home');setUnderlying(true);layer.hidden=false;layer.style.opacity='1';
-  ctx.drawImage(sky,0,0,w,h);bird(0,0);layer.dataset.phase='bird';begin=performance.now();
+  ctx.drawImage(sky,0,0,w,h);bird(0,0);layer.dataset.phase='bird';begin=performance.now();previousFrame=begin;
   skip.focus({preventScroll:true});raf=requestAnimationFrame(frame);return true;
  }catch(_){if(running)finish('fallback',false);return false}
 }
