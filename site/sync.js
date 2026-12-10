@@ -44,9 +44,11 @@ let atlasMoving=false;
 
 // Home effects are isolated from account and data logic.
 function clearAtlasRipples(){globalThis.AtlasWater?.stop()}
-intro?.addEventListener('close',()=>{if(!intro.open)intro.classList.remove('atlas-first-opening')});
+function clearAtlasStage(){intro?.classList.remove('atlas-stage-active')}
+function playAtlasStage(){if(intro?.open&&!document.hidden&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)intro.classList.add('atlas-stage-active')}
+intro?.addEventListener('close',()=>{if(!intro.open){intro.classList.remove('atlas-first-opening');clearAtlasStage()}});
 function enterAtlasJobs(openAccount=false,focus=true){
- rememberAtlasView('jobs');clearAtlasRipples();intro.classList.remove('atlas-first-opening');if(intro.open)intro.close();
+ rememberAtlasView('jobs');clearAtlasRipples();clearAtlasStage();intro.classList.remove('atlas-first-opening');if(intro.open)intro.close();
  if(openAccount&&!owner){panel.open=true;if(focus)focusAtlasJobs(true)}
  else if(focus)introHome.focus({preventScroll:true});
 }
@@ -96,7 +98,7 @@ async function transitionAtlas(view,openAccount=false){
   if(atlasCurtain.open)atlasCurtain.close();
   delete atlasCurtain.dataset.phase;delete atlasCurtain.dataset.direction;
   document.documentElement.classList.remove('atlas-moving');
-  atlasMoving=false;if(intro.open)globalThis.AtlasWater?.start();focus();
+  atlasMoving=false;if(intro.open){globalThis.AtlasWater?.start();playAtlasStage()}focus();
  }
 }
 if(intro&&introStart&&introGuest&&introStatus&&introHome&&typeof intro.showModal==='function'){
@@ -105,7 +107,7 @@ if(intro&&introStart&&introGuest&&introStatus&&introHome&&typeof intro.showModal
  introGuest.addEventListener('click',()=>{if(switching||owner)return;transitionAtlas('jobs')});
  intro.addEventListener('cancel',e=>{e.preventDefault();if(!switching)transitionAtlas('jobs')});
  atlasCurtain?.addEventListener('cancel',e=>e.preventDefault());
- if(atlasView!=='jobs'){intro.classList.add('atlas-first-opening');intro.showModal();globalThis.AtlasWater?.start();}
+ if(atlasView!=='jobs'){intro.classList.add('atlas-first-opening');intro.showModal();playAtlasStage();globalThis.AtlasWater?.start();}
 }
 function updateIntro(){
  if(!intro||!introGuest||!introStatus||!introStart||!introHome)return;

@@ -48,6 +48,10 @@ async function main(){
  assert.equal(await ev('document.getElementById("atlasGuest").disabled'),false,'guest available only after scope is ready');
  assert.equal(await ev('document.getElementById("careerIntro").classList.contains("atlas-first-opening")'),true,'direct home plays opening');
  assert.equal(await ev('getComputedStyle(document.querySelector(".atlas-opening-sheet")).animationName'),'atlas-opening-sweep');
+ assert.equal(await ev('document.getElementById("careerIntro").classList.contains("atlas-stage-active")'),true,'direct home stage reveal');
+ assert.equal(await ev('getComputedStyle(document.querySelector(".atlas-stage-wing.left")).animationName'),'atlas-stage-left');
+ assert.equal(await ev('getComputedStyle(document.querySelector(".atlas-stage")).pointerEvents'),'none','stage cannot block input');
+ await until('getComputedStyle(document.querySelector(".atlas-stage")).visibility==="hidden"');
  await until('document.querySelector(".atlas-water").dataset.state==="idle"');
  assert.equal(await ev('document.querySelectorAll(".atlas-ripple").length'),0,'no circle elements');
  assert.equal(await ev('document.getElementById("careerIntro").classList.contains("atlas-water-ready")'),true,'real scene texture is visible');
@@ -76,9 +80,11 @@ async function main(){
  await until(mainOpen+' && document.body.textContent.includes("ゲストモード｜このブラウザだけに保存")');
  assert.equal(await ev('document.getElementById("careerIntro").open'),false,'guest reload stays on jobs');
  assert.equal(await ev('document.getElementById("careerIntro").classList.contains("atlas-first-opening")'),false,'no opening on jobs reload');
+ assert.equal(await ev('document.getElementById("careerIntro").classList.contains("atlas-stage-active")'),false,'no stage on jobs reload');
  assert.equal(await ev('document.getElementById("careerIntro").classList.contains("atlas-water-ready")'),false,'no water on jobs');
  await navigateAtlas('atlasHome','home');
  assert.equal(await ev('document.getElementById("careerIntro").open'),true,'home button opens intro');
+ assert.equal(await ev('document.getElementById("careerIntro").classList.contains("atlas-stage-active")'),true,'stage replay after returning home');
  assert.equal(await ev('new URL(location.href).searchParams.get("view")'),'home');
  await cmd('Page.reload',{ignoreCache:true});
  await until(mainOpen+' && document.body.textContent.includes("ゲストモード｜このブラウザだけに保存")');
@@ -109,6 +115,7 @@ async function main(){
  await ev('document.getElementById("careerIntro").dispatchEvent(new PointerEvent("pointermove",{pointerType:"mouse",clientX:180,clientY:120}))');
  assert.equal(await ev('document.getElementById("careerIntro").classList.contains("atlas-water-ready")'),false,'reduced motion prevents refraction');
  assert.equal(await ev('getComputedStyle(document.querySelector(".atlas-opening")).display'),'none','reduced motion hides opening');
+ assert.equal(await ev('getComputedStyle(document.querySelector(".atlas-stage")).display'),'none','reduced motion hides stage');
  await ev('document.getElementById("atlasStart").click()');assert.equal(await ev(introOpen),false);assert.equal(await ev(curtainOpen),false);
  await cmd('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
  await state(9001,false);await state(9002,true);
