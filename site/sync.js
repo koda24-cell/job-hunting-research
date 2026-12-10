@@ -5,18 +5,19 @@ const C=globalThis.JobSyncCore;if(!C)return;
 const META='job-sync-v1-meta', RECOVERY='job-sync-v1-recovery';
 let client=null, project='', owner='', busy=false, ready=false, paused=false, timer=null, knownRaw=null, observedSession='', remote=null;
 const status=document.createElement('p'), account=document.createElement('p'), panel=document.createElement('details');
-panel.style.cssText='margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--paper)';
+panel.style.cssText='margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);color-scheme:light';
 const summary=document.createElement('summary');summary.textContent='アカウント・端末間同期';panel.append(summary);
-status.setAttribute('role','status');status.textContent='同期設定を確認中…';account.className='sub';panel.append(status,account);
+status.setAttribute('role','status');status.textContent='同期設定を確認中…';account.className='sub';account.style.color='var(--muted)';panel.append(status,account);
 const form=document.createElement('form');form.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:center';
 const email=document.createElement('input'), pass=document.createElement('input'), login=document.createElement('button');
 email.type='email';email.placeholder='メールアドレス';email.autocomplete='username';email.required=true;email.setAttribute('aria-label','メールアドレス');
 pass.type='password';pass.placeholder='パスワード';pass.autocomplete='current-password';pass.required=true;pass.setAttribute('aria-label','パスワード');
+for(const field of [email,pass]){field.style.color='var(--ink)';field.style.backgroundColor='#fff';field.style.caretColor='var(--ink)';field.style.colorScheme='light';field.style.setProperty('-webkit-text-fill-color','var(--ink)');}
 login.type='submit';login.textContent='ログイン';form.append(email,pass,login);form.hidden=true;panel.append(form);
 const buttons=document.createElement('div');buttons.className='actions';panel.append(buttons);
 function button(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;buttons.append(b);return b}
 const now=button('今すぐ同期',()=>run('auto')), upload=button('この端末のデータをクラウドに保存',()=>run('upload')), pull=button('クラウドから復元',()=>run('pull')), history=button('クラウド履歴',()=>showHistory()), recover=button('端末の復元前バックアップ',()=>downloadRecovery()), logout=button('ログアウト',()=>signOut());
-const help=document.createElement('p');help.className='sub';help.textContent='初回は元のPCでJSONを読み込み、クラウドに保存してください。別端末では同じアカウントでログインします。未同期の編集が衝突した場合は自動上書きしません。ログアウト後も端末内データは残るため共有PCでは利用しないでください。';panel.append(help);
+const help=document.createElement('p');help.className='sub';help.style.color='var(--muted)';help.textContent='初回は元のPCでJSONを読み込み、クラウドに保存してください。別端末では同じアカウントでログインします。未同期の編集が衝突した場合は自動上書きしません。ログアウト後も端末内データは残るため共有PCでは利用しないでください。';panel.append(help);
 const historyList=document.createElement('div');panel.append(historyList);
 const storageEl=document.getElementById('storage');storageEl.after(panel);
 function show(message){status.textContent=message;summary.textContent='アカウント・端末間同期｜'+message.slice(0,55);for(const b of [now,upload,pull,history,logout])b.disabled=!owner||busy;recover.disabled=!readRaw(RECOVERY);login.disabled=!client||busy;form.hidden=!!owner||!client;form.style.display=form.hidden?'none':'flex';account.textContent=owner?'ログイン中（本人専用のクラウド領域）':''}
