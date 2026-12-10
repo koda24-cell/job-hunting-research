@@ -18,12 +18,24 @@ async function main(){
  const mainOpen='!document.querySelector("main").hidden';
  const curtainOpen='document.getElementById("atlasCurtain").open';
  const introOpen='document.getElementById("careerIntro").open';
- async function navigateAtlas(id,target){
-  await ev('document.getElementById('+JSON.stringify(id)+').click()');
+ async function navigateAtlas(id,target,sample=''){
+  if(sample){
+   await ev(`(()=>{const curtain=document.getElementById('atlasCurtain');window.__atlasFrameIntervals=[];document.getElementById(${JSON.stringify(id)}).click();let last=null;const tick=t=>{if(last!==null)window.__atlasFrameIntervals.push(t-last);last=t;if(curtain.open)requestAnimationFrame(tick)};requestAnimationFrame(tick)})()`);
+  }else await ev('document.getElementById('+JSON.stringify(id)+').click()');
   assert.equal(await ev(curtainOpen),true,'cinematic curtain opens');
+  assert.equal(await ev('getComputedStyle(document.querySelector("#atlasCurtain .atlas-sheet")).clipPath'),'none','no animated clipping');
+  assert.equal(await ev('getComputedStyle(document.querySelector("#atlasCurtain .atlas-sheet")).willChange'),'transform','compositor hint');
+  assert.equal(await ev('document.documentElement.classList.contains("atlas-moving")'),true,'background motion paused');
   await ev('document.getElementById('+JSON.stringify(id)+').click()'); // repeated click must not restart the transition
   await until('!'+curtainOpen+' && new URL(location.href).searchParams.get("view")==='+JSON.stringify(target));
   assert.equal(await ev(introOpen),target==='home','correct destination after transition');
+  assert.equal(await ev('document.documentElement.classList.contains("atlas-moving")'),false,'transition state cleared');
+  if(sample){
+   const frames=await ev('window.__atlasFrameIntervals.slice()');
+   assert(frames.length>=3,'animation sampled across multiple frames');
+   const sorted=frames.slice().sort((a,b)=>a-b);
+   console.log('Atlas '+sample+' frame sample: '+frames.length+' intervals, median '+sorted[Math.floor(sorted.length/2)].toFixed(1)+' ms, p95 '+sorted[Math.floor((sorted.length-1)*.95)].toFixed(1)+' ms, max '+Math.max(...frames).toFixed(1)+' ms (CI environment, not a device FPS guarantee)');
+  }
  }
  const has=id=>'payload().data.some(r=>r.id==='+id+')';
  const state=async(id,expected)=>assert.equal(await ev(has(id)),expected,'row '+id);
@@ -34,7 +46,7 @@ async function main(){
  await until(mainOpen+' && document.body.textContent.includes("ゲストモード｜このブラウザだけに保存")');
  assert.equal(await ev('document.getElementById("careerIntro").open'),true,'guest introduction shown');
  assert.equal(await ev('document.getElementById("atlasGuest").disabled'),false,'guest available only after scope is ready');
- await navigateAtlas('atlasStart','jobs');
+ await navigateAtlas('atlasStart','jobs','desktop jobs');
  assert.equal(await ev('document.getElementById("careerIntro").open'),false,'start opens existing account panel');
  assert.equal(await ev('Array.from(document.querySelectorAll("details")).find(d=>d.querySelector("summary")?.textContent.includes("アカウント・端末間同期")).open'),true);
  assert.equal(await ev('new URL(location.href).searchParams.get("view")'),'jobs');
@@ -61,6 +73,11 @@ async function main(){
  await navigateAtlas('atlasStart','jobs');
  assert.equal(await ev('document.getElementById("careerIntro").open'),false,'signed-in return to jobs');
  assert.equal(await ev('new URL(location.href).searchParams.get("view")'),'jobs');
+ // Portrait viewport: the same transitions must remain functional on narrow screens.
+ await cmd('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+ await navigateAtlas('atlasHome','home','portrait home');
+ await navigateAtlas('atlasStart','jobs','portrait jobs');
+ await cmd('Emulation.clearDeviceMetricsOverride');
  // Accessibility: reduced-motion navigation is immediate and never opens the curtain.
  await cmd('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
  await ev('document.getElementById("atlasHome").click()');assert.equal(await ev(introOpen),true);assert.equal(await ev(curtainOpen),false);
