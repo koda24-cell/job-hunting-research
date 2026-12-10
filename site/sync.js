@@ -29,7 +29,7 @@ const now=button('今すぐ同期',()=>run('auto')), upload=button('この端末
 const help=document.createElement('p');help.className='sub';help.style.color='var(--muted)';help.textContent='ログインなしでもゲストとして利用できます。招待アカウントは個別のデータ領域に保存します。ゲストからの引継ぎは明示操作のみ。ログアウトするとゲストに戻ります。ブラウザ保存は暗号化・同一OS利用者からの隔離ではないため、共有PCでは別ブラウザプロファイルを使ってください。';panel.append(help);
 const historyList=document.createElement('div');panel.append(historyList);
 const archive=button('旧資料・退避バックアップ',()=>showArchive());
-const invite=button('利用者を招待',()=>inviteUser()), transfer=button('ゲストデータを引き継ぐ',()=>transferGuest()), legacy=button('旧端末データを確認',()=>restoreUnboundLegacy());
+const invite=button('利用者を招待',()=>inviteUser()), transfer=button('ゲストデータを引き継ぐ',()=>transferGuest()), legacy=button('旧端末データを確認',()=>restoreUnboundLegacy()), legacyRecovery=button('旧版の復元前バックアップ',()=>exportLegacyRecovery());
 const storageEl=document.getElementById('storage');storageEl.after(panel);
 function show(message){status.textContent=message;summary.textContent='アカウント・端末間同期｜'+message.slice(0,55);
  for(const b of [now,upload,pull,history,archive,logout])b.disabled=!owner||busy||switching;
@@ -37,6 +37,7 @@ function show(message){status.textContent=message;summary.textContent='アカウ
  transfer.hidden=!owner;transfer.disabled=!owner||busy||switching||!!knownRaw;
  legacy.hidden=!!owner||switching||!!readRaw('job-sync-v1-meta')||!readRaw('job-judgment-v2');legacy.disabled=busy||!!knownRaw;
  recover.disabled=switching||!readRaw(RECOVERY);
+ legacyRecovery.hidden=role!=='admin'||!legacyRecoveryAvailable();legacyRecovery.disabled=busy||switching;
  login.disabled=!client||busy||switching;form.hidden=!!owner||!client||switching;form.style.display=form.hidden?'none':'flex';
  account.textContent=owner?(role==='admin'?'管理者アカウント':'招待アカウント')+'｜個別保存':'ゲストモード｜このブラウザだけに保存';
 }
@@ -47,6 +48,8 @@ function putMeta(rev,hash){setRaw(META,JSON.stringify({owner,revision:Number(rev
 function current(){return C.validate(JSON.parse(JSON.stringify(payload())))}
 async function digest(v){const raw=new TextEncoder().encode(C.canonical(C.comparable(v)));const bytes=await crypto.subtle.digest('SHA-256',raw);return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')}
 function download(v,name){const u=URL.createObjectURL(new Blob([JSON.stringify(v,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function legacyRecoveryAvailable(){try{return !!owner&&JSON.parse(readRaw('job-sync-v1-meta')||'null')?.owner===owner&&!!readRaw('job-sync-v1-recovery')}catch(e){return false}}
+function exportLegacyRecovery(){if(role!=='admin'||switching||!legacyRecoveryAvailable())return;try{if(confirm('旧版の復元前バックアップを出力します。現在のデータは変更しません。'))download(C.validate(JSON.parse(readRaw('job-sync-v1-recovery'))),'企業判断ノート_旧版復元前バックアップ.json')}catch(e){show('旧版バックアップを読み込めません。元の記録は保持しています。')}}
 function downloadRecovery(){const raw=readRaw(RECOVERY);if(raw)download(JSON.parse(raw),'企業判断ノート_復元前バックアップ.json')}
 function backupLocal(v){setRaw(RECOVERY,JSON.stringify(v))}
 knownRaw=readRaw(key);

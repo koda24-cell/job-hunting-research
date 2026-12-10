@@ -21,15 +21,16 @@ async function main(){
  await cmd('Page.enable');await cmd('Runtime.enable');
  await cmd('Page.addScriptToEvaluateOnNewDocument',{source:fixture});
  await cmd('Page.navigate',{url:'http://127.0.0.1:8765/site/'});
- await until(mainOpen+' && document.body.innerText.includes("ゲストモード")');
+ await until(mainOpen+' && document.body.textContent.includes("ゲストモード｜このブラウザだけに保存")');
+ await ev('Array.from(document.querySelectorAll("details")).find(d=>d.querySelector("summary")?.textContent.includes("アカウント・端末間同期")).open=true');
  await state(9001,true);await state(9002,false);
- await ev('__switch("A")');await until(mainOpen+' && document.body.innerText.includes("管理者アカウント")');
+ await ev('__switch("A")');await until(mainOpen+' && document.body.textContent.includes("管理者アカウント｜個別保存")');
  await state(9001,false);await state(9002,true);
  assert.equal(await ev('JSON.parse(localStorage.getItem(key)).state["9002"].memo'),'owner-only');
  await until('!'+btn('ログアウト')+'.disabled');
- await click('ログアウト');await until(mainOpen+' && document.body.innerText.includes("ゲストモード")');
+ await click('ログアウト');await until(mainOpen+' && document.body.textContent.includes("ゲストモード｜このブラウザだけに保存")');
  await state(9001,true);await state(9002,false);
- await ev('__switch("B")');await until(mainOpen+' && document.body.innerText.includes("招待アカウント")');
+ await ev('__switch("B")');await until(mainOpen+' && document.body.textContent.includes("招待アカウント｜個別保存")');
  await state(9001,false);await state(9002,false);
  assert.equal(await ev(btn('利用者を招待')+'.hidden'),true);
  await until('!'+btn('ゲストデータを引き継ぐ')+'.disabled');
@@ -37,9 +38,9 @@ async function main(){
  await state(9002,false);await until('!'+btn('この端末のデータをクラウドに保存')+'.disabled');
  await click('この端末のデータをクラウドに保存');await until('window.__savedB===true');
  assert.equal(await ev('window.__savedOwner===false'),true);
- await ev('__switch("A")');await until(mainOpen+' && document.body.innerText.includes("管理者アカウント")');await state(9002,true);await state(9001,false);
- await ev('__switch("B")');await until(mainOpen+' && document.body.innerText.includes("招待アカウント")');await state(9001,true);await state(9002,false);
- await ev('__switch(null)');await until(mainOpen+' && document.body.innerText.includes("ゲストモード")');await state(9001,true);await state(9002,false);
+ await ev('__switch("A")');await until(mainOpen+' && document.body.textContent.includes("管理者アカウント｜個別保存")');await state(9002,true);await state(9001,false);
+ await ev('__switch("B")');await until(mainOpen+' && document.body.textContent.includes("招待アカウント｜個別保存")');await state(9001,true);await state(9002,false);
+ await ev('__switch(null)');await until(mainOpen+' && document.body.textContent.includes("ゲストモード｜このブラウザだけに保存")');await state(9001,true);await state(9002,false);
  console.log('Real browser guest / A / B isolation, legacy migration, explicit guest transfer, scoped save and logout passed.');
  ws.close();
 }
