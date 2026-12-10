@@ -25,7 +25,7 @@ $('request').onsubmit=async e=>{
  e.preventDefault();$('send').disabled=true;
  try{const {error}=await client.auth.resetPasswordForEmail($('email').value.trim(),{redirectTo:redirect});
  if(error)throw error;msg('送信要求を受け付けました。登録済みメールの受信箱・迷惑メールを確認してください。');
- }catch(e){msg('送信できませんでした。メールアドレス、送信制限、管理画面のURL設定を確認してください。')}
+ }catch(e){msg(e?.status===429||e?.code==='over_email_send_rate_limit'?'メール送信回数の制限に達しました。時間をおいてから1回だけ再送してください。すでに届いた有効な再設定メールは使用できます。':'送信できませんでした。メールアドレス、送信制限、管理画面のURL設定を確認してください。')}
  finally{$('send').disabled=false}
 };
 $('change').onsubmit=async e=>{
