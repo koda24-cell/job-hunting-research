@@ -9,8 +9,10 @@ for(const h of [html,reset]){
  assert.doesNotMatch(h,/<script(?:\s[^>]*)?>\s*[^<\s]/i);
  assert.match(h,/name="referrer" content="no-referrer"/);
 }
-assert(html.indexOf('src="./sync-core.js"')<html.indexOf('src="./app.js"'));
-assert(html.indexOf('src="./app.js"')<html.indexOf('src="./sync.js"'));
+const scriptIndex=name=>html.indexOf('src="./'+name+'.js');
+for(const name of ['profile-storage','sync-core','app','sync'])assert(scriptIndex(name)>=0);
+assert(scriptIndex('sync-core')<scriptIndex('app'));
+assert(scriptIndex('app')<scriptIndex('sync'));
 assert(!fs.existsSync('site/private-initial-data.json'));
 const states=JSON.parse(app.match(/const initialState=(\{[\s\S]*?\});/)[1]);
 const rows=JSON.parse(app.match(/const seed=(\[[\s\S]*?\]);/)[1]);
@@ -29,7 +31,11 @@ assert.match(sync,/job_sync_save_scoped/);
 assert.match(sync,/p_owner:expected.id/);
 assert.match(sync,/job_sync_access/);
 assert.match(sync,/\.eq\('user_id',expected.id\)/);
-assert(html.indexOf('src="./profile-storage.js"')<html.indexOf('src="./app.js"'));
+assert(scriptIndex('profile-storage')<scriptIndex('app'));
+assert.match(html,/<dialog id="careerIntro"/);
+assert.match(html,/id="atlasGuest" class="atlas-guest" disabled/);
+assert.match(sync,/introGuest\.disabled=switching\|\|!!owner/);
+assert.match(sync,/if\(owner&&!switching&&intro\.open\)intro\.close\(\)/);
 assert.match(resetJs,/params.get\('type'\)==='invite'/);
 assert.match(sync,/job_sync_archive/);
 for(const code of [app,sync,resetJs])assert.doesNotMatch(code,/\b(?:eval\s*\(|new Function\s*\(|document\.write\s*\(|insertAdjacentHTML\s*\(|innerHTML\s*=)/);

@@ -31,6 +31,19 @@ const historyList=document.createElement('div');panel.append(historyList);
 const archive=button('旧資料・退避バックアップ',()=>showArchive());
 const invite=button('利用者を招待',()=>inviteUser()), transfer=button('ゲストデータを引き継ぐ',()=>transferGuest()), legacy=button('旧端末データを確認',()=>restoreUnboundLegacy()), legacyRecovery=button('旧版の復元前バックアップ',()=>exportLegacyRecovery());
 const storageEl=document.getElementById('storage');storageEl.after(panel);
+// Presentation only: keep existing verified account / guest scope and all storage behavior.
+const intro=document.getElementById('careerIntro'),introStart=document.getElementById('atlasStart'),introGuest=document.getElementById('atlasGuest'),introStatus=document.getElementById('atlasStatus');
+if(intro&&introStart&&introGuest&&introStatus&&typeof intro.showModal==='function'){
+ introStart.addEventListener('click',()=>{intro.close();panel.open=true;summary.scrollIntoView({block:'nearest'});if(!form.hidden&&!login.disabled)email.focus();else summary.focus()});
+ introGuest.addEventListener('click',()=>{if(switching||owner)return;intro.close();});
+ intro.showModal();
+}
+function updateIntro(){
+ if(!intro||!introGuest||!introStatus)return;
+ introGuest.disabled=switching||!!owner;
+ introStatus.textContent=switching?status.textContent:owner?'ログイン済み':client?'招待アカウントまたはゲストで利用できます。':'ゲストで利用できます。クラウド接続は同期設定からご確認ください。';
+ if(owner&&!switching&&intro.open)intro.close();
+}
 function show(message){status.textContent=message;summary.textContent='アカウント・端末間同期｜'+message.slice(0,55);
  for(const b of [now,upload,pull,history,archive,logout])b.disabled=!owner||busy||switching;
  archive.hidden=role!=='admin';invite.hidden=role!=='admin';invite.disabled=busy||switching;
@@ -40,6 +53,7 @@ function show(message){status.textContent=message;summary.textContent='アカウ
  legacyRecovery.hidden=role!=='admin'||!legacyRecoveryAvailable();legacyRecovery.disabled=busy||switching;
  login.disabled=!client||busy||switching;form.hidden=!!owner||!client||switching;form.style.display=form.hidden?'none':'flex';
  account.textContent=owner?(role==='admin'?'管理者アカウント':'招待アカウント')+'｜個別保存':'ゲストモード｜このブラウザだけに保存';
+ updateIntro();
 }
 function readRaw(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function setRaw(k,v){localStorage.setItem(k,v)}
