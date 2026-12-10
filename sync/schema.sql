@@ -61,9 +61,9 @@ $$;
 revoke all on function job_sync_private.job_sync_save(bigint,jsonb) from public,anon,authenticated;
 grant execute on function job_sync_private.job_sync_save(bigint,jsonb) to authenticated;
 create or replace function public.job_sync_save(p_expected bigint,p_payload jsonb)
-returns bigint language sql security invoker set search_path='' as $
+returns bigint language sql security invoker set search_path='' as $wrapper$
  select job_sync_private.job_sync_save(p_expected,p_payload);
-$;
+$wrapper$;
 revoke all on function public.job_sync_save(bigint,jsonb) from public,anon,authenticated;
 grant execute on function public.job_sync_save(bigint,jsonb) to authenticated;
 commit;
