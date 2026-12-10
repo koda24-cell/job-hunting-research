@@ -24,6 +24,7 @@ jobs:
           node --check site/sync-core.js
           node --check site/reset-password.js
           node sync/test-core.cjs
+          node sync/test-invite-handler.mjs
           node sync/test-profiles.cjs
           node sync/test-security.cjs
       - name: Verify pinned Supabase SDK against published npm package
@@ -53,6 +54,21 @@ jobs:
             console.log('Public signup disabled:',v.disable_signup===true?'yes':v.disable_signup===false?'no':'not reported');
             if(v.disable_signup!==true)console.log('::warning::Disable public signup in Supabase Authentication > Sign In / Providers.');
           })().catch(e=>{console.error(e.message);process.exitCode=1});
+          NODE
+      - name: Verify deployed invitation endpoint denies anonymous requests (no emails)
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const cfg=JSON.parse(fs.readFileSync('site/sync-config.json','utf8'));
+          const url=cfg.url+'/functions/v1/job-invite',origin='https://koda24-cell.github.io';
+          const headers={apikey:cfg.publishableKey,origin,'content-type':'application/json'};
+          const body=JSON.stringify({email:'test@example.invalid',owner:'00000000-0000-4000-8000-000000000001'});
+          const pre=await fetch(url,{method:'OPTIONS',headers:{...headers,'access-control-request-method':'POST','access-control-request-headers':'authorization,apikey,content-type,x-client-info'}});
+          assert.equal(pre.status,204);assert.equal(pre.headers.get('access-control-allow-origin'),origin);
+          const anon=await fetch(url,{method:'POST',headers,body});assert.equal(anon.status,401);assert.deepEqual(await anon.json(),{code:'unauthorized'});
+          const fake=await fetch(url,{method:'POST',headers:{...headers,authorization:'Bearer a.b.c'},body});assert.equal(fake.status,401);assert.deepEqual(await fake.json(),{code:'unauthorized'});
+          console.log('Live preflight and anonymous/invalid JWT denial passed. No email sent.');
           NODE
       - name: Browser smoke test (no login or personal data)
         run: |
