@@ -21,9 +21,13 @@ async function main(){
  async function navigateAtlas(id,target){
   await ev('document.getElementById('+JSON.stringify(id)+').click()');
   assert.equal(await ev(curtainOpen),true,'cinematic curtain opens');
+  assert.equal(await ev('getComputedStyle(document.querySelector("#atlasCurtain .atlas-sheet")).clipPath'),'none','no animated clipping');
+  assert.equal(await ev('getComputedStyle(document.querySelector("#atlasCurtain .atlas-sheet")).willChange'),'transform','compositor hint');
+  assert.equal(await ev('document.documentElement.classList.contains("atlas-moving")'),true,'background motion paused');
   await ev('document.getElementById('+JSON.stringify(id)+').click()'); // repeated click must not restart the transition
   await until('!'+curtainOpen+' && new URL(location.href).searchParams.get("view")==='+JSON.stringify(target));
   assert.equal(await ev(introOpen),target==='home','correct destination after transition');
+  assert.equal(await ev('document.documentElement.classList.contains("atlas-moving")'),false,'transition state cleared');
  }
  const has=id=>'payload().data.some(r=>r.id==='+id+')';
  const state=async(id,expected)=>assert.equal(await ev(has(id)),expected,'row '+id);
@@ -34,7 +38,11 @@ async function main(){
  await until(mainOpen+' && document.body.textContent.includes("ゲストモード｜このブラウザだけに保存")');
  assert.equal(await ev('document.getElementById("careerIntro").open'),true,'guest introduction shown');
  assert.equal(await ev('document.getElementById("atlasGuest").disabled'),false,'guest available only after scope is ready');
+ await ev(`(()=>{window.__atlasFrameIntervals=[];let last=performance.now();const tick=t=>{window.__atlasFrameIntervals.push(t-last);last=t;if(document.getElementById('atlasCurtain').open||window.__atlasFrameIntervals.length<3)requestAnimationFrame(tick)};requestAnimationFrame(tick)})()`);
  await navigateAtlas('atlasStart','jobs');
+ const frames=await ev('window.__atlasFrameIntervals.slice(1)');
+ assert(frames.length>=3,'animation sampled across multiple frames');
+ const sorted=frames.slice().sort((a,b)=>a-b);console.log('Atlas transition frame sample: '+frames.length+' intervals, median '+sorted[Math.floor(sorted.length/2)].toFixed(1)+' ms, p95 '+sorted[Math.floor((sorted.length-1)*.95)].toFixed(1)+' ms, max '+Math.max(...frames).toFixed(1)+' ms (CI environment, not a device FPS guarantee)');
  assert.equal(await ev('document.getElementById("careerIntro").open'),false,'start opens existing account panel');
  assert.equal(await ev('Array.from(document.querySelectorAll("details")).find(d=>d.querySelector("summary")?.textContent.includes("アカウント・端末間同期")).open'),true);
  assert.equal(await ev('new URL(location.href).searchParams.get("view")'),'jobs');

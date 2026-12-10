@@ -53,13 +53,18 @@ function focusAtlasJobs(openAccount){
 function openAtlasHome(){
  rememberAtlasView('home');if(!intro.open)intro.showModal();
 }
+// Allow the covered destination to commit layout before revealing it. Background tabs cannot strand navigation.
+function atlasPaint(){return new Promise(resolve=>{
+ let done=false;const finish=()=>{if(done)return;done=true;clearTimeout(timer);resolve()};
+ const timer=setTimeout(finish,150);requestAnimationFrame(()=>requestAnimationFrame(finish));
+})}
 function atlasPhase(phase){
  return new Promise(resolve=>{
   let finished=false,timer;
   function finish(){if(finished)return;finished=true;clearTimeout(timer);atlasSheet.removeEventListener('animationend',onEnd);resolve()}
-  function onEnd(e){if(e.target===atlasSheet)finish()}
+  function onEnd(e){if(e.target===atlasSheet&&e.animationName.startsWith(phase==='cover'?'atlas-cover':'atlas-uncover'))finish()}
   atlasSheet.addEventListener('animationend',onEnd);
-  timer=setTimeout(finish,900);
+  timer=setTimeout(finish,850);
   atlasCurtain.dataset.phase=phase;
  });
 }
@@ -69,19 +74,23 @@ async function transitionAtlas(view,openAccount=false){
  const focus=()=>view==='home'?introStart.focus({preventScroll:true}):focusAtlasJobs(openAccount);
  if(!atlasCurtain||!atlasSheet||!atlasTransitionLabel||typeof atlasCurtain.showModal!=='function'||!window.matchMedia||window.matchMedia('(prefers-reduced-motion: reduce)').matches||document.hidden){apply();focus();return}
  atlasMoving=true;
+ document.documentElement.classList.add('atlas-moving');
  try{
   atlasCurtain.dataset.direction=view;
   atlasTransitionLabel.textContent=view==='home'?'01 / YOUR NEXT CHAPTER':'02 / YOUR WORKSPACE';
   atlasCurtain.showModal();await atlasPhase('cover');
+  atlasCurtain.dataset.phase='hold';
   if(view==='home'){
    // Re-stack the curtain above the newly opened native dialog in one task, before repaint.
    atlasCurtain.close();apply();atlasCurtain.showModal();
   }else apply();
+  await atlasPaint();
   await atlasPhase('reveal');
  }catch(_){apply()}
  finally{
   if(atlasCurtain.open)atlasCurtain.close();
   delete atlasCurtain.dataset.phase;delete atlasCurtain.dataset.direction;
+  document.documentElement.classList.remove('atlas-moving');
   atlasMoving=false;focus();
  }
 }
