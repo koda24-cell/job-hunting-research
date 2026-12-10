@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "policy": "Only documented public GET job board APIs, no login, no private endpoints. Validate board ownership and provider terms before adding sources. No automated scraping of search engines or restricted job boards.",
+  "docs": {
+    "greenhouse": "https://docs.greenhouse.io/job-board",
+    "lever": "https://github.com/lever/postings-api"
+  },
+  "sources": [
+    {
+      "provider": "greenhouse",
+      "token": "tangogameworks",
+      "company": "Tango Gameworks",
+      "aliases": [
+        "タンゴゲームワークス"
+      ],
+      "board": "https://job-boards.greenhouse.io/tangogameworks"
+    },
+    {
+      "provider": "greenhouse",
+      "token": "siei",
+      "company": "Sony Interactive Entertainment",
+      "aliases": [
+        "ソニー・インタラクティブエンタテインメント",
+        "SIE"
+      ],
+      "board": "https://job-boards.greenhouse.io/siei"
+    },
+    {
+      "provider": "greenhouse",
+      "token": "hasbro",
+      "company": "Hasbro",
+      "aliases": [
+        "ハズブロ"
+      ],
+      "board": "https://job-boards.greenhouse.io/hasbro"
+    },
+    {
+      "provider": "greenhouse",
+      "token": "joblist",
+      "company": "SkyDrive",
+      "aliases": [
+        "スカイドライブ"
+      ],
+      "board": "https://job-boards.greenhouse.io/joblist"
+    },
+    {
+      "provider": "greenhouse",
+      "token": "wpp",
+      "company": "WPP",
+      "aliases": [],
+      "board": "https://job-boards.greenhouse.io/wpp"
+    },
+    {
+      "provider": "greenhouse",
+      "token": "casetify",
+      "company": "CASETiFY",
+      "aliases": [],
+      "board": "https://job-boards.greenhouse.io/casetify"
+    },
+    {
+      "provider": "greenhouse",
+      "token": "glance",
+      "company": "Glance",
+      "aliases": [],
+      "board": "https://job-boards.greenhouse.io/glance"
+    },
+    {
+      "provider": "lever",
+      "token": "mujininc",
+      "company": "Mujin",
+      "aliases": [
+        "ムジン"
+      ],
+      "board": "https://jobs.lever.co/mujininc/"
+    },
+    {
+      "provider": "lever",
+      "token": "limitbreak",
+      "company": "Limit Break",
+      "aliases": [],
+      "board": "https://jobs.lever.co/limitbreak/"
+    },
+    {
+      "provider": "lever",
+      "token": "arcteryx.com",
+      "company": "Arc'teryx",
+      "aliases": [
+        "アークテリクス"
+      ],
+      "board": "https://jobs.lever.co/arcteryx.com"
+    },
+    {
+      "provider": "lever",
+      "token": "cic",
+      "company": "CIC",
+      "aliases": [],
+      "board": "https://jobs.lever.co/cic/"
+    }
+  ],
+  "regions": [
+    "愛知",
+    "東京",
+    "大阪"
+  ],
+  "targetPerRegion": 10,
+  "queryTemplates": [
+    "イラストレーター キャラクターデザイン 第二新卒 採用",
+    "ゲーム 2D UI デザイナー ポートフォリオ 採用",
+    "グッズ 企画 デザイナー 未経験 正社員",
+    "グラフィック DTP Illustrator デザイナー 正社員",
+    "Live2D 3DCG 映像制作 採用",
+    "Web制作 印刷 制版 デザイン 求人",
+    "CAD 機械設計 生産技術 第二新卒 正社員"
+  ]
+}
