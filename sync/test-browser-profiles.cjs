@@ -48,23 +48,43 @@ async function main(){
  assert.equal(await ev('document.getElementById("atlasGuest").disabled'),false,'guest available only after scope is ready');
  assert.equal(await ev('document.getElementById("careerIntro").classList.contains("atlas-first-opening")'),true,'direct home plays opening');
  assert.equal(await ev('getComputedStyle(document.querySelector(".atlas-opening-sheet")).animationName'),'atlas-opening-sweep');
+ assert.equal(await ev('document.getElementById("careerIntro").classList.contains("atlas-stage-active")'),true,'direct home stage reveal');
+ assert.equal(await ev('getComputedStyle(document.querySelector(".atlas-stage-wing.left")).animationName'),'atlas-stage-left');
+ assert.equal(await ev('getComputedStyle(document.querySelector(".atlas-stage")).pointerEvents'),'none','stage cannot block input');
+ await until('getComputedStyle(document.querySelector(".atlas-stage")).visibility==="hidden"');
  await until('document.querySelector(".atlas-water").dataset.state==="idle"');
  assert.equal(await ev('document.querySelectorAll(".atlas-ripple").length'),0,'no circle elements');
  assert.equal(await ev('document.getElementById("careerIntro").classList.contains("atlas-water-ready")'),true,'real scene texture is visible');
- // Pause the unrelated orbit and allow the opening to complete before comparing actual rendered pixels.
- await ev('document.querySelector(".atlas-orbit").style.animationPlayState="paused"');
- await sleep(1500);
- const clip={x:350,y:110,width:260,height:250,scale:1};
- const snap=async()=> (await cmd('Page.captureScreenshot',{format:'png',clip,captureBeyondViewport:false})).data;
- const still=await snap();
+ // Read the actual WebGL framebuffer immediately after each draw, before the browser
+ // discards it. Other decorative layers and screenshot encoding cannot affect this test.
+ await ev(`(()=>{
+  const proto=WebGLRenderingContext.prototype,draw=proto.drawArrays;
+  window.__waterFrameHashes=[];window.__captureWater=true;
+  const bytes=new Uint8Array(128*128*4);
+  proto.drawArrays=function(...args){
+   const result=draw.apply(this,args);
+   if(window.__captureWater&&this.canvas.classList.contains('atlas-water')){
+    const c=this.canvas,w=this.drawingBufferWidth,h=this.drawingBufferHeight;
+    const x=Math.max(0,Math.min(w-128,Math.round(470*w/c.clientWidth)-64));
+    const y=Math.max(0,Math.min(h-128,h-Math.round(220*h/c.clientHeight)-64));
+    this.readPixels(x,y,128,128,this.RGBA,this.UNSIGNED_BYTE,bytes);
+    let hash=2166136261;
+    for(let i=0;i<bytes.length;i++)hash=Math.imul(hash^bytes[i],16777619);
+    window.__waterFrameHashes.push(hash>>>0);
+   }
+   return result;
+  };
+  globalThis.AtlasWater.clear();
+ })()`);
+ assert.equal(await ev('window.__waterFrameHashes.length'),1,'baseline framebuffer captured');
  await ev('document.getElementById("careerIntro").dispatchEvent(new PointerEvent("pointermove",{pointerType:"mouse",clientX:430,clientY:220}))');
  assert.equal(await ev('document.querySelector(".atlas-water").dataset.state'),'refracting','pointer movement starts shader');
- await sleep(240);
- const bent=await snap();
- assert.notEqual(bent,still,'rendered background changes during refraction');
  await until('document.querySelector(".atlas-water").dataset.state==="idle"');
- assert.equal(await snap(),still,'background returns to identical pixels after wave ends');
- console.log('WebGL background refraction verified with actual before/during/after screenshots.');
+ const waterFrames=await ev('window.__captureWater=false;window.__waterFrameHashes.slice()');
+ assert(waterFrames.length>=3,'multiple actual WebGL frames captured');
+ assert(waterFrames.slice(1,-1).some(v=>v!==waterFrames[0]),'refraction changes rendered background pixels');
+ assert.equal(waterFrames.at(-1),waterFrames[0],'natural wave completion restores identical background pixels');
+ console.log('WebGL refraction verified: baseline, distorted and naturally restored framebuffer pixels.');
  await ev('document.getElementById("careerIntro").dispatchEvent(new PointerEvent("pointerdown",{pointerType:"touch",clientX:260,clientY:200}))');
  assert.equal(await ev('document.querySelector(".atlas-water").dataset.state'),'refracting','touch activates shader');
  await until('document.querySelector(".atlas-water").dataset.state==="idle"');
@@ -76,9 +96,11 @@ async function main(){
  await until(mainOpen+' && document.body.textContent.includes("ゲストモード｜このブラウザだけに保存")');
  assert.equal(await ev('document.getElementById("careerIntro").open'),false,'guest reload stays on jobs');
  assert.equal(await ev('document.getElementById("careerIntro").classList.contains("atlas-first-opening")'),false,'no opening on jobs reload');
+ assert.equal(await ev('document.getElementById("careerIntro").classList.contains("atlas-stage-active")'),false,'no stage on jobs reload');
  assert.equal(await ev('document.getElementById("careerIntro").classList.contains("atlas-water-ready")'),false,'no water on jobs');
  await navigateAtlas('atlasHome','home');
  assert.equal(await ev('document.getElementById("careerIntro").open'),true,'home button opens intro');
+ assert.equal(await ev('document.getElementById("careerIntro").classList.contains("atlas-stage-active")'),true,'stage replay after returning home');
  assert.equal(await ev('new URL(location.href).searchParams.get("view")'),'home');
  await cmd('Page.reload',{ignoreCache:true});
  await until(mainOpen+' && document.body.textContent.includes("ゲストモード｜このブラウザだけに保存")');
@@ -109,6 +131,7 @@ async function main(){
  await ev('document.getElementById("careerIntro").dispatchEvent(new PointerEvent("pointermove",{pointerType:"mouse",clientX:180,clientY:120}))');
  assert.equal(await ev('document.getElementById("careerIntro").classList.contains("atlas-water-ready")'),false,'reduced motion prevents refraction');
  assert.equal(await ev('getComputedStyle(document.querySelector(".atlas-opening")).display'),'none','reduced motion hides opening');
+ assert.equal(await ev('getComputedStyle(document.querySelector(".atlas-stage")).display'),'none','reduced motion hides stage');
  await ev('document.getElementById("atlasStart").click()');assert.equal(await ev(introOpen),false);assert.equal(await ev(curtainOpen),false);
  await cmd('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
  await state(9001,false);await state(9002,true);
