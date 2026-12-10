@@ -7,7 +7,7 @@ const motion=window.matchMedia?.('(prefers-reduced-motion: reduce)');
 const DURATION=5000, REVEAL=4300, BIRD_END=1300, LINE_END=2100, CITY_START=1820;
 const NEAR=.75, FAR=145, PIXEL_BUDGET=760000;
 const MAX_FRAME_ADVANCE=120, MAX_STALL_CREDIT=3000;
-let ctx,w,h,f,cx,cy,camera,eye,track,sky,skyArt,arrivalPlate,arrivalPoint,ground,streetLight,airLight,routePoints,birdColor,budget,previousFrame,slowFrames,stallCredit;
+let ctx,w,h,f,cx,cy,camera,eye,track,sky,skyArt,arrivalPlate,arrivalPoint,ground,streetLight,airLight,routePoints,birdColor,budget,previousFrame,slowFrames,stallCredit,useStreet;
 let raf=0,begin=0,running=false,onComplete=null;
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const mix=(a,b,t)=>a+(b-a)*t;
@@ -405,6 +405,29 @@ function city(t){
  sprite(airLight,cx,cy+h*.03,h*(.36+.28*arrival),h*(.22+.22*arrival));
  ctx.globalAlpha=1;
 }
+const drizzle=[];
+const rainRandom=random(741);
+for(let i=0;i<42;i++)drizzle.push([rainRandom(),rainRandom(),.5+rainRandom()]);
+function photographicCity(t){
+ const travel=smooth((t-CITY_START)/2120);
+ const enter=smooth((t-CITY_START)/390);
+ ctx.globalAlpha=enter;
+ const horizon=globalThis.AtlasScene.paintStreet(ctx,w,h,travel,t);
+ // Match the warm horizon during the cut and keep the effects away from the text.
+ const mist=smooth((t-3710)/380)*(1-smooth((t-4270)/210));
+ sprite(airLight,w*.5,horizon,w*(.33+.37*mist),h*(.18+.23*mist));
+ ctx.globalAlpha=enter*(1-smooth((t-3570)/750));
+ ctx.beginPath();
+ const count=budget===PIXEL_BUDGET?drizzle.length:22;
+ for(let i=0;i<count;i++){
+  const [u,v,depth]=drizzle[i];
+  const y=((v+t*.00012*depth)%1)*h;
+  const x=((u+t*.000013*depth)%1)*w;
+  ctx.moveTo(x,y);ctx.lineTo(x-h*.004*depth,y+h*.017*depth);
+ }
+ ctx.strokeStyle='#becbe02d';ctx.lineWidth=.85;ctx.stroke();
+ ctx.globalAlpha=1;
+}
 function setUnderlying(disabled){
  for(const el of root.querySelectorAll('.atlas-top,.atlas-body,.atlas-bottom'))el.inert=disabled;
 }
@@ -440,13 +463,19 @@ function frame(now){
   ctx.drawImage(sky,0,0,w,h);
   const phase=t<BIRD_END?'bird':t<LINE_END?'line':t<REVEAL?'city':'reveal';
   const q=flight(t);
-  if(t>=CITY_START)city(t);
+  if(t>=CITY_START){
+   useStreet??=globalThis.AtlasScene?.streetLoaded()??false;
+   if(useStreet)photographicCity(t);
+   else city(t);
+  }
   route(q,t);
   if(t<BIRD_END)bird(t,q);
-  if(t>=3880){
+  const arrivalStart=useStreet?3890:3880;
+  if(t>=arrivalStart){
    prepareArrival();
    if(arrivalPlate){
-    ctx.globalAlpha=smooth((t-3880)/830);
+    const arrivalEnd=useStreet?4390:4710;
+    ctx.globalAlpha=smooth((t-arrivalStart)/(arrivalEnd-arrivalStart));
     ctx.drawImage(arrivalPlate,0,0,w,h);
     ctx.globalAlpha=1;
    }
@@ -463,7 +492,7 @@ function start(callback){
  if(running||!root?.open||!layer||!canvas||!skip||motion?.matches||document.hidden)return false;
  try{
   ctx=canvas.getContext('2d',{alpha:false});if(!ctx)return false;
-  budget=PIXEL_BUDGET;slowFrames=0;stallCredit=0;resize();running=true;onComplete=callback;
+  budget=PIXEL_BUDGET;slowFrames=0;stallCredit=0;useStreet=undefined;resize();running=true;onComplete=callback;
   root.classList.add('atlas-journey-active','atlas-cinematic-home');setUnderlying(true);layer.hidden=false;layer.style.opacity='1';
   ctx.drawImage(sky,0,0,w,h);bird(0,0);layer.dataset.phase='bird';begin=performance.now();previousFrame=begin;
   skip.focus({preventScroll:true});raf=requestAnimationFrame(frame);return true;

@@ -3,6 +3,7 @@
 'use strict';
 const image=document.querySelector('#careerIntro .atlas-city-image');
 const sky=document.querySelector('#careerIntro .atlas-sky-image');
+const street=document.querySelector('#careerIntro .atlas-street-image');
 function loaded(){return !!image?.naturalWidth}
 function ready(){return image?.decode().catch(()=>{})}
 function cover(ctx,image,width,height,x=.5){
@@ -36,7 +37,31 @@ function paint(ctx,width,height){
  ctx.fillStyle=falloff;ctx.fillRect(0,0,width,height);
  return true;
 }
+const streetLoaded=()=>!!street?.naturalWidth;
+function paintStreet(ctx,width,height,travel,t){
+ const iw=street.naturalWidth,ih=street.naturalHeight;
+ const scale=Math.max(width/iw,height/ih)*(1.07+.76*travel);
+ const size=iw*scale;
+ const drift=Math.sin(travel*Math.PI*1.6)*height*.028;
+ // Vary the expansion with distance from the avenue's horizon. Near pavement
+ // and upper facades move faster while the distant light stays almost fixed.
+ const bands=36,sourceHeight=ih/bands;
+ const horizon=.553;
+ const streetHorizon=height*(.49+.092*travel**4);
+ const top=streetHorizon-ih*scale*horizon;
+ for(let i=0;i<bands;i++){
+  const y=top+i*sourceHeight*scale;
+  const bandHeight=sourceHeight*scale;
+  if(y>height||y+bandHeight<0)continue;
+  const depth=Math.abs((i+.5)/bands-horizon);
+  const span=size*(1+travel*.16*depth);
+  const ripple=i>bands*.7?Math.sin(t*.007+i*.8)*travel*1.45:0;
+  const x=(width-span)*.5+drift*(.65+depth*1.15)+ripple;
+  ctx.drawImage(street,0,i*sourceHeight,iw,sourceHeight,x,y,span,bandHeight+.25);
+ }
+ return streetHorizon;
+}
 const paintSky=(ctx,width,height)=>cover(ctx,sky,width,height);
 const skyLoaded=()=>!!sky?.naturalWidth;
-globalThis.AtlasScene={paint,ready,loaded,paintSky,skyLoaded,arrivalPoint};
+globalThis.AtlasScene={paint,ready,loaded,paintSky,skyLoaded,arrivalPoint,streetLoaded,paintStreet};
 })();
