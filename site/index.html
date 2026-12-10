@@ -157,8 +157,61 @@ body{--marker-top-height:56px;padding-top:var(--marker-top-height)}
 #list tbody tr.recruitment-closed.selected{outline:2px solid #87929f;outline-offset:-2px}
 .chip.recruitment-status{background:#d1d5db;color:#323b46;font-weight:700;border:1px solid #b4bbc4}
 
-main[hidden]{display:none!important}</style></head><body><div id="markerToolbar" inert class="marker-tools" role="group" aria-label="マーカー操作"><span class="marker-title">マーカー</span><button type="button" data-marker-mode="normal" aria-pressed="true">通常</button><button type="button" data-marker-mode="mark" aria-pressed="false">黄色マーカー</button><button type="button" data-marker-mode="erase" aria-pressed="false">消しゴム</button><span class="marker-hint">文字をドラッグしてマーク・消去（自動保存）</span></div>
-<header class="header"><div class="headrow"><div><h1>企業判断ノート</h1><div class="sub">求人検索・候補整理・選考管理　｜　愛知県中心</div></div></div><div id="storage" class="sub" aria-live="polite">この端末に保存します。サーバーには送信しません。</div></header>
+main[hidden]{display:none!important}
+/* Career Atlas: presentation only, native modal does not replace account authorization. */
+#atlasHome{background:#ffffff0e;color:#f3f1e7;border:1px solid #c1d5cf80;border-radius:5px;padding:10px 16px;white-space:nowrap}#atlasHome:hover{background:#ffffff24;border-color:#f3f1e7}#atlasHome:focus-visible{outline:2px solid #fff;outline-offset:3px}#atlasHome[hidden]{display:none!important}
+
+#careerIntro{box-sizing:border-box;position:fixed;inset:0;margin:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;padding:0;border:0;border-radius:0;overflow:auto;background:#0b171f;color:#f3f1e7;box-shadow:none;color-scheme:dark}
+#careerIntro::backdrop{background:#0b171f}
+#careerIntro[open]{display:flex;flex-direction:column;isolation:isolate;background:radial-gradient(ellipse at 78% 25%,#244a52 0%,#10262e 38%,#0b171f 82%);animation:atlas-fade .35s ease both}
+#careerIntro .atlas-grid{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(#a0c4cc0b 1px,transparent 1px),linear-gradient(90deg,#a0c4cc0b 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(90deg,transparent,#000)}
+#careerIntro .atlas-top,#careerIntro .atlas-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:22px clamp(22px,6vw,90px);font-size:11px;letter-spacing:.18em;color:#a6bfc0;border-bottom:1px solid #adc4c424}
+#careerIntro .atlas-bottom{border-bottom:0;border-top:1px solid #adc4c424}
+#careerIntro .atlas-brand{font-size:14px;font-weight:700;color:#f3f1e7;letter-spacing:.24em}
+#careerIntro .atlas-body{position:relative;display:flex;align-items:center;flex:1;min-height:450px;padding:48px clamp(24px,11vw,180px);overflow:hidden}
+#careerIntro .atlas-copy{position:relative;z-index:1;max-width:650px;animation:atlas-rise .7s ease both}
+#careerIntro .atlas-kicker{font-size:11px;letter-spacing:.22em;color:#c8cfaf;margin:0 0 24px}
+#careerIntro h1{font:400 clamp(70px,12vw,156px)/.86 Georgia,"Times New Roman",serif;letter-spacing:-.055em;margin:0}
+#careerIntro h1 em{font-weight:400;color:#c1d5cf}
+#careerIntro .atlas-rule{height:1px;width:45px;background:#d8cba7;margin:30px 0 22px}
+#careerIntro .atlas-tagline{font:500 clamp(19px,2.3vw,30px)/1.7 "Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:.09em;margin:0}
+#careerIntro .atlas-desc{color:#bdcfd0;font-size:14px;line-height:1.9;margin:14px 0 28px}
+#careerIntro .atlas-actions{display:flex;flex-wrap:wrap;gap:12px}
+#careerIntro .atlas-actions button{min-height:48px;border-radius:4px;padding:13px 26px;letter-spacing:.06em;font-weight:650;transition:background .2s,transform .2s}
+#careerIntro .atlas-start{background:#eee7d0;color:#152c31;border:1px solid #eee7d0}
+#careerIntro .atlas-guest{background:transparent;color:#e0eeee;border:1px solid #a4bdbd80}
+#careerIntro .atlas-actions button:not(:disabled):hover{transform:translateY(-2px);border-color:#fff}
+#careerIntro .atlas-actions button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+#careerIntro .atlas-status{font-size:12px;color:#bdcfd0;margin:15px 0 0;min-height:1.6em}
+#careerIntro .atlas-orbit{position:absolute;pointer-events:none;right:-4vw;top:50%;width:min(65vw,760px);aspect-ratio:1;border:1px solid #b9d8d344;border-radius:50%;transform:translateY(-50%);animation:atlas-orbit 45s linear infinite;opacity:.8}
+#careerIntro .atlas-orbit::before,#careerIntro .atlas-orbit::after{content:"";position:absolute;inset:12%;border:1px solid #b9d8d333;border-radius:50%}
+#careerIntro .atlas-orbit::after{inset:25%;border-style:dashed}
+#careerIntro .atlas-star{position:absolute;left:14%;top:14%;width:8px;height:8px;border-radius:50%;background:#e9dfba;box-shadow:0 0 24px 4px #e9dfba70}
+@keyframes atlas-orbit{to{transform:translateY(-50%) rotate(360deg)}}
+@keyframes atlas-fade{from{opacity:0}to{opacity:1}}
+@keyframes atlas-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){#careerIntro .atlas-body{min-height:0;padding:36px 24px}#careerIntro .atlas-top,#careerIntro .atlas-bottom{padding:17px 24px;letter-spacing:.1em}#careerIntro .atlas-orbit{width:105vw;right:-52vw;opacity:.45}#careerIntro .atlas-actions button{padding:12px 18px}#careerIntro .atlas-desc{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#careerIntro,#careerIntro *{animation:none!important;transition:none!important}}
+</style></head><body>
+<dialog id="careerIntro" aria-labelledby="atlasTitle" aria-describedby="atlasTagline">
+  <div class="atlas-grid" aria-hidden="true"></div>
+  <div class="atlas-top"><span class="atlas-brand">✳ &nbsp; ATLAS.</span><span>CAREER WORKSPACE</span></div>
+  <div class="atlas-body">
+    <div class="atlas-orbit" aria-hidden="true"><span class="atlas-star"></span></div>
+    <div class="atlas-copy">
+      <p class="atlas-kicker">01 &nbsp; / &nbsp; YOUR NEXT CHAPTER</p>
+      <h1 id="atlasTitle">Career<br><em>Atlas.</em></h1>
+      <div class="atlas-rule" aria-hidden="true"></div>
+      <p class="atlas-tagline" id="atlasTagline">これからの自分を、<br>自分で選ぶ。</p>
+      <p class="atlas-desc">求人を探す。企業を知る。可能性を広げる。<br>あなたのためのキャリア管理スペース。</p>
+      <div class="atlas-actions"><button type="button" id="atlasStart" class="atlas-start" autofocus>はじめる &nbsp; →</button><button type="button" id="atlasGuest" class="atlas-guest" disabled>ゲストで閲覧</button></div>
+      <p class="atlas-status" id="atlasStatus" role="status">アカウントの状態を確認しています…</p>
+    </div>
+  </div>
+  <div class="atlas-bottom"><span>EXPLORE · COMPARE · DECIDE</span><span>CAREER ATLAS.</span></div>
+</dialog>
+<div id="markerToolbar" inert class="marker-tools" role="group" aria-label="マーカー操作"><span class="marker-title">マーカー</span><button type="button" data-marker-mode="normal" aria-pressed="true">通常</button><button type="button" data-marker-mode="mark" aria-pressed="false">黄色マーカー</button><button type="button" data-marker-mode="erase" aria-pressed="false">消しゴム</button><span class="marker-hint">文字をドラッグしてマーク・消去（自動保存）</span></div>
+<header class="header"><div class="headrow"><div><h1>企業判断ノート</h1><div class="sub">求人検索・候補整理・選考管理　｜　愛知県中心</div></div><button type="button" id="atlasHome" hidden>← ホームに戻る</button></div><div id="storage" class="sub" aria-live="polite">この端末に保存します。サーバーには送信しません。</div></header>
 <main hidden inert>
 <nav class="tabs" id="tabs" aria-label="一覧の切替"></nav>
 <div id="stats" class="stats"></div><select id="rating" hidden aria-hidden="true" tabindex="-1"><option value="">すべて</option></select><div class="application-filter"><label><input type="checkbox" id="hideApplied" checked> 応募済み・選考終了を一覧から除外</label><label><input type="checkbox" id="hideClosed"> 募集終了・掲載期限経過を非表示</label><span id="applicationFilterHint" class="sub"></span></div>
@@ -181,4 +234,4 @@ main[hidden]{display:none!important}</style></head><body><div id="markerToolbar"
 <div id="horizontalNav" hidden><label for="horizontalRange">左右スクロール</label><input id="horizontalRange" type="range" min="0" max="100" step="1" value="0" aria-label="企業一覧の横スクロール位置"><output id="horizontalPercent" for="horizontalRange">0%</output></div><div id="floatingColumns" hidden aria-hidden="true"><div class="floating-track"></div></div><div class="layout"><div class="tablewrap" id="list"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table><div id="empty" class="empty" hidden>該当企業がありません。検索条件を変更してください。</div></div></div><dialog id="companyDialog" aria-labelledby="companyTitle"><div class="dialoghead"><h2 id="companyTitle">企業の詳細</h2><button id="closeCompany">閉じる</button></div><div id="detail" class="detail"></div></dialog>
 <section id="decisionNotice" aria-live="polite" hidden></section><details class="panel data-tools"><summary>データ管理（必要なときだけ）</summary><div class="actions"><button id="add" class="primary">＋ 企業を追加</button><button id="export">バックアップ</button><button id="import">読み込み</button><input id="file" type="file" accept=".json,application/json" hidden></div></details><p class="foot">求人情報は2026年12月9日までの既存台帳・追加求人調査に基づきます。募集継続・未確認項目は応募前に確認してください。ゲストの判断は端末内保存。招待アカウントの判断はアカウントごとに端末保存・クラウド同期します。共有PCではブラウザプロファイルを分け、利用後はログアウトしてください。</p>
 </main><dialog id="dialog"><div class="dialoghead"><h2 id="dialogtitle">企業比較</h2><button id="close">閉じる</button></div><div id="dialogbody"></div></dialog>
-<script src="./profile-storage.js?v=20261210-listfix1" defer></script><script src="./sync-core.js?v=20261210-listfix1" defer></script><script src="./app.js?v=20261210-listfix1" defer></script><script src="./sync.js?v=20261210-listfix1" defer></script></body></html>
+<script src="./profile-storage.js?v=20261210-listfix1" defer></script><script src="./sync-core.js?v=20261210-listfix1" defer></script><script src="./app.js?v=20261210-listfix1" defer></script><script src="./sync.js?v=20261210-atlas2" defer></script></body></html>

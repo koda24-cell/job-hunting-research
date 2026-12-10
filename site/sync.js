@@ -31,6 +31,39 @@ const historyList=document.createElement('div');panel.append(historyList);
 const archive=button('旧資料・退避バックアップ',()=>showArchive());
 const invite=button('利用者を招待',()=>inviteUser()), transfer=button('ゲストデータを引き継ぐ',()=>transferGuest()), legacy=button('旧端末データを確認',()=>restoreUnboundLegacy()), legacyRecovery=button('旧版の復元前バックアップ',()=>exportLegacyRecovery());
 const storageEl=document.getElementById('storage');storageEl.after(panel);
+// Presentation only: the route is not an authorization flag. The existing profile gate remains authoritative.
+const intro=document.getElementById('careerIntro'),introStart=document.getElementById('atlasStart'),introGuest=document.getElementById('atlasGuest'),introStatus=document.getElementById('atlasStatus'),introHome=document.getElementById('atlasHome');
+let atlasView=new URL(location.href).searchParams.get('view');
+if(!['home','jobs'].includes(atlasView))atlasView=null;
+function rememberAtlasView(view){
+ atlasView=view;const url=new URL(location.href);url.searchParams.set('view',view);
+ try{window.history.replaceState(window.history.state,'',url.href)}catch(_){}
+}
+function enterAtlasJobs(openAccount=false){
+ rememberAtlasView('jobs');if(intro.open)intro.close();
+ if(openAccount&&!owner){panel.open=true;summary.scrollIntoView({block:'nearest'});if(!form.hidden&&!login.disabled)email.focus();else summary.focus()}
+}
+function openAtlasHome(){
+ rememberAtlasView('home');if(!intro.open)intro.showModal();
+}
+if(intro&&introStart&&introGuest&&introStatus&&introHome&&typeof intro.showModal==='function'){
+ introHome.hidden=false;introHome.addEventListener('click',openAtlasHome);
+ introStart.addEventListener('click',()=>{if(!switching)enterAtlasJobs(true)});
+ introGuest.addEventListener('click',()=>{if(switching||owner)return;enterAtlasJobs()});
+ intro.addEventListener('cancel',e=>{e.preventDefault();if(!switching)enterAtlasJobs()});
+ if(atlasView!=='jobs')intro.showModal();
+}
+function updateIntro(){
+ if(!intro||!introGuest||!introStatus||!introStart||!introHome)return;
+ introGuest.disabled=switching||!!owner;
+ introGuest.hidden=!!owner;
+ introStart.disabled=switching;
+ introStart.textContent=owner?'求人ページへ →':'はじめる →';
+ introStatus.textContent=switching?status.textContent:owner?'ログイン済み・そのまま求人ページへ進めます。':client?'招待アカウントまたはゲストで利用できます。':'ゲストで利用できます。クラウド接続は同期設定からご確認ください。';
+ // Only the initial, unspecified route auto-skips for a verified account.
+ // Explicit home visits must stay open even when synchronization status changes.
+ if(owner&&!switching&&atlasView===null&&intro.open)enterAtlasJobs();
+}
 function show(message){status.textContent=message;summary.textContent='アカウント・端末間同期｜'+message.slice(0,55);
  for(const b of [now,upload,pull,history,archive,logout])b.disabled=!owner||busy||switching;
  archive.hidden=role!=='admin';invite.hidden=role!=='admin';invite.disabled=busy||switching;
@@ -40,6 +73,7 @@ function show(message){status.textContent=message;summary.textContent='アカウ
  legacyRecovery.hidden=role!=='admin'||!legacyRecoveryAvailable();legacyRecovery.disabled=busy||switching;
  login.disabled=!client||busy||switching;form.hidden=!!owner||!client||switching;form.style.display=form.hidden?'none':'flex';
  account.textContent=owner?(role==='admin'?'管理者アカウント':'招待アカウント')+'｜個別保存':'ゲストモード｜このブラウザだけに保存';
+ updateIntro();
 }
 function readRaw(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function setRaw(k,v){localStorage.setItem(k,v)}
