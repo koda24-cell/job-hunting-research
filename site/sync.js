@@ -39,18 +39,58 @@ function rememberAtlasView(view){
  atlasView=view;const url=new URL(location.href);url.searchParams.set('view',view);
  try{window.history.replaceState(window.history.state,'',url.href)}catch(_){}
 }
-function enterAtlasJobs(openAccount=false){
+const atlasCurtain=document.getElementById('atlasCurtain'),atlasSheet=atlasCurtain?.querySelector('.atlas-sheet'),atlasTransitionLabel=document.getElementById('atlasTransitionLabel');
+let atlasMoving=false;
+function enterAtlasJobs(openAccount=false,focus=true){
  rememberAtlasView('jobs');if(intro.open)intro.close();
- if(openAccount&&!owner){panel.open=true;summary.scrollIntoView({block:'nearest'});if(!form.hidden&&!login.disabled)email.focus();else summary.focus()}
+ if(openAccount&&!owner){panel.open=true;if(focus)focusAtlasJobs(true)}
+ else if(focus)introHome.focus({preventScroll:true});
+}
+function focusAtlasJobs(openAccount){
+ if(openAccount&&!owner){summary.scrollIntoView({block:'nearest'});if(!form.hidden&&!login.disabled)email.focus();else summary.focus()}
+ else introHome.focus({preventScroll:true});
 }
 function openAtlasHome(){
  rememberAtlasView('home');if(!intro.open)intro.showModal();
 }
+function atlasPhase(phase){
+ return new Promise(resolve=>{
+  let finished=false,timer;
+  function finish(){if(finished)return;finished=true;clearTimeout(timer);atlasSheet.removeEventListener('animationend',onEnd);resolve()}
+  function onEnd(e){if(e.target===atlasSheet)finish()}
+  atlasSheet.addEventListener('animationend',onEnd);
+  timer=setTimeout(finish,900);
+  atlasCurtain.dataset.phase=phase;
+ });
+}
+async function transitionAtlas(view,openAccount=false){
+ if(atlasMoving||switching)return;
+ const apply=()=>view==='home'?openAtlasHome():enterAtlasJobs(openAccount,false);
+ const focus=()=>view==='home'?introStart.focus({preventScroll:true}):focusAtlasJobs(openAccount);
+ if(!atlasCurtain||!atlasSheet||!atlasTransitionLabel||typeof atlasCurtain.showModal!=='function'||!window.matchMedia||window.matchMedia('(prefers-reduced-motion: reduce)').matches||document.hidden){apply();focus();return}
+ atlasMoving=true;
+ try{
+  atlasCurtain.dataset.direction=view;
+  atlasTransitionLabel.textContent=view==='home'?'01 / YOUR NEXT CHAPTER':'02 / YOUR WORKSPACE';
+  atlasCurtain.showModal();await atlasPhase('cover');
+  if(view==='home'){
+   // Re-stack the curtain above the newly opened native dialog in one task, before repaint.
+   atlasCurtain.close();apply();atlasCurtain.showModal();
+  }else apply();
+  await atlasPhase('reveal');
+ }catch(_){apply()}
+ finally{
+  if(atlasCurtain.open)atlasCurtain.close();
+  delete atlasCurtain.dataset.phase;delete atlasCurtain.dataset.direction;
+  atlasMoving=false;focus();
+ }
+}
 if(intro&&introStart&&introGuest&&introStatus&&introHome&&typeof intro.showModal==='function'){
- introHome.hidden=false;introHome.addEventListener('click',openAtlasHome);
- introStart.addEventListener('click',()=>{if(!switching)enterAtlasJobs(true)});
- introGuest.addEventListener('click',()=>{if(switching||owner)return;enterAtlasJobs()});
- intro.addEventListener('cancel',e=>{e.preventDefault();if(!switching)enterAtlasJobs()});
+ introHome.hidden=false;introHome.addEventListener('click',()=>transitionAtlas('home'));
+ introStart.addEventListener('click',()=>{if(!switching)transitionAtlas('jobs',true)});
+ introGuest.addEventListener('click',()=>{if(switching||owner)return;transitionAtlas('jobs')});
+ intro.addEventListener('cancel',e=>{e.preventDefault();if(!switching)transitionAtlas('jobs')});
+ atlasCurtain?.addEventListener('cancel',e=>e.preventDefault());
  if(atlasView!=='jobs')intro.showModal();
 }
 function updateIntro(){
@@ -62,7 +102,7 @@ function updateIntro(){
  introStatus.textContent=switching?status.textContent:owner?'ログイン済み・そのまま求人ページへ進めます。':client?'招待アカウントまたはゲストで利用できます。':'ゲストで利用できます。クラウド接続は同期設定からご確認ください。';
  // Only the initial, unspecified route auto-skips for a verified account.
  // Explicit home visits must stay open even when synchronization status changes.
- if(owner&&!switching&&atlasView===null&&intro.open)enterAtlasJobs();
+ if(owner&&!switching&&!atlasMoving&&atlasView===null&&intro.open)enterAtlasJobs();
 }
 function show(message){status.textContent=message;summary.textContent='アカウント・端末間同期｜'+message.slice(0,55);
  for(const b of [now,upload,pull,history,archive,logout])b.disabled=!owner||busy||switching;

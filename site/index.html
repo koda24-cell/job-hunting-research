@@ -192,12 +192,67 @@ main[hidden]{display:none!important}
 @keyframes atlas-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:600px){#careerIntro .atlas-body{min-height:0;padding:36px 24px}#careerIntro .atlas-top,#careerIntro .atlas-bottom{padding:17px 24px;letter-spacing:.1em}#careerIntro .atlas-orbit{width:105vw;right:-52vw;opacity:.45}#careerIntro .atlas-actions button{padding:12px 18px}#careerIntro .atlas-desc{font-size:13px}}
 @media(prefers-reduced-motion:reduce){#careerIntro,#careerIntro *{animation:none!important;transition:none!important}}
+
+/* Cinematic navigation: two directional masks over an original cartographic motif. */
+#careerIntro[open]{background:radial-gradient(ellipse at 78% 34%,#315451 0%,#183537 27%,#10262e 51%,#0b171f 85%)}
+#careerIntro .atlas-copy{animation:none}
+#careerIntro .atlas-copy>*{animation:atlas-reveal-copy .85s cubic-bezier(.16,1,.3,1) both}
+#careerIntro .atlas-copy>h1{animation-delay:.10s}
+#careerIntro .atlas-copy>.atlas-rule{animation-delay:.18s}
+#careerIntro .atlas-copy>.atlas-tagline{animation-delay:.24s}
+#careerIntro .atlas-copy>.atlas-desc{animation-delay:.32s}
+#careerIntro .atlas-copy>.atlas-actions,#careerIntro .atlas-copy>.atlas-status{animation-delay:.40s}
+#careerIntro .atlas-map{position:absolute;top:50%;right:1vw;width:min(54vw,790px);height:auto;transform:translateY(-50%);pointer-events:none;color:#a8c5b6;opacity:.6}
+#careerIntro .atlas-map text{font:11px system-ui;letter-spacing:.19em;fill:#a8c5b6}
+#careerIntro .atlas-map .map-light{fill:#e7d8b0}
+#careerIntro .atlas-map .map-cross{stroke:#d7c69a}
+#careerIntro .atlas-map .map-ring{stroke:#a8c5b6;stroke-opacity:.42;fill:none}
+#careerIntro .atlas-map .map-fine{stroke:#a8c5b6;stroke-opacity:.22;fill:none}
+#careerIntro .atlas-orbit{opacity:.6}
+#careerIntro .atlas-actions button{position:relative;overflow:hidden}
+#careerIntro .atlas-actions button::after{content:"";position:absolute;inset:-50% auto -50% -45%;width:30%;background:linear-gradient(90deg,transparent,#fff3,transparent);transform:skewX(-20deg);transition:left .65s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+#careerIntro .atlas-actions button:hover::after{left:120%}
+#atlasCurtain{position:fixed;inset:0;margin:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;padding:0;border:0;border-radius:0;overflow:hidden;background:transparent;color:#eee6cf;box-shadow:none}
+#atlasCurtain::backdrop{background:transparent}
+#atlasCurtain[open]{display:block}
+#atlasCurtain .atlas-sheet{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#254742,#101f27 54%,#071219 100%);clip-path:polygon(0 0,0 0,0 100%,0 100%);will-change:clip-path}
+#atlasCurtain .atlas-sheet::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 75px,#e3dbb90b 75px 76px,transparent 76px 155px);pointer-events:none}
+#atlasCurtain .atlas-sheet::after{content:"";position:absolute;inset:0;border-top:1px solid #e1d5af33;border-bottom:1px solid #e1d5af33;pointer-events:none}
+#atlasCurtain .atlas-transition-glint{position:absolute;inset:-20% auto -20% 0;width:22%;background:linear-gradient(90deg,transparent,#d9e5ce16,#e7d9b44d,transparent);transform:skewX(-18deg) translateX(-150%);pointer-events:none;opacity:.8}
+#atlasCurtain .atlas-seal{position:relative;display:grid;justify-items:center;gap:14px;text-align:center;padding:24px;opacity:0;transform:scale(.94)}
+#atlasCurtain .atlas-seal svg{width:clamp(86px,15vw,154px);height:auto;color:#d5c7a4;filter:drop-shadow(0 0 12px #b7d8c333)}
+#atlasCurtain .atlas-seal strong{font:400 clamp(32px,6vw,70px)/1 Georgia,"Times New Roman",serif;letter-spacing:-.045em}
+#atlasCurtain .atlas-seal span{font:500 10px/1.5 system-ui;letter-spacing:.28em;color:#b9cfcb}
+#atlasCurtain .atlas-seal i{display:block;height:1px;width:70px;background:linear-gradient(90deg,transparent,#d5c7a4,transparent)}
+#atlasCurtain[data-phase="cover"] .atlas-sheet{animation:atlas-cover .52s cubic-bezier(.72,0,.22,1) both}
+#atlasCurtain[data-phase="reveal"] .atlas-sheet{animation:atlas-uncover .68s cubic-bezier(.76,0,.18,1) both}
+#atlasCurtain[data-phase="cover"] .atlas-seal{animation:atlas-seal-in .52s .06s ease both}
+#atlasCurtain[data-phase="reveal"] .atlas-seal{opacity:1;transform:scale(1)}
+#atlasCurtain[data-phase="cover"] .atlas-transition-glint{animation:atlas-glint .58s ease-out both}
+#atlasCurtain[data-direction="home"][data-phase="cover"] .atlas-sheet{animation-name:atlas-cover-back}
+#atlasCurtain[data-direction="home"][data-phase="reveal"] .atlas-sheet{animation-name:atlas-uncover-back}
+@keyframes atlas-cover{from{clip-path:polygon(0 0,0 0,0 100%,0 100%)}to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
+@keyframes atlas-uncover{from{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}to{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}}
+@keyframes atlas-cover-back{from{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
+@keyframes atlas-uncover-back{from{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}to{clip-path:polygon(0 0,0 0,0 100%,0 100%)}}
+@keyframes atlas-glint{to{transform:skewX(-18deg) translateX(600%)}}
+@keyframes atlas-seal-in{to{opacity:1;transform:scale(1)}}
+@keyframes atlas-reveal-copy{from{opacity:0;transform:translateY(17px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:translateY(0);clip-path:inset(0)}}
+@media(max-width:600px){#careerIntro .atlas-map{width:99vw;right:-38vw;opacity:.32}#atlasCurtain .atlas-seal span{letter-spacing:.18em}}
+@media(prefers-reduced-motion:reduce){#careerIntro .atlas-copy>*,#atlasCurtain *,#atlasCurtain{animation:none!important;transition:none!important}}
+
 </style></head><body>
 <dialog id="careerIntro" aria-labelledby="atlasTitle" aria-describedby="atlasTagline">
   <div class="atlas-grid" aria-hidden="true"></div>
   <div class="atlas-top"><span class="atlas-brand">✳ &nbsp; ATLAS.</span><span>CAREER WORKSPACE</span></div>
   <div class="atlas-body">
-    <div class="atlas-orbit" aria-hidden="true"><span class="atlas-star"></span></div>
+    <div class="atlas-orbit" aria-hidden="true"><span class="atlas-star"></span></div><svg class="atlas-map" viewBox="0 0 600 600" aria-hidden="true">
+<g class="map-ring"><circle cx="300" cy="300" r="260"/><circle cx="300" cy="300" r="235" stroke-dasharray="2 7"/><circle cx="300" cy="300" r="188"/><circle cx="300" cy="300" r="122"/><ellipse cx="300" cy="300" rx="75" ry="188"/><ellipse cx="300" cy="300" rx="188" ry="75"/><path d="M40 300H560M300 40V560M116 116L484 484M484 116L116 484"/></g>
+<g class="map-fine"><path d="M300 40L560 300L300 560L40 300Z"/><path d="M300 112L488 300L300 488L112 300Z"/><path d="M150 180L241 129L394 173L454 269L392 386L248 440L131 340Z" stroke-dasharray="3 5"/></g>
+<g class="map-cross" fill="none"><path d="M300 247L311 289L353 300L311 311L300 353L289 311L247 300L289 289Z"/><circle cx="300" cy="300" r="7"/><path d="M300 25V55M300 545V575M25 300H55M545 300H575"/></g>
+<g class="map-light"><circle cx="150" cy="180" r="3"/><circle cx="241" cy="129" r="4"/><circle cx="394" cy="173" r="3"/><circle cx="454" cy="269" r="4"/><circle cx="392" cy="386" r="3"/><circle cx="248" cy="440" r="4"/><circle cx="131" cy="340" r="3"/></g>
+<text x="300" y="18" text-anchor="middle">N / NORTH</text><text x="300" y="592" text-anchor="middle">S / SOUTH</text><text x="450" y="112">01 / ATLAS</text>
+</svg>
     <div class="atlas-copy">
       <p class="atlas-kicker">01 &nbsp; / &nbsp; YOUR NEXT CHAPTER</p>
       <h1 id="atlasTitle">Career<br><em>Atlas.</em></h1>
@@ -210,6 +265,11 @@ main[hidden]{display:none!important}
   </div>
   <div class="atlas-bottom"><span>EXPLORE · COMPARE · DECIDE</span><span>CAREER ATLAS.</span></div>
 </dialog>
+<dialog id="atlasCurtain" aria-label="画面を切り替えています">
+<div class="atlas-sheet"><div class="atlas-transition-glint" aria-hidden="true"></div><div class="atlas-seal" aria-hidden="true">
+<svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width=".8"><circle cx="80" cy="80" r="72"/><circle cx="80" cy="80" r="62" stroke-dasharray="1 4"/><circle cx="80" cy="80" r="46"/><path d="M80 4V156M4 80H156M29 29L131 131M131 29L29 131" opacity=".45"/><path d="M80 18L92 68L142 80L92 92L80 142L68 92L18 80L68 68Z" fill="#d5c7a411"/><path d="M80 35L87 73L125 80L87 87L80 125L73 87L35 80L73 73Z"/><circle cx="80" cy="80" r="5" fill="currentColor"/></svg>
+<span id="atlasTransitionLabel">YOUR NEXT CHAPTER</span><strong>Career Atlas.</strong><i></i>
+</div></div></dialog>
 <div id="markerToolbar" inert class="marker-tools" role="group" aria-label="マーカー操作"><span class="marker-title">マーカー</span><button type="button" data-marker-mode="normal" aria-pressed="true">通常</button><button type="button" data-marker-mode="mark" aria-pressed="false">黄色マーカー</button><button type="button" data-marker-mode="erase" aria-pressed="false">消しゴム</button><span class="marker-hint">文字をドラッグしてマーク・消去（自動保存）</span></div>
 <header class="header"><div class="headrow"><div><h1>企業判断ノート</h1><div class="sub">求人検索・候補整理・選考管理　｜　愛知県中心</div></div><button type="button" id="atlasHome" hidden>← ホームに戻る</button></div><div id="storage" class="sub" aria-live="polite">この端末に保存します。サーバーには送信しません。</div></header>
 <main hidden inert>
@@ -234,4 +294,4 @@ main[hidden]{display:none!important}
 <div id="horizontalNav" hidden><label for="horizontalRange">左右スクロール</label><input id="horizontalRange" type="range" min="0" max="100" step="1" value="0" aria-label="企業一覧の横スクロール位置"><output id="horizontalPercent" for="horizontalRange">0%</output></div><div id="floatingColumns" hidden aria-hidden="true"><div class="floating-track"></div></div><div class="layout"><div class="tablewrap" id="list"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table><div id="empty" class="empty" hidden>該当企業がありません。検索条件を変更してください。</div></div></div><dialog id="companyDialog" aria-labelledby="companyTitle"><div class="dialoghead"><h2 id="companyTitle">企業の詳細</h2><button id="closeCompany">閉じる</button></div><div id="detail" class="detail"></div></dialog>
 <section id="decisionNotice" aria-live="polite" hidden></section><details class="panel data-tools"><summary>データ管理（必要なときだけ）</summary><div class="actions"><button id="add" class="primary">＋ 企業を追加</button><button id="export">バックアップ</button><button id="import">読み込み</button><input id="file" type="file" accept=".json,application/json" hidden></div></details><p class="foot">求人情報は2026年12月9日までの既存台帳・追加求人調査に基づきます。募集継続・未確認項目は応募前に確認してください。ゲストの判断は端末内保存。招待アカウントの判断はアカウントごとに端末保存・クラウド同期します。共有PCではブラウザプロファイルを分け、利用後はログアウトしてください。</p>
 </main><dialog id="dialog"><div class="dialoghead"><h2 id="dialogtitle">企業比較</h2><button id="close">閉じる</button></div><div id="dialogbody"></div></dialog>
-<script src="./profile-storage.js?v=20261210-listfix1" defer></script><script src="./sync-core.js?v=20261210-listfix1" defer></script><script src="./app.js?v=20261210-listfix1" defer></script><script src="./sync.js?v=20261210-atlas2" defer></script></body></html>
+<script src="./profile-storage.js?v=20261210-listfix1" defer></script><script src="./sync-core.js?v=20261210-listfix1" defer></script><script src="./app.js?v=20261210-listfix1" defer></script><script src="./sync.js?v=20261210-atlas3" defer></script></body></html>
