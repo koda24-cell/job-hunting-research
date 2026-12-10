@@ -21,6 +21,7 @@ jobs:
           node --check site/profile-storage.js
           node --check site/app.js
           node --check site/atlas-water.js
+          node --check site/atlas-journey.js
           node --check site/sync.js
           node --check site/sync-core.js
           node --check site/reset-password.js

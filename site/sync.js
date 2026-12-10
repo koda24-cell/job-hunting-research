@@ -48,7 +48,7 @@ function clearAtlasStage(){intro?.classList.remove('atlas-stage-active')}
 function playAtlasStage(){if(intro?.open&&!document.hidden&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)intro.classList.add('atlas-stage-active')}
 intro?.addEventListener('close',()=>{if(!intro.open){intro.classList.remove('atlas-first-opening');clearAtlasStage()}});
 function enterAtlasJobs(openAccount=false,focus=true){
- rememberAtlasView('jobs');clearAtlasRipples();clearAtlasStage();intro.classList.remove('atlas-first-opening');if(intro.open)intro.close();
+ rememberAtlasView('jobs');globalThis.AtlasJourney?.stop();clearAtlasRipples();clearAtlasStage();intro.classList.remove('atlas-first-opening');if(intro.open)intro.close();
  if(openAccount&&!owner){panel.open=true;if(focus)focusAtlasJobs(true)}
  else if(focus)introHome.focus({preventScroll:true});
 }
@@ -105,9 +105,12 @@ if(intro&&introStart&&introGuest&&introStatus&&introHome&&typeof intro.showModal
  introHome.hidden=false;introHome.addEventListener('click',()=>transitionAtlas('home'));
  introStart.addEventListener('click',()=>{if(!switching)transitionAtlas('jobs',true)});
  introGuest.addEventListener('click',()=>{if(switching||owner)return;transitionAtlas('jobs')});
- intro.addEventListener('cancel',e=>{e.preventDefault();if(!switching)transitionAtlas('jobs')});
+ intro.addEventListener('cancel',e=>{e.preventDefault();if(globalThis.AtlasJourney?.isRunning()){globalThis.AtlasJourney.skip();return}if(!switching)transitionAtlas('jobs')});
  atlasCurtain?.addEventListener('cancel',e=>e.preventDefault());
- if(atlasView!=='jobs'){intro.classList.add('atlas-first-opening');intro.showModal();playAtlasStage();globalThis.AtlasWater?.start();}
+ if(atlasView!=='jobs'){
+  intro.classList.add('atlas-first-opening');intro.showModal();
+  if(!globalThis.AtlasJourney?.start(()=>globalThis.AtlasWater?.start())){playAtlasStage();globalThis.AtlasWater?.start()}
+ }
 }
 function updateIntro(){
  if(!intro||!introGuest||!introStatus||!introStart||!introHome)return;
