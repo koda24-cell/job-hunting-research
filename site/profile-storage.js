@@ -24,6 +24,7 @@ function makeStore(storage,app,legacy){
   // Preserve originals; write matching data first. If metadata fails, next sync asks instead of overwriting.
   storage.setItem(dest.data,raw);
   storage.setItem(dest.meta,metaRaw);
+  // Old recovery copies are deliberately not attributed automatically: their owner is not recorded.
   return true;
  }
  function guestSnapshot(validate){const raw=read(keys(guest).data);return raw?validate(JSON.parse(raw)):null}

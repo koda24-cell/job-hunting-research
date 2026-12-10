@@ -1,0 +1,46 @@
+// Real Chromium, synthetic auth and snapshots only. Never contact a live account.
+const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),cp=require('node:child_process');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms)),dir=fs.mkdtempSync(path.join(os.tmpdir(),'job-profile-browser-'));
+const chrome=cp.spawn('google-chrome',['--headless','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--remote-debugging-port=0','--user-data-dir='+dir,'about:blank'],{stdio:'ignore'});
+const A='00000000-0000-4000-8000-000000000001',B='00000000-0000-4000-8000-000000000002';
+const fixture="(()=>{\n const A='00000000-0000-4000-8000-000000000001', B='00000000-0000-4000-8000-000000000002';\n const project='https://wxzucdupqyiyhxnvyfdb.supabase.co', snap=(id,memo)=>({version:2,data:[{id,name:'synthetic '+memo}],state:{[id]:{memo}},savedSearches:[],decisionHistory:[]});\n const guest='job-notebook:profiles:v1:'+encodeURIComponent('guest')+':data';\n localStorage.setItem(guest,JSON.stringify(snap(9001,'guest-only')));\n localStorage.setItem('job-judgment-v2',JSON.stringify(snap(9002,'owner-only')));\n localStorage.setItem('job-sync-v1-meta',JSON.stringify({owner:project+'|'+A,revision:6,hash:'fixture'}));\n let current=null,callback=null;const cloud=new Map();window.__savedB=false;window.__savedOwner=false;window.confirm=()=>true;\n const session=()=>current?{user:{id:current}}:null;\n window.__switch=name=>{current=name==='A'?A:name==='B'?B:null;callback?.(current?'SIGNED_IN':'SIGNED_OUT',session());};\n const auth={onAuthStateChange:fn=>{callback=fn},getSession:async()=>({data:{session:session()},error:null}),getUser:async()=>({data:{user:current?{id:current}:null},error:null}),signOut:async()=>{window.__switch(null);return {error:null}},signInWithPassword:async()=>({data:{session:session()},error:null})};\n const rpc=async(name,args)=>{\n  if(args.p_owner!==current)return {data:null,error:{message:'scope mismatch'}};\n  if(name==='job_sync_access')return {data:current===A?'admin':'member',error:null};\n  if(name==='job_sync_save_scoped'){if(current===B){cloud.set(B,{revision:1,updated_at:new Date().toISOString(),payload:args.p_payload});window.__savedB=true}else window.__savedOwner=true;return {data:1,error:null}}\n  return {error:{message:'unexpected rpc'}};\n };\n const from=table=>{let id=null;const chain={select(){return chain},eq(k,v){if(k==='user_id')id=v;return chain},maybeSingle:async()=>({data:id===current&&table==='job_sync_current'?cloud.get(id)||null:null,error:null}),order(){return chain},limit(){return chain},then(resolve){return Promise.resolve({data:[],error:null}).then(resolve)}};return chain};\n window.supabase={createClient:()=>({auth,rpc,from})};\n const append=Element.prototype.append;Element.prototype.append=function(...args){if(args.length===1&&args[0] instanceof HTMLScriptElement&&args[0].src.includes('cdn.jsdelivr.net/npm/@supabase/')){queueMicrotask(()=>args[0].onload?.());return}return append.apply(this,args)};\n})();";
+async function main(){
+ let port;for(let i=0;i<100;i++){try{port=Number(fs.readFileSync(path.join(dir,'DevToolsActivePort'),'utf8').split('\n')[0]);if(port)break}catch{}await sleep(100)}
+ assert(port,'Chrome debug port');const pages=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();
+ const ws=new WebSocket(pages.find(x=>x.type==='page').webSocketDebuggerUrl);
+ await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j});let seq=0;const pending=new Map();
+ ws.onmessage=e=>{const v=JSON.parse(e.data);if(v.id&&pending.has(v.id)){const {resolve,reject}=pending.get(v.id);pending.delete(v.id);v.error?reject(Error(v.error.message)):resolve(v.result)}};
+ const cmd=(method,params={})=>new Promise((resolve,reject)=>{const id=++seq;pending.set(id,{resolve,reject});ws.send(JSON.stringify({id,method,params}))});
+ const ev=async expression=>{const r=await cmd('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.text+' '+(r.exceptionDetails.exception?.description||''));return r.result.value};
+ async function until(expression){for(let i=0;i<150;i++){try{if(await ev(expression))return}catch{}await sleep(100)}throw Error('Timed out: '+expression+' | '+await ev('document.body?.innerText?.slice(0,800)'))}
+ const btn=label=>'Array.from(document.querySelectorAll("button")).find(b=>b.textContent==='+JSON.stringify(label)+')';
+ const click=label=>ev(btn(label)+'.click()');
+ const mainOpen='!document.querySelector("main").hidden';
+ const has=id=>'payload().data.some(r=>r.id==='+id+')';
+ const state=async(id,expected)=>assert.equal(await ev(has(id)),expected,'row '+id);
+ await cmd('Page.enable');await cmd('Runtime.enable');
+ await cmd('Page.addScriptToEvaluateOnNewDocument',{source:fixture});
+ await cmd('Page.navigate',{url:'http://127.0.0.1:8765/site/'});
+ await until(mainOpen+' && document.body.innerText.includes("ゲストモード")');
+ await state(9001,true);await state(9002,false);
+ await ev('__switch("A")');await until(mainOpen+' && document.body.innerText.includes("管理者アカウント")');
+ await state(9001,false);await state(9002,true);
+ assert.equal(await ev('JSON.parse(localStorage.getItem(key)).state["9002"].memo'),'owner-only');
+ await until('!'+btn('ログアウト')+'.disabled');
+ await click('ログアウト');await until(mainOpen+' && document.body.innerText.includes("ゲストモード")');
+ await state(9001,true);await state(9002,false);
+ await ev('__switch("B")');await until(mainOpen+' && document.body.innerText.includes("招待アカウント")');
+ await state(9001,false);await state(9002,false);
+ assert.equal(await ev(btn('利用者を招待')+'.hidden'),true);
+ await until('!'+btn('ゲストデータを引き継ぐ')+'.disabled');
+ await click('ゲストデータを引き継ぐ');await until(has(9001));
+ await state(9002,false);await until('!'+btn('この端末のデータをクラウドに保存')+'.disabled');
+ await click('この端末のデータをクラウドに保存');await until('window.__savedB===true');
+ assert.equal(await ev('window.__savedOwner===false'),true);
+ await ev('__switch("A")');await until(mainOpen+' && document.body.innerText.includes("管理者アカウント")');await state(9002,true);await state(9001,false);
+ await ev('__switch("B")');await until(mainOpen+' && document.body.innerText.includes("招待アカウント")');await state(9001,true);await state(9002,false);
+ await ev('__switch(null)');await until(mainOpen+' && document.body.innerText.includes("ゲストモード")');await state(9001,true);await state(9002,false);
+ console.log('Real browser guest / A / B isolation, legacy migration, explicit guest transfer, scoped save and logout passed.');
+ ws.close();
+}
+main().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>{chrome.kill();setTimeout(()=>{try{fs.rmSync(dir,{recursive:true,force:true})}catch{};process.exit(process.exitCode||0)},300)});

@@ -3,7 +3,7 @@
 'use strict';
 // Recovery emails can arrive at the main site instead of the reset page.
 const recoveryParams=new URLSearchParams(location.hash.slice(1));
-if(recoveryParams.get('type')==='recovery'&&(recoveryParams.has('access_token')||recoveryParams.has('error'))){
+if(['recovery','invite'].includes(recoveryParams.get('type'))&&(recoveryParams.has('access_token')||recoveryParams.has('error'))){
  const destination=new URL('./reset-password.html',location.href);
  destination.hash=location.hash;
  location.replace(destination.href);
