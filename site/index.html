@@ -144,6 +144,19 @@ body{--marker-top-height:56px;padding-top:var(--marker-top-height)}
 .progress-actions .progress-select{font-size:12px;width:auto;max-width:100%;padding:3px 5px;min-height:26px}
 .application-date-label{display:flex;align-items:center;gap:6px;width:100%;font-size:12px;color:#36516f;margin:3px 0}.application-date-label input{font-size:13px;padding:4px;width:auto;max-width:100%}
 .application-filter{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 12px;margin:0 0 10px;border:1px solid var(--line);border-radius:8px;background:white}.application-filter label{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:650;cursor:pointer}.application-filter input{width:18px;height:18px;margin:0}
+
+/* Recruitment availability is display-only; do not change personal decisions. */
+#list tbody tr.recruitment-closed,
+#list tbody tr.recruitment-closed:hover,
+#list tbody tr.recruitment-closed.selected,
+#list tbody tr.recruitment-closed.held-row{background:#e4e7eb;color:#39424d}
+#list tbody tr.recruitment-closed>td{background:transparent}
+#list tbody tr.recruitment-closed .data-cell[data-field="personalNotes"]{background:#dce0e5;border-left-color:#a0a8b1}
+#list tbody tr.recruitment-closed .cell-open:hover{background:#d3d8de}
+#list tbody tr.recruitment-closed .name{color:#394956}
+#list tbody tr.recruitment-closed.selected{outline:2px solid #87929f;outline-offset:-2px}
+.chip.recruitment-status{background:#d1d5db;color:#323b46;font-weight:700;border:1px solid #b4bbc4}
+
 main[hidden]{display:none!important}</style></head><body><div id="markerToolbar" inert class="marker-tools" role="group" aria-label="マーカー操作"><span class="marker-title">マーカー</span><button type="button" data-marker-mode="normal" aria-pressed="true">通常</button><button type="button" data-marker-mode="mark" aria-pressed="false">黄色マーカー</button><button type="button" data-marker-mode="erase" aria-pressed="false">消しゴム</button><span class="marker-hint">文字をドラッグしてマーク・消去（自動保存）</span></div>
 <header class="header"><div class="headrow"><div><h1>企業判断ノート</h1><div class="sub">求人検索・候補整理・選考管理　｜　愛知県中心</div></div></div><div id="storage" class="sub" aria-live="polite">この端末に保存します。サーバーには送信しません。</div></header>
 <main hidden inert>
