@@ -98,7 +98,7 @@ function allowed(){return !!root?.open&&!document.hidden&&!motion?.matches&&!doc
 async function rebuild(){
  if(!started||!allowed()||!initialize())return;
  const seq=++generation;
- const img=await loadMap();
+ const [img]=await Promise.all([loadMap(),globalThis.AtlasScene?.ready()]);
  if(seq!==generation||!started||!allowed()||!img)return;
  const rect=root.getBoundingClientRect(),w=Math.round(rect.width),h=Math.round(rect.height);
  if(w<1||h<1)return;
@@ -112,6 +112,7 @@ async function rebuild(){
   ctx.fillStyle='#0b171f';ctx.fillRect(0,0,w,h);
   ctx.save();ctx.translate(w*.78,h*.34);ctx.scale(w*.92,h*.9);
   const g=ctx.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'#315451');g.addColorStop(.27,'#183537');g.addColorStop(.51,'#10262e');g.addColorStop(.85,'#0b171f');g.addColorStop(1,'#0b171f');ctx.fillStyle=g;ctx.fillRect(-2,-2,4,4);ctx.restore();
+  globalThis.AtlasScene?.paint(ctx,w,h);
   ctx.lineWidth=1;
   for(let x=0;x<w;x+=52){ctx.strokeStyle='rgba(160,196,204,'+(.043*x/w)+')';ctx.beginPath();ctx.moveTo(x+.5,0);ctx.lineTo(x+.5,h);ctx.stroke()}
   const fade=ctx.createLinearGradient(0,0,w,0);fade.addColorStop(0,'rgba(160,196,204,0)');fade.addColorStop(1,'rgba(160,196,204,.043)');ctx.strokeStyle=fade;
