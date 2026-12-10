@@ -24,6 +24,7 @@ async function main(){
  await until(mainOpen+' && document.body.textContent.includes("ゲストモード｜このブラウザだけに保存")');
  await ev('Array.from(document.querySelectorAll("details")).find(d=>d.querySelector("summary")?.textContent.includes("アカウント・端末間同期")).open=true');
  await state(9001,true);await state(9002,false);
+ assert.equal(await ev('payload().data.every(r=>Object.hasOwn(payload().state,r.id))'),true);
  await ev('__switch("A")');await until(mainOpen+' && document.body.textContent.includes("管理者アカウント｜個別保存")');
  await state(9001,false);await state(9002,true);
  assert.equal(await ev('JSON.parse(localStorage.getItem(key)).state["9002"].memo'),'owner-only');

@@ -15,7 +15,10 @@ assert(!fs.existsSync('site/private-initial-data.json'));
 const states=JSON.parse(app.match(/const initialState=(\{[\s\S]*?\});/)[1]);
 const rows=JSON.parse(app.match(/const seed=(\[[\s\S]*?\]);/)[1]);
 assert(rows.length>=222);
-assert.equal(Object.keys(states).length,rows.length);
+// Research updates may append new public rows; activateProfile supplies a neutral state for every row.
+assert.equal(new Set(rows.map(r=>r.id)).size,rows.length);
+assert(Object.keys(states).every(id=>rows.some(r=>String(r.id)===id)));
+assert.match(app,/state:Object\.fromEntries\(seed\.map\(r=>\[r\.id,cleanState\(\{\}\)\]\)\)/);
 assert(Object.values(states).every(s=>s.rating==='未記入'&&s.decision==='未判断'&&s.progress==='未応募'&&!s.memo&&!s.appliedDate));
 assert(rows.every(x=>x.employment!=='応募済み'));
 assert.match(app,/JobSyncCore\.validateImport/);
