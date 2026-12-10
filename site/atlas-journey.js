@@ -7,7 +7,7 @@ const motion=window.matchMedia?.('(prefers-reduced-motion: reduce)');
 const DURATION=5000, REVEAL=4300, BIRD_END=1300, LINE_END=2100, CITY_START=1820;
 const NEAR=.75, FAR=145, PIXEL_BUDGET=900000;
 const MAX_FRAME_ADVANCE=120, MAX_STALL_CREDIT=3000;
-let ctx,w,h,f,cx,cy,camera,eye,sky,ground,routePoints,birdColor,budget,previousFrame,slowFrames,stallCredit;
+let ctx,w,h,f,cx,cy,camera,eye,sky,skyArt,arrivalPlate,arrivalPoint,ground,routePoints,birdColor,budget,previousFrame,slowFrames,stallCredit;
 let raf=0,begin=0,running=false,onComplete=null;
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const mix=(a,b,t)=>a+(b-a)*t;
@@ -49,7 +49,9 @@ for(let row=0;row<2;row++){
    building(row,x0,x1,z,z+depth,0,height,style);
    if(style===1||style===2){
     const setback=style===1?1.1:.45;
-    building(row,x0+setback,x1-setback,z+setback,z+depth-setback,height,height+(style===1?4.2:1.05),style,false);
+    const crown=height+(style===1?4.2:1.05);
+    building(row,x0+setback,x1-setback,z+setback,z+depth-setback,height,crown,style,false);
+    if(style===1)building(row,x0+1.7,x1-1.7,z+1.55,z+depth-1.55,crown,crown+2.2,style,false);
    }
    z+=depth+2.1+rnd()*3;
   }
@@ -88,26 +90,8 @@ function resize(){
  const scale=Math.min(devicePixelRatio||1,1.2,1560/w,950/h,Math.sqrt(budget/(w*h)));
  canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));
  ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
- sky=document.createElement('canvas');
- sky.width=canvas.width;sky.height=canvas.height;
- const paint=sky.getContext('2d',{alpha:false});
- paint.scale(sky.width/w,sky.height/h);
- const dusk=paint.createLinearGradient(0,0,0,h);
- dusk.addColorStop(0,'#071722');dusk.addColorStop(.37,'#203c48');
- dusk.addColorStop(.59,'#516b68');dusk.addColorStop(1,'#0b2630');
- paint.fillStyle=dusk;paint.fillRect(0,0,w,h);
- const glow=radial(paint,cx,cy,h*.69,[[0,'#e5c89480'],[.34,'#a3b6a747'],[1,'#738f8e00']]);
- paint.save();paint.translate(cx,cy);paint.scale(Math.max(1,w/h),.58);paint.translate(-cx,-cy);
- paint.fillStyle=glow;paint.fillRect(cx-h*.7,cy-h*.7,h*1.4,h*1.4);paint.restore();
- const grain=random(92);
- for(let i=0;i<36;i++){
-  const y=h*(.22+grain()*.44),x=grain()*w,radius=w*(.09+grain()*.28);
-  paint.save();paint.translate(x,y);paint.scale(1,.035+grain()*.035);
-  paint.fillStyle=radial(paint,0,0,radius,[[0,i%3?'#a5bdb419':'#102e4057'],[1,'#859f9800']]);
-  paint.fillRect(-radius,-radius,2*radius,2*radius);paint.restore();
- }
- const vignette=radial(paint,cx,cy,Math.hypot(cx,h*.56),[[.27,'#05121d00'],[1,'#050c1873']]);
- paint.fillStyle=vignette;paint.fillRect(0,0,w,h);
+ arrivalPlate=null;arrivalPoint=null;
+ prepareSky();
 
  ground=ctx.createLinearGradient(0,cy,0,h);
  ground.addColorStop(0,'#526e6e');ground.addColorStop(.27,'#233e48');ground.addColorStop(1,'#091c29');
@@ -122,6 +106,38 @@ function resize(){
   const u=(q-.5)*2;
   return [w*cubic(1.25,1.48,.51,.5,u),h*cubic(.24,.18,.26,.49,u)];
  });
+}
+function prepareSky(){
+ sky=document.createElement('canvas');
+ sky.width=canvas.width;sky.height=canvas.height;
+ const paint=sky.getContext('2d',{alpha:false});
+ paint.scale(sky.width/w,sky.height/h);
+ const dusk=paint.createLinearGradient(0,0,0,h);
+ dusk.addColorStop(0,'#071722');dusk.addColorStop(.37,'#203c48');
+ dusk.addColorStop(.59,'#516b68');dusk.addColorStop(1,'#0b2630');
+ paint.fillStyle=dusk;paint.fillRect(0,0,w,h);
+ paint.globalAlpha=.62;skyArt=globalThis.AtlasScene?.paintSky(paint,w,h);paint.globalAlpha=1;
+ const glow=radial(paint,cx,cy,h*.69,[[0,'#e5c89480'],[.34,'#a3b6a747'],[1,'#738f8e00']]);
+ paint.save();paint.translate(cx,cy);paint.scale(Math.max(1,w/h),.58);paint.translate(-cx,-cy);
+ paint.fillStyle=glow;paint.fillRect(cx-h*.7,cy-h*.7,h*1.4,h*1.4);paint.restore();
+ const grain=random(92);
+ for(let i=0;i<36;i++){
+  const y=h*(.22+grain()*.44),x=grain()*w,radius=w*(.09+grain()*.28);
+  paint.save();paint.translate(x,y);paint.scale(1,.035+grain()*.035);
+  paint.fillStyle=radial(paint,0,0,radius,[[0,i%3?'#a5bdb419':'#102e4057'],[1,'#859f9800']]);
+  paint.fillRect(-radius,-radius,2*radius,2*radius);paint.restore();
+ }
+ const vignette=radial(paint,cx,cy,Math.hypot(cx,h*.56),[[.27,'#05121d00'],[1,'#050c1873']]);
+ paint.fillStyle=vignette;paint.fillRect(0,0,w,h);
+
+}
+function prepareArrival(){
+ if(arrivalPlate||!globalThis.AtlasScene?.loaded())return;
+ const plate=document.createElement('canvas');plate.width=canvas.width;plate.height=canvas.height;
+ const paint=plate.getContext('2d',{alpha:false});
+ if(!paint)return;
+ paint.scale(plate.width/w,plate.height/h);
+ if(globalThis.AtlasScene.paint(paint,w,h))arrivalPlate=plate;
 }
 function flight(t){
  return t<BIRD_END?.5*(.7*t/BIRD_END+.3*(t/BIRD_END)**2):
@@ -213,6 +229,13 @@ function flat(x0,x1,y,near,far,fill){
 }
 function city(t){
  const p=clamp((t-LINE_END)/(REVEAL-LINE_END));
+ // Tilt towards the light in the arrival plate so the two avenues share a vanishing point.
+ if(t>3080&&!arrivalPoint)arrivalPoint=globalThis.AtlasScene?.arrivalPoint(w,h);
+ if(arrivalPoint){
+  const alignment=smooth((t-3080)/1230);
+  cx=mix(w*.5,arrivalPoint[0],alignment);
+  cy=mix(h*.49,arrivalPoint[1],alignment);
+ }
  camera=2+128*(.70*p+.30*smooth(p));eye=mix(13.8,4.4,smooth(p*1.3));
  const enter=smooth((t-CITY_START)/470);
  ctx.globalAlpha=enter;
@@ -220,6 +243,11 @@ function city(t){
  flat(-4.55,4.55,0,NEAR,FAR,'#102631');
  flat(-1.55,1.55,.008,NEAR,FAR,'#28414869');
  flat(-.33,.33,.012,NEAR,FAR,'#c8be8d12');
+ for(let i=0;i<7;i++){
+  const z=22+i*11-camera%11;
+  const drift=Math.sin(i*2.8)*1.8;
+  flat(drift-.12,drift+.12,.019,z,z+4.6,i%2?'#c1aa7460':'#8cb9b449');
+ }
  for(const sign of [-1,1]){
   const edge=sign*4.55,outer=sign*7.4;
   flat(edge,outer,.19,NEAR,FAR,'#365058');
@@ -241,6 +269,13 @@ function city(t){
   if(d>=NEAR){
    const x1=X(b.x0,near),x2=X(b.x1,near);
    ctx.fillStyle=front[fog];ctx.fillRect(x1,r,x2-x1,g-r);
+   if(d<67&&b.style===1){
+    const width=x2-x1;
+    ctx.fillStyle='#c5ac7424';
+    ctx.fillRect(x1+width*.14,r,width*.035,g-r);
+    ctx.fillRect(x1+width*.81,r,width*.035,g-r);
+    if(b.y0>0){ctx.fillStyle='#efbe7880';ctx.fillRect(x1+width*.17,r,width*.66,Math.min(2,(g-r)*.18))}
+   }
    if(d<48&&b.y0===0){
     ctx.fillStyle=glass[fog][0];
     const stride=(x2-x1)/5;
@@ -252,6 +287,12 @@ function city(t){
    }
   }
   ctx.beginPath();quad(n,g,xa,fg,xa,fr,n,r);ctx.fillStyle=side[fog];ctx.fill();
+  if(near<71&&b.y0===0){
+   const band=b.y1-(b.style===1?1.4:.42);
+   ctx.beginPath();
+   quad(n,Y(band,near),xa,Y(band,far),xa,Y(band+.17,far),n,Y(band+.17,near));
+   ctx.fillStyle=b.style===1?'#d7b87956':'#99b6ad4a';ctx.fill();
+  }
   if(b.y1<eye)flat(b.x0,b.x1,b.y1,near,far,top[fog]);
   if(near<(budget===PIXEL_BUDGET?76:49)){
    for(let group=0;group<2;group++){
@@ -278,7 +319,7 @@ function setUnderlying(disabled){
 function finish(reason,notify=true){
  if(!running)return;
  running=false;if(raf){cancelAnimationFrame(raf);raf=0}
- layer.hidden=true;layer.dataset.phase=reason;layer.style.opacity='1';sky=null;routePoints=null;
+ layer.hidden=true;layer.dataset.phase=reason;layer.style.opacity='1';sky=null;arrivalPlate=null;arrivalPoint=null;routePoints=null;
  root.classList.remove('atlas-journey-active','atlas-first-opening');
  setUnderlying(false);const cb=onComplete;onComplete=null;
  if(notify&&root.open){root.querySelector('#atlasStart')?.focus({preventScroll:true});cb?.()}
@@ -303,12 +344,21 @@ function frame(now){
    }
   }
   previousFrame=now;
+  if(t<450&&!skyArt&&globalThis.AtlasScene?.skyLoaded())prepareSky();
   ctx.drawImage(sky,0,0,w,h);
   const phase=t<BIRD_END?'bird':t<LINE_END?'line':t<REVEAL?'city':'reveal';
   const q=flight(t);
   if(t>=CITY_START)city(t);
   route(q,t);
   if(t<BIRD_END)bird(t,q);
+  if(t>=3880){
+   prepareArrival();
+   if(arrivalPlate){
+    ctx.globalAlpha=smooth((t-3880)/830);
+    ctx.drawImage(arrivalPlate,0,0,w,h);
+    ctx.globalAlpha=1;
+   }
+  }
   if(t>=REVEAL){
    if(layer.dataset.phase!=='reveal')root.classList.remove('atlas-first-opening');
    layer.style.opacity=String(1-smooth((t-REVEAL)/(DURATION-REVEAL)));
