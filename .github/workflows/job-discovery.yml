@@ -1,0 +1,47 @@
+name: Daily public job discovery
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 20 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'tools/job-discovery.cjs'
+      - 'tools/job-discovery.test.cjs'
+      - 'config/job-discovery-sources.json'
+      - '.github/workflows/job-discovery.yml'
+permissions:
+  contents: write
+concurrency:
+  group: daily-public-job-discovery
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test safe discovery and deduplication
+        run: node --test tools/job-discovery.test.cjs
+      - name: Collect documented public job feeds
+        run: node tools/job-discovery.cjs
+      - name: Save candidate-only audit artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: job-discovery
+          path: reports/job-discovery-latest.json
+          retention-days: 14
+      - name: Publish candidate queue only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- reports/job-discovery-latest.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update public job discovery candidate queue"
+          git pull --rebase origin main
+          git push origin HEAD:main
