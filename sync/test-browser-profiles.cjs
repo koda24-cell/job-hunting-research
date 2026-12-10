@@ -51,7 +51,7 @@ async function main(){
  assert.equal(await ev('document.querySelectorAll(".atlas-ripple").length'),8,'bounded ripple pool');
  await ev('document.getElementById("careerIntro").dispatchEvent(new PointerEvent("pointermove",{pointerType:"mouse",clientX:180,clientY:120}))');
  assert.equal(await ev('document.querySelectorAll(".atlas-ripple")[0].getAnimations().length'),1,'pointer movement emits ripple');
- assert.equal(await ev('document.querySelectorAll(".atlas-ripple")[0].getAnimations()[0].effect.getKeyframes()[0].transform.includes("180px,120px")'),true,'ripple follows pointer');
+ assert.equal(await ev('document.querySelectorAll(".atlas-ripple")[0].getAnimations()[0].effect.getKeyframes()[0].transform.split(" ").join("").includes("180px,120px")'),true,'ripple follows pointer');
  await ev('(()=>{for(let i=0;i<100;i++)document.getElementById("careerIntro").dispatchEvent(new PointerEvent("pointermove",{pointerType:"mouse",clientX:200+i,clientY:140}))})()');
  assert.equal(await ev('document.querySelectorAll(".atlas-ripple").length'),8,'rapid movement cannot grow pool');
  await navigateAtlas('atlasStart','jobs','desktop jobs');
