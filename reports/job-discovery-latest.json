@@ -1,0 +1,824 @@
+{
+  "date": "2026-12-10",
+  "sourceSha256": "d865efe3cac69e2f6e33caf093938ff08da52fe4016599ea07c928b495e9c2f6",
+  "registered": 335,
+  "sourceResults": [
+    {
+      "provider": "greenhouse",
+      "token": "tangogameworks",
+      "company": "Tango Gameworks",
+      "status": "ok",
+      "http": null,
+      "elapsedMs": 116,
+      "matching": 3
+    },
+    {
+      "provider": "lever",
+      "token": "mujininc",
+      "company": "Mujin",
+      "status": "ok",
+      "http": null,
+      "elapsedMs": 93,
+      "matching": 6
+    },
+    {
+      "provider": "greenhouse",
+      "token": "siei",
+      "company": "Sony Interactive Entertainment",
+      "status": "ok",
+      "http": null,
+      "elapsedMs": 86,
+      "matching": 5
+    },
+    {
+      "provider": "lever",
+      "token": "limitbreak",
+      "company": "Limit Break",
+      "status": "ok",
+      "http": null,
+      "elapsedMs": 179,
+      "matching": 0
+    },
+    {
+      "provider": "greenhouse",
+      "token": "hasbro",
+      "company": "Hasbro",
+      "status": "ok",
+      "http": null,
+      "elapsedMs": 89,
+      "matching": 1
+    },
+    {
+      "provider": "lever",
+      "token": "arcteryx.com",
+      "company": "Arc'teryx",
+      "status": "ok",
+      "http": null,
+      "elapsedMs": 149,
+      "matching": 1
+    },
+    {
+      "provider": "greenhouse",
+      "token": "joblist",
+      "company": "SkyDrive",
+      "status": "ok",
+      "http": null,
+      "elapsedMs": 65,
+      "matching": 4
+    },
+    {
+      "provider": "lever",
+      "token": "cic",
+      "company": "CIC",
+      "status": "ok",
+      "http": null,
+      "elapsedMs": 25,
+      "matching": 0
+    },
+    {
+      "provider": "greenhouse",
+      "token": "wpp",
+      "company": "WPP",
+      "status": "ok",
+      "http": null,
+      "elapsedMs": 130,
+      "matching": 2
+    },
+    {
+      "provider": "greenhouse",
+      "token": "casetify",
+      "company": "CASETiFY",
+      "status": "ok",
+      "http": null,
+      "elapsedMs": 57,
+      "matching": 0
+    },
+    {
+      "provider": "greenhouse",
+      "token": "glance",
+      "company": "Glance",
+      "status": "ok",
+      "http": null,
+      "elapsedMs": 52,
+      "matching": 1
+    }
+  ],
+  "candidates": [
+    {
+      "key": "greenhouse:siei:6135972004",
+      "company": "Sony Interactive Entertainment",
+      "title": "ゲームデザイナー・Game Designer/Team ASOBI",
+      "location": "Japan, Tokyo / JPN-Tokyo-Shibaura Crystal Shinagawa Konan",
+      "regions": [
+        "東京"
+      ],
+      "rank": 2,
+      "url": "https://job-boards.greenhouse.io/siei/jobs/6135972004",
+      "board": "https://job-boards.greenhouse.io/siei",
+      "updatedAt": "2026-12-02T13:30:45-05:00",
+      "employment": null,
+      "hints": {
+        "monthlyJPY": null,
+        "annualDays": null,
+        "fixedOvertimeHours": null,
+        "experienceRequiredHint": false,
+        "inexperiencedHint": false,
+        "employmentHint": "正社員という記載あり",
+        "bodyHash": "7c6a3f649ad4cefe194367e251567f88c58f3bef5bc7e55a72e71afa8cd62406",
+        "bodyCharacters": 4743
+      },
+      "status": "needs_external_review",
+      "changed": null,
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10"
+    },
+    {
+      "key": "greenhouse:glance:8020128",
+      "company": "Glance",
+      "title": "Senior Visual Designer, Glance AI - Tokyo - Japan",
+      "location": "Tokyo / Tokyo, Japan",
+      "regions": [
+        "東京"
+      ],
+      "rank": 3,
+      "url": "https://job-boards.greenhouse.io/glance/jobs/8020128",
+      "board": "https://job-boards.greenhouse.io/glance",
+      "updatedAt": "2026-12-01T02:06:08-05:00",
+      "employment": null,
+      "hints": {
+        "monthlyJPY": null,
+        "annualDays": null,
+        "fixedOvertimeHours": null,
+        "experienceRequiredHint": false,
+        "inexperiencedHint": false,
+        "employmentHint": null,
+        "bodyHash": "fb4f67a4e85ac7b73e3a38453d0a7023ae043d11fce7c8994ba4393a571f3c09",
+        "bodyCharacters": 7508
+      },
+      "status": "needs_external_review",
+      "changed": null,
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10"
+    },
+    {
+      "key": "greenhouse:joblist:5073939101",
+      "company": "SkyDrive",
+      "title": "業務委託｜グラフィックデザイナー（PR・ブランドコミュニケーション）",
+      "location": "Japan / 豊山町, Aichi, Japan",
+      "regions": [
+        "愛知"
+      ],
+      "rank": 3,
+      "url": "https://job-boards.eu.greenhouse.io/joblist/jobs/5073939101",
+      "board": "https://job-boards.greenhouse.io/joblist",
+      "updatedAt": "2026-12-09T20:55:04-05:00",
+      "employment": null,
+      "hints": {
+        "monthlyJPY": null,
+        "annualDays": null,
+        "fixedOvertimeHours": null,
+        "experienceRequiredHint": false,
+        "inexperiencedHint": false,
+        "employmentHint": null,
+        "bodyHash": "ccccb1dd3c98783419312eefc8c1b4610544c8e95183e8218ee1afe0f1734797",
+        "bodyCharacters": 1454
+      },
+      "status": "needs_external_review",
+      "changed": null,
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10"
+    },
+    {
+      "key": "greenhouse:siei:6231855004",
+      "company": "Sony Interactive Entertainment",
+      "title": "開発サポートエンジニア（グラフィックス担当）",
+      "location": "Tokyo, Japan / JPN-Tokyo-Shibaura Crystal Shinagawa Konan",
+      "regions": [
+        "東京"
+      ],
+      "rank": 3,
+      "url": "https://job-boards.greenhouse.io/siei/jobs/6231855004",
+      "board": "https://job-boards.greenhouse.io/siei",
+      "updatedAt": "2026-12-02T13:30:45-05:00",
+      "employment": null,
+      "hints": {
+        "monthlyJPY": null,
+        "annualDays": null,
+        "fixedOvertimeHours": null,
+        "experienceRequiredHint": false,
+        "inexperiencedHint": false,
+        "employmentHint": null,
+        "bodyHash": "7afdc70584e46cf1e60d7634f76ba8369ae4ca9d49a575f90b6f6909efdf41c8",
+        "bodyCharacters": 2719
+      },
+      "status": "needs_external_review",
+      "changed": null,
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10"
+    },
+    {
+      "key": "greenhouse:hasbro:4531820009",
+      "company": "Hasbro",
+      "title": "Art Director, Collectibility",
+      "location": "Tokyo / Japan",
+      "regions": [
+        "東京"
+      ],
+      "rank": 4,
+      "url": "https://job-boards.greenhouse.io/hasbro/jobs/4531820009",
+      "board": "https://job-boards.greenhouse.io/hasbro",
+      "updatedAt": "2026-12-08T03:05:08-05:00",
+      "employment": null,
+      "hints": {
+        "monthlyJPY": null,
+        "annualDays": null,
+        "fixedOvertimeHours": null,
+        "experienceRequiredHint": false,
+        "inexperiencedHint": false,
+        "employmentHint": null,
+        "bodyHash": "f7ba1f53c88836c14e225a09ee068ef2e4115a84dce7b105421854f652895862",
+        "bodyCharacters": 6786
+      },
+      "status": "needs_external_review",
+      "changed": null,
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10"
+    },
+    {
+      "key": "greenhouse:siei:6138372004",
+      "company": "Sony Interactive Entertainment",
+      "title": "3Dアーティスト・3D Artist/Team ASOBI",
+      "location": "Japan, Tokyo / JPN-Tokyo-Shibaura Crystal Shinagawa Konan",
+      "regions": [
+        "東京"
+      ],
+      "rank": 4,
+      "url": "https://job-boards.greenhouse.io/siei/jobs/6138372004",
+      "board": "https://job-boards.greenhouse.io/siei",
+      "updatedAt": "2026-12-02T13:30:45-05:00",
+      "employment": null,
+      "hints": {
+        "monthlyJPY": null,
+        "annualDays": null,
+        "fixedOvertimeHours": null,
+        "experienceRequiredHint": false,
+        "inexperiencedHint": false,
+        "employmentHint": "正社員という記載あり",
+        "bodyHash": "0d03f98f13e41935e4ac28a1dd0e53c47189107f695f78fefa0f3d886c903f09",
+        "bodyCharacters": 4566
+      },
+      "status": "needs_external_review",
+      "changed": null,
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10"
+    },
+    {
+      "key": "greenhouse:siei:6127308004",
+      "company": "Sony Interactive Entertainment",
+      "title": "3Dエンバイロメントアーティスト [ミッドキャリア]・3D Environmental Artist [Mid-career]/Team ASOBI",
+      "location": "Tokyo, Japan / JPN-Tokyo-Shibaura Crystal Shinagawa Konan",
+      "regions": [
+        "東京"
+      ],
+      "rank": 4,
+      "url": "https://job-boards.greenhouse.io/siei/jobs/6127308004",
+      "board": "https://job-boards.greenhouse.io/siei",
+      "updatedAt": "2026-12-02T13:30:45-05:00",
+      "employment": null,
+      "hints": {
+        "monthlyJPY": null,
+        "annualDays": null,
+        "fixedOvertimeHours": null,
+        "experienceRequiredHint": true,
+        "inexperiencedHint": false,
+        "employmentHint": "正社員という記載あり",
+        "bodyHash": "d5bec8be9d760aaa36b40b86f777a5cf543466c04cac6d401cdf13e494fd9638",
+        "bodyCharacters": 5336
+      },
+      "status": "needs_external_review",
+      "changed": null,
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10"
+    },
+    {
+      "key": "greenhouse:tangogameworks:7899136002",
+      "company": "Tango Gameworks",
+      "title": "[Tango Gameworks] シニアアニメーター",
+      "location": "Tokyo / Tokyo",
+      "regions": [
+        "東京"
+      ],
+      "rank": 4,
+      "url": "https://job-boards.greenhouse.io/tangogameworks/jobs/7899136002",
+      "board": "https://job-boards.greenhouse.io/tangogameworks",
+      "updatedAt": "2026-10-30T06:20:49-04:00",
+      "employment": null,
+      "hints": {
+        "monthlyJPY": 500000,
+        "annualDays": null,
+        "fixedOvertimeHours": 45,
+        "experienceRequiredHint": false,
+        "inexperiencedHint": false,
+        "employmentHint": "正社員という記載あり",
+        "bodyHash": "153e41fe734d69b5cf20c0dcfce535a2dd15ea1f11e9f6e7aa1c938ea15d6c4d",
+        "bodyCharacters": 2070
+      },
+      "status": "needs_external_review",
+      "changed": null,
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10"
+    },
+    {
+      "key": "greenhouse:tangogameworks:8617316002",
+      "company": "Tango Gameworks",
+      "title": "[Tango Gameworks] テクニカルアニメーター",
+      "location": "Tokyo / Tokyo",
+      "regions": [
+        "東京"
+      ],
+      "rank": 4,
+      "url": "https://job-boards.greenhouse.io/tangogameworks/jobs/8617316002",
+      "board": "https://job-boards.greenhouse.io/tangogameworks",
+      "updatedAt": "2026-10-30T06:20:49-04:00",
+      "employment": null,
+      "hints": {
+        "monthlyJPY": 500000,
+        "annualDays": null,
+        "fixedOvertimeHours": 45,
+        "experienceRequiredHint": false,
+        "inexperiencedHint": false,
+        "employmentHint": "正社員という記載あり",
+        "bodyHash": "f1483b571a4549dd56d164caa24f7e3d88aaa1b5a9eb3c7f373a614ad9bf5b04",
+        "bodyCharacters": 2339
+      },
+      "status": "needs_external_review",
+      "changed": null,
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10"
+    },
+    {
+      "key": "lever:arcteryx.com:8f0c395e-4183-471d-a8fe-6c872730e839",
+      "company": "Arc'teryx",
+      "title": "Senior Designer, Veilance Women’s, Tokyo Creation Centre (TCC)",
+      "location": "Tokyo / Tokyo",
+      "regions": [
+        "東京"
+      ],
+      "rank": 5,
+      "url": "https://jobs.lever.co/arcteryx.com/8f0c395e-4183-471d-a8fe-6c872730e839",
+      "board": "https://jobs.lever.co/arcteryx.com",
+      "updatedAt": null,
+      "employment": "Full-time",
+      "hints": {
+        "monthlyJPY": null,
+        "annualDays": null,
+        "fixedOvertimeHours": null,
+        "experienceRequiredHint": false,
+        "inexperiencedHint": false,
+        "employmentHint": null,
+        "bodyHash": "d5bfcbff6853e2b6637d85fa5d5be83a6f564b9f167e8474b8ecc9aeed466f58",
+        "bodyCharacters": 7182
+      },
+      "status": "needs_external_review",
+      "changed": null,
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10"
+    },
+    {
+      "key": "lever:mujininc:05f4a89a-d721-431d-8e94-70a085b7389f",
+      "company": "Mujin",
+      "title": "オートメーションデザイナー / 設備導入の経験を、次世代の自動化構想へ",
+      "location": "Tokyo, Japan (MJPN) / Tokyo, Japan (MJPN) / Okazaki, Aichi, Japan (MJPN)",
+      "regions": [
+        "愛知",
+        "東京"
+      ],
+      "rank": 5,
+      "url": "https://jobs.lever.co/mujininc/05f4a89a-d721-431d-8e94-70a085b7389f",
+      "board": "https://jobs.lever.co/mujininc/",
+      "updatedAt": null,
+      "employment": "Full-Time (日本語)",
+      "hints": {
+        "monthlyJPY": null,
+        "annualDays": null,
+        "fixedOvertimeHours": null,
+        "experienceRequiredHint": false,
+        "inexperiencedHint": false,
+        "employmentHint": null,
+        "bodyHash": "e17de8f035ecfae76406740ffdab01ad910a203d50acd9e7df34444b3eac2ad4",
+        "bodyCharacters": 2438
+      },
+      "status": "needs_external_review",
+      "changed": null,
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10"
+    },
+    {
+      "key": "lever:mujininc:6ffcb85f-e56f-42da-b621-151a5a0da735",
+      "company": "Mujin",
+      "title": "ビジュアルデザイナー｜世界最先端のフィジカルAI企業のブランドを創る",
+      "location": "Tokyo, Japan (MJPN) / Tokyo, Japan (MJPN)",
+      "regions": [
+        "東京"
+      ],
+      "rank": 5,
+      "url": "https://jobs.lever.co/mujininc/6ffcb85f-e56f-42da-b621-151a5a0da735",
+      "board": "https://jobs.lever.co/mujininc/",
+      "updatedAt": null,
+      "employment": "Full-Time (日本語)",
+      "hints": {
+        "monthlyJPY": null,
+        "annualDays": null,
+        "fixedOvertimeHours": null,
+        "experienceRequiredHint": false,
+        "inexperiencedHint": false,
+        "employmentHint": null,
+        "bodyHash": "5bf1ac742da95885d6a148ff514bad99b331672f9256045b82e401401232c83a",
+        "bodyCharacters": 3397
+      },
+      "status": "needs_external_review",
+      "changed": null,
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10"
+    },
+    {
+      "key": "lever:mujininc:f70750e2-4490-4838-9bfd-5f34f4a12630",
+      "company": "Mujin",
+      "title": "マニュファクチャリングイノベーションデザイナー / 生産技術で培った工程設計力を、多業界の工場改革へ",
+      "location": "Tokyo, Japan (MJPN) / Tokyo, Japan (MJPN) / Okazaki, Aichi, Japan (MJPN)",
+      "regions": [
+        "愛知",
+        "東京"
+      ],
+      "rank": 5,
+      "url": "https://jobs.lever.co/mujininc/f70750e2-4490-4838-9bfd-5f34f4a12630",
+      "board": "https://jobs.lever.co/mujininc/",
+      "updatedAt": null,
+      "employment": "Full-Time (日本語)",
+      "hints": {
+        "monthlyJPY": null,
+        "annualDays": null,
+        "fixedOvertimeHours": null,
+        "experienceRequiredHint": false,
+        "inexperiencedHint": false,
+        "employmentHint": null,
+        "bodyHash": "4178b478f54ece97e4c63d418549e95bf26e1af5fc3252abf0459093fb59b2f9",
+        "bodyCharacters": 2389
+      },
+      "status": "needs_external_review",
+      "changed": null,
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10"
+    },
+    {
+      "key": "greenhouse:siei:5978438004",
+      "company": "Sony Interactive Entertainment",
+      "title": "商品企画/プロダクトマネージャー（PlayStationハードウェア領域）",
+      "location": "Japan, Tokyo / JPN-Tokyo-Sony City",
+      "regions": [
+        "東京"
+      ],
+      "rank": 5,
+      "url": "https://job-boards.greenhouse.io/siei/jobs/5978438004",
+      "board": "https://job-boards.greenhouse.io/siei",
+      "updatedAt": "2026-12-02T13:30:45-05:00",
+      "employment": null,
+      "hints": {
+        "monthlyJPY": null,
+        "annualDays": null,
+        "fixedOvertimeHours": null,
+        "experienceRequiredHint": false,
+        "inexperiencedHint": false,
+        "employmentHint": null,
+        "bodyHash": "a8c9fa9f34f4bc83fc3fdd5cf45650cae58c8df7642da11a3012ca6ddfcdb434",
+        "bodyCharacters": 3404
+      },
+      "status": "needs_external_review",
+      "changed": null,
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10"
+    },
+    {
+      "key": "greenhouse:tangogameworks:8497775002",
+      "company": "Tango Gameworks",
+      "title": "[Tango Gameworks] シニアエンバイロメントデザイナー",
+      "location": "Tokyo / Tokyo",
+      "regions": [
+        "東京"
+      ],
+      "rank": 5,
+      "url": "https://job-boards.greenhouse.io/tangogameworks/jobs/8497775002",
+      "board": "https://job-boards.greenhouse.io/tangogameworks",
+      "updatedAt": "2026-10-30T06:20:49-04:00",
+      "employment": null,
+      "hints": {
+        "monthlyJPY": 500000,
+        "annualDays": null,
+        "fixedOvertimeHours": 45,
+        "experienceRequiredHint": false,
+        "inexperiencedHint": false,
+        "employmentHint": "正社員という記載あり",
+        "bodyHash": "862064ef0504d17146a0f7fe5a9b4c7bcaf2344f6a6e3c949246d4e9136ba4a7",
+        "bodyCharacters": 2360
+      },
+      "status": "needs_external_review",
+      "changed": null,
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10"
+    },
+    {
+      "key": "greenhouse:wpp:8358145002",
+      "company": "WPP",
+      "title": "Landor | Senior Designer, Japan",
+      "location": "Tokyo, Japan / Japan ",
+      "regions": [
+        "東京"
+      ],
+      "rank": 5,
+      "url": "https://job-boards.greenhouse.io/wpp/jobs/8358145002",
+      "board": "https://job-boards.greenhouse.io/wpp",
+      "updatedAt": "2026-11-10T09:50:34-05:00",
+      "employment": null,
+      "hints": {
+        "monthlyJPY": null,
+        "annualDays": null,
+        "fixedOvertimeHours": null,
+        "experienceRequiredHint": false,
+        "inexperiencedHint": false,
+        "employmentHint": null,
+        "bodyHash": "572948f7d3d0b7f704ac0ed0e489a8f609ce41c3c34191e9f8a46ad28a683905",
+        "bodyCharacters": 4378
+      },
+      "status": "needs_external_review",
+      "changed": null,
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10"
+    },
+    {
+      "key": "greenhouse:wpp:8932842002",
+      "company": "WPP",
+      "title": "WPP Production | Freelance Print Production Manager",
+      "location": "Tokyo, Japan / Japan ",
+      "regions": [
+        "東京"
+      ],
+      "rank": 5,
+      "url": "https://job-boards.greenhouse.io/wpp/jobs/8932842002",
+      "board": "https://job-boards.greenhouse.io/wpp",
+      "updatedAt": "2026-11-16T23:12:46-05:00",
+      "employment": null,
+      "hints": {
+        "monthlyJPY": null,
+        "annualDays": null,
+        "fixedOvertimeHours": null,
+        "experienceRequiredHint": false,
+        "inexperiencedHint": false,
+        "employmentHint": null,
+        "bodyHash": "6600cb36c3a5107bf66ca07f54313939ac8ea2d31429a1db1778857f7a31b523",
+        "bodyCharacters": 3308
+      },
+      "status": "needs_external_review",
+      "changed": null,
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10"
+    },
+    {
+      "key": "lever:mujininc:5f1f45d4-9395-4c19-854f-51972e5d230e",
+      "company": "Mujin",
+      "title": "Electronics Design Engineer for Industrial Robot Control Unit",
+      "location": "Tokyo, Japan (MJHQ) / Tokyo, Japan (MJHQ)",
+      "regions": [
+        "東京"
+      ],
+      "rank": 6,
+      "url": "https://jobs.lever.co/mujininc/5f1f45d4-9395-4c19-854f-51972e5d230e",
+      "board": "https://jobs.lever.co/mujininc/",
+      "updatedAt": null,
+      "employment": "Full-Time (English)",
+      "hints": {
+        "monthlyJPY": null,
+        "annualDays": null,
+        "fixedOvertimeHours": null,
+        "experienceRequiredHint": true,
+        "inexperiencedHint": false,
+        "employmentHint": null,
+        "bodyHash": "180407f2782d302b92b7eb5f84749d84b1f2eea21f2f7df88435382b8015aad9",
+        "bodyCharacters": 5501
+      },
+      "status": "needs_external_review",
+      "changed": null,
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10"
+    },
+    {
+      "key": "lever:mujininc:68221b12-f108-49b5-a2a3-b6b36649557d",
+      "company": "Mujin",
+      "title": "マニュファクチャリングイノベーションアーキテクト / 生産技術の経験を、工場全体の未来を描く力へ",
+      "location": "Tokyo, Japan (MJPN) / Tokyo, Japan (MJPN) / Okazaki, Aichi, Japan (MJPN)",
+      "regions": [
+        "愛知",
+        "東京"
+      ],
+      "rank": 6,
+      "url": "https://jobs.lever.co/mujininc/68221b12-f108-49b5-a2a3-b6b36649557d",
+      "board": "https://jobs.lever.co/mujininc/",
+      "updatedAt": null,
+      "employment": "Full-Time (日本語)",
+      "hints": {
+        "monthlyJPY": null,
+        "annualDays": null,
+        "fixedOvertimeHours": null,
+        "experienceRequiredHint": false,
+        "inexperiencedHint": false,
+        "employmentHint": null,
+        "bodyHash": "6edc78ff52ba9283cd1eab702ba0c16af77fd12375856acecb938aeb4d2987fd",
+        "bodyCharacters": 2412
+      },
+      "status": "needs_external_review",
+      "changed": null,
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10"
+    },
+    {
+      "key": "lever:mujininc:50d17f99-bf77-4f60-9e3c-b064edcc80a5",
+      "company": "Mujin",
+      "title": "機械設計 - 最新鋭のロボットハンド設計を通じて、産業自動化を加速させる！累計資金調達額596億円！IPO準備中",
+      "location": "Tokyo, Japan (MJPN) / Tokyo, Japan (MJPN)",
+      "regions": [
+        "東京"
+      ],
+      "rank": 6,
+      "url": "https://jobs.lever.co/mujininc/50d17f99-bf77-4f60-9e3c-b064edcc80a5",
+      "board": "https://jobs.lever.co/mujininc/",
+      "updatedAt": null,
+      "employment": "Full-Time (日本語)",
+      "hints": {
+        "monthlyJPY": null,
+        "annualDays": null,
+        "fixedOvertimeHours": null,
+        "experienceRequiredHint": false,
+        "inexperiencedHint": false,
+        "employmentHint": null,
+        "bodyHash": "048c1f34034d28612ef4b2bf118b0ae0aa43e58632a82dc080bb150d5a8d8948",
+        "bodyCharacters": 2524
+      },
+      "status": "needs_external_review",
+      "changed": null,
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10"
+    },
+    {
+      "key": "greenhouse:joblist:4776115101",
+      "company": "SkyDrive",
+      "title": "Aerodynamic Design Engineer",
+      "location": "Aichi / 豊山町, Aichi, Japan",
+      "regions": [
+        "愛知"
+      ],
+      "rank": 6,
+      "url": "https://job-boards.eu.greenhouse.io/joblist/jobs/4776115101",
+      "board": "https://job-boards.greenhouse.io/joblist",
+      "updatedAt": "2026-11-04T23:56:01-05:00",
+      "employment": null,
+      "hints": {
+        "monthlyJPY": null,
+        "annualDays": null,
+        "fixedOvertimeHours": null,
+        "experienceRequiredHint": false,
+        "inexperiencedHint": false,
+        "employmentHint": null,
+        "bodyHash": "95a11d5b9d8e0d50ed5cdc3740ed50a26d66e18c9846e14f2be5825c65dd39b4",
+        "bodyCharacters": 5332
+      },
+      "status": "needs_external_review",
+      "changed": null,
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10"
+    },
+    {
+      "key": "greenhouse:joblist:4778309101",
+      "company": "SkyDrive",
+      "title": "Senior Structure Design Engineer",
+      "location": "Aichi / 豊山町, Aichi, Japan",
+      "regions": [
+        "愛知"
+      ],
+      "rank": 6,
+      "url": "https://job-boards.eu.greenhouse.io/joblist/jobs/4778309101",
+      "board": "https://job-boards.greenhouse.io/joblist",
+      "updatedAt": "2026-11-04T23:56:01-05:00",
+      "employment": null,
+      "hints": {
+        "monthlyJPY": null,
+        "annualDays": null,
+        "fixedOvertimeHours": null,
+        "experienceRequiredHint": false,
+        "inexperiencedHint": false,
+        "employmentHint": null,
+        "bodyHash": "429724c7c0a9774249fc063e57696fc1968d7639ba873290e935214447fe4837",
+        "bodyCharacters": 4972
+      },
+      "status": "needs_external_review",
+      "changed": null,
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10"
+    },
+    {
+      "key": "greenhouse:joblist:4651900101",
+      "company": "SkyDrive",
+      "title": "空飛ぶクルマの生産技術担当",
+      "location": "Iwata, Shizuoka / 磐田市, Shizuoka, Japan / 豊山町, Aichi, Japan",
+      "regions": [
+        "愛知"
+      ],
+      "rank": 6,
+      "url": "https://job-boards.eu.greenhouse.io/joblist/jobs/4651900101",
+      "board": "https://job-boards.greenhouse.io/joblist",
+      "updatedAt": "2026-11-04T23:56:01-05:00",
+      "employment": null,
+      "hints": {
+        "monthlyJPY": 454000,
+        "annualDays": null,
+        "fixedOvertimeHours": 45,
+        "experienceRequiredHint": false,
+        "inexperiencedHint": false,
+        "employmentHint": "正社員という記載あり",
+        "bodyHash": "ccd045cddf072871ad8d78e0143ef425802b526cdaa070b41aadb1d126415fde",
+        "bodyCharacters": 1786
+      },
+      "status": "needs_external_review",
+      "changed": null,
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10"
+    }
+  ],
+  "existingReview": [],
+  "queues": {
+    "愛知": {
+      "target": 10,
+      "candidateJobs": 7,
+      "distinctCompanies": 2,
+      "firstPass": [
+        "greenhouse:joblist:5073939101",
+        "lever:mujininc:05f4a89a-d721-431d-8e94-70a085b7389f"
+      ],
+      "shortfall": 8,
+      "manualSearchQueries": [
+        "愛知 イラストレーター キャラクターデザイン 第二新卒 採用",
+        "愛知 ゲーム 2D UI デザイナー ポートフォリオ 採用",
+        "愛知 グッズ 企画 デザイナー 未経験 正社員",
+        "愛知 グラフィック DTP Illustrator デザイナー 正社員",
+        "愛知 Live2D 3DCG 映像制作 採用",
+        "愛知 Web制作 印刷 制版 デザイン 求人",
+        "愛知 CAD 機械設計 生産技術 第二新卒 正社員"
+      ]
+    },
+    "東京": {
+      "target": 10,
+      "candidateJobs": 19,
+      "distinctCompanies": 7,
+      "firstPass": [
+        "greenhouse:siei:6135972004",
+        "greenhouse:glance:8020128",
+        "greenhouse:hasbro:4531820009",
+        "greenhouse:tangogameworks:7899136002",
+        "lever:arcteryx.com:8f0c395e-4183-471d-a8fe-6c872730e839",
+        "greenhouse:wpp:8358145002"
+      ],
+      "shortfall": 4,
+      "manualSearchQueries": [
+        "東京 イラストレーター キャラクターデザイン 第二新卒 採用",
+        "東京 ゲーム 2D UI デザイナー ポートフォリオ 採用",
+        "東京 グッズ 企画 デザイナー 未経験 正社員",
+        "東京 グラフィック DTP Illustrator デザイナー 正社員",
+        "東京 Live2D 3DCG 映像制作 採用",
+        "東京 Web制作 印刷 制版 デザイン 求人",
+        "東京 CAD 機械設計 生産技術 第二新卒 正社員"
+      ]
+    },
+    "大阪": {
+      "target": 10,
+      "candidateJobs": 0,
+      "distinctCompanies": 0,
+      "firstPass": [],
+      "shortfall": 10,
+      "manualSearchQueries": [
+        "大阪 イラストレーター キャラクターデザイン 第二新卒 採用",
+        "大阪 ゲーム 2D UI デザイナー ポートフォリオ 採用",
+        "大阪 グッズ 企画 デザイナー 未経験 正社員",
+        "大阪 グラフィック DTP Illustrator デザイナー 正社員",
+        "大阪 Live2D 3DCG 映像制作 採用",
+        "大阪 Web制作 印刷 制版 デザイン 求人",
+        "大阪 CAD 機械設計 生産技術 第二新卒 正社員"
+      ]
+    }
+  },
+  "counts": {
+    "sources": 11,
+    "sourcesOK": 11,
+    "candidateJobs": 23,
+    "distinctNewCompanyNames": 8,
+    "existingReview": 0
+  },
+  "limitations": "Published feed results are candidates only. Company identity, exact region, qualifications, salary and active status require independent review. No new jobs are registered automatically. No full text or personal state is saved. Coverage limited to configured public APIs; broader searches require GPT public web search."
+}
