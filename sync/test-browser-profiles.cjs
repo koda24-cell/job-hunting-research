@@ -1,7 +1,7 @@
 // Real Chromium, synthetic auth and snapshots only. Never contact a live account.
 const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),cp=require('node:child_process');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms)),dir=fs.mkdtempSync(path.join(os.tmpdir(),'job-profile-browser-'));
-const chrome=cp.spawn('google-chrome',['--headless','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--remote-debugging-port=0','--user-data-dir='+dir,'about:blank'],{stdio:'ignore'});
+const chrome=cp.spawn('google-chrome',['--headless','--no-sandbox','--disable-dev-shm-usage','--enable-unsafe-swiftshader','--use-angle=swiftshader','--remote-debugging-port=0','--user-data-dir='+dir,'about:blank'],{stdio:'ignore'});
 const A='00000000-0000-4000-8000-000000000001',B='00000000-0000-4000-8000-000000000002';
 const fixture="(()=>{\n const A='00000000-0000-4000-8000-000000000001', B='00000000-0000-4000-8000-000000000002';\n const project='https://wxzucdupqyiyhxnvyfdb.supabase.co', snap=(id,memo)=>({version:2,data:[{id,name:'synthetic '+memo}],state:{[id]:{memo}},savedSearches:[],decisionHistory:[]});\n const guest='job-notebook:profiles:v1:'+encodeURIComponent('guest')+':data';\n localStorage.setItem(guest,JSON.stringify(snap(9001,'guest-only')));\n localStorage.setItem('job-judgment-v2',JSON.stringify(snap(9002,'owner-only')));\n localStorage.setItem('job-sync-v1-meta',JSON.stringify({owner:project+'|'+A,revision:6,hash:'fixture'}));\n let current=null,callback=null;const cloud=new Map();window.__savedB=false;window.__savedOwner=false;window.confirm=()=>true;\n const session=()=>current?{user:{id:current}}:null;\n window.__switch=name=>{current=name==='A'?A:name==='B'?B:null;callback?.(current?'SIGNED_IN':'SIGNED_OUT',session());};\n const auth={onAuthStateChange:fn=>{callback=fn},getSession:async()=>({data:{session:session()},error:null}),getUser:async()=>({data:{user:current?{id:current}:null},error:null}),signOut:async()=>{window.__switch(null);return {error:null}},signInWithPassword:async()=>({data:{session:session()},error:null})};\n const rpc=async(name,args)=>{\n  if(args.p_owner!==current)return {data:null,error:{message:'scope mismatch'}};\n  if(name==='job_sync_access')return {data:current===A?'admin':'member',error:null};\n  if(name==='job_sync_save_scoped'){if(current===B){cloud.set(B,{revision:1,updated_at:new Date().toISOString(),payload:args.p_payload});window.__savedB=true}else window.__savedOwner=true;return {data:1,error:null}}\n  return {error:{message:'unexpected rpc'}};\n };\n const from=table=>{let id=null;const chain={select(){return chain},eq(k,v){if(k==='user_id')id=v;return chain},maybeSingle:async()=>({data:id===current&&table==='job_sync_current'?cloud.get(id)||null:null,error:null}),order(){return chain},limit(){return chain},then(resolve){return Promise.resolve({data:[],error:null}).then(resolve)}};return chain};\n window.supabase={createClient:()=>({auth,rpc,from})};\n const append=Element.prototype.append;Element.prototype.append=function(...args){if(args.length===1&&args[0] instanceof HTMLScriptElement&&args[0].src.includes('cdn.jsdelivr.net/npm/@supabase/')){queueMicrotask(()=>args[0].onload?.());return}return append.apply(this,args)};\n})();";
 async function main(){
@@ -48,12 +48,15 @@ async function main(){
  assert.equal(await ev('document.getElementById("atlasGuest").disabled'),false,'guest available only after scope is ready');
  assert.equal(await ev('document.getElementById("careerIntro").classList.contains("atlas-first-opening")'),true,'direct home plays opening');
  assert.equal(await ev('getComputedStyle(document.querySelector(".atlas-opening-sheet")).animationName'),'atlas-opening-sweep');
- assert.equal(await ev('document.querySelectorAll(".atlas-ripple").length'),8,'bounded ripple pool');
+ await until('document.querySelector(".atlas-water").dataset.state==="idle"');
+ assert.equal(await ev('document.querySelectorAll(".atlas-ripple").length'),0,'no circle elements');
+ assert.equal(await ev('document.getElementById("careerIntro").classList.contains("atlas-water-ready")'),true,'real scene texture is visible');
  await ev('document.getElementById("careerIntro").dispatchEvent(new PointerEvent("pointermove",{pointerType:"mouse",clientX:180,clientY:120}))');
- assert.equal(await ev('document.querySelectorAll(".atlas-ripple")[0].getAnimations().length'),1,'pointer movement emits ripple');
- assert.equal(await ev('document.querySelectorAll(".atlas-ripple")[0].getAnimations()[0].effect.getKeyframes()[0].transform.split(" ").join("").includes("180px,120px")'),true,'ripple follows pointer');
- await ev('(()=>{for(let i=0;i<100;i++)document.getElementById("careerIntro").dispatchEvent(new PointerEvent("pointermove",{pointerType:"mouse",clientX:200+i,clientY:140}))})()');
- assert.equal(await ev('document.querySelectorAll(".atlas-ripple").length'),8,'rapid movement cannot grow pool');
+ assert.equal(await ev('document.querySelector(".atlas-water").dataset.state'),'refracting','pointer movement starts shader');
+ await until('document.querySelector(".atlas-water").dataset.state==="idle"');
+ await ev('document.getElementById("careerIntro").dispatchEvent(new PointerEvent("pointerdown",{pointerType:"touch",clientX:260,clientY:200}))');
+ assert.equal(await ev('document.querySelector(".atlas-water").dataset.state'),'refracting','touch activates shader');
+ await until('document.querySelector(".atlas-water").dataset.state==="idle"');
  await navigateAtlas('atlasStart','jobs','desktop jobs');
  assert.equal(await ev('document.getElementById("careerIntro").open'),false,'start opens existing account panel');
  assert.equal(await ev('Array.from(document.querySelectorAll("details")).find(d=>d.querySelector("summary")?.textContent.includes("アカウント・端末間同期")).open'),true);
@@ -62,7 +65,7 @@ async function main(){
  await until(mainOpen+' && document.body.textContent.includes("ゲストモード｜このブラウザだけに保存")');
  assert.equal(await ev('document.getElementById("careerIntro").open'),false,'guest reload stays on jobs');
  assert.equal(await ev('document.getElementById("careerIntro").classList.contains("atlas-first-opening")'),false,'no opening on jobs reload');
- assert.equal(await ev('document.querySelector(".atlas-ripple-layer").getAnimations({subtree:true}).length'),0,'no running ripples on jobs');
+ assert.equal(await ev('document.getElementById("careerIntro").classList.contains("atlas-water-ready")'),false,'no water on jobs');
  await navigateAtlas('atlasHome','home');
  assert.equal(await ev('document.getElementById("careerIntro").open'),true,'home button opens intro');
  assert.equal(await ev('new URL(location.href).searchParams.get("view")'),'home');
@@ -93,7 +96,7 @@ async function main(){
  await cmd('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
  await ev('document.getElementById("atlasHome").click()');assert.equal(await ev(introOpen),true);assert.equal(await ev(curtainOpen),false);
  await ev('document.getElementById("careerIntro").dispatchEvent(new PointerEvent("pointermove",{pointerType:"mouse",clientX:180,clientY:120}))');
- assert.equal(await ev('document.querySelector(".atlas-ripple-layer").getAnimations({subtree:true}).length'),0,'reduced motion prevents ripples');
+ assert.equal(await ev('document.getElementById("careerIntro").classList.contains("atlas-water-ready")'),false,'reduced motion prevents refraction');
  assert.equal(await ev('getComputedStyle(document.querySelector(".atlas-opening")).display'),'none','reduced motion hides opening');
  await ev('document.getElementById("atlasStart").click()');assert.equal(await ev(introOpen),false);assert.equal(await ev(curtainOpen),false);
  await cmd('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
