@@ -46,6 +46,14 @@ async function main(){
  await until(mainOpen+' && document.body.textContent.includes("ゲストモード｜このブラウザだけに保存")');
  assert.equal(await ev('document.getElementById("careerIntro").open'),true,'guest introduction shown');
  assert.equal(await ev('document.getElementById("atlasGuest").disabled'),false,'guest available only after scope is ready');
+ assert.equal(await ev('document.getElementById("careerIntro").classList.contains("atlas-first-opening")'),true,'direct home plays opening');
+ assert.equal(await ev('getComputedStyle(document.querySelector(".atlas-opening-sheet")).animationName'),'atlas-opening-sweep');
+ assert.equal(await ev('document.querySelectorAll(".atlas-ripple").length'),8,'bounded ripple pool');
+ await ev('document.getElementById("careerIntro").dispatchEvent(new PointerEvent("pointermove",{pointerType:"mouse",clientX:180,clientY:120}))');
+ assert.equal(await ev('document.querySelectorAll(".atlas-ripple")[0].getAnimations().length'),1,'pointer movement emits ripple');
+ assert.equal(await ev('document.querySelectorAll(".atlas-ripple")[0].getAnimations()[0].effect.getKeyframes()[0].transform.split(" ").join("").includes("180px,120px")'),true,'ripple follows pointer');
+ await ev('(()=>{for(let i=0;i<100;i++)document.getElementById("careerIntro").dispatchEvent(new PointerEvent("pointermove",{pointerType:"mouse",clientX:200+i,clientY:140}))})()');
+ assert.equal(await ev('document.querySelectorAll(".atlas-ripple").length'),8,'rapid movement cannot grow pool');
  await navigateAtlas('atlasStart','jobs','desktop jobs');
  assert.equal(await ev('document.getElementById("careerIntro").open'),false,'start opens existing account panel');
  assert.equal(await ev('Array.from(document.querySelectorAll("details")).find(d=>d.querySelector("summary")?.textContent.includes("アカウント・端末間同期")).open'),true);
@@ -53,12 +61,15 @@ async function main(){
  await cmd('Page.reload',{ignoreCache:true});
  await until(mainOpen+' && document.body.textContent.includes("ゲストモード｜このブラウザだけに保存")');
  assert.equal(await ev('document.getElementById("careerIntro").open'),false,'guest reload stays on jobs');
+ assert.equal(await ev('document.getElementById("careerIntro").classList.contains("atlas-first-opening")'),false,'no opening on jobs reload');
+ assert.equal(await ev('document.querySelector(".atlas-ripple-layer").getAnimations({subtree:true}).length'),0,'no running ripples on jobs');
  await navigateAtlas('atlasHome','home');
  assert.equal(await ev('document.getElementById("careerIntro").open'),true,'home button opens intro');
  assert.equal(await ev('new URL(location.href).searchParams.get("view")'),'home');
  await cmd('Page.reload',{ignoreCache:true});
  await until(mainOpen+' && document.body.textContent.includes("ゲストモード｜このブラウザだけに保存")');
  assert.equal(await ev('document.getElementById("careerIntro").open'),true,'explicit home survives reload');
+ assert.equal(await ev('document.getElementById("careerIntro").classList.contains("atlas-first-opening")'),true,'explicit home reload plays opening');
  await navigateAtlas('atlasGuest','jobs');
  assert.equal(await ev('document.getElementById("careerIntro").open'),false,'guest dismisses intro');
  assert.equal(await ev('new URL(location.href).searchParams.get("view")'),'jobs');
@@ -81,6 +92,9 @@ async function main(){
  // Accessibility: reduced-motion navigation is immediate and never opens the curtain.
  await cmd('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
  await ev('document.getElementById("atlasHome").click()');assert.equal(await ev(introOpen),true);assert.equal(await ev(curtainOpen),false);
+ await ev('document.getElementById("careerIntro").dispatchEvent(new PointerEvent("pointermove",{pointerType:"mouse",clientX:180,clientY:120}))');
+ assert.equal(await ev('document.querySelector(".atlas-ripple-layer").getAnimations({subtree:true}).length'),0,'reduced motion prevents ripples');
+ assert.equal(await ev('getComputedStyle(document.querySelector(".atlas-opening")).display'),'none','reduced motion hides opening');
  await ev('document.getElementById("atlasStart").click()');assert.equal(await ev(introOpen),false);assert.equal(await ev(curtainOpen),false);
  await cmd('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
  await state(9001,false);await state(9002,true);
