@@ -19,7 +19,7 @@ const now=button('今すぐ同期',()=>run('auto')), upload=button('この端末
 const help=document.createElement('p');help.className='sub';help.textContent='初回は元のPCでJSONを読み込み、クラウドに保存してください。別端末では同じアカウントでログインします。未同期の編集が衝突した場合は自動上書きしません。ログアウト後も端末内データは残るため共有PCでは利用しないでください。';panel.append(help);
 const historyList=document.createElement('div');panel.append(historyList);
 const storageEl=document.getElementById('storage');storageEl.after(panel);
-function show(message){status.textContent=message;summary.textContent='アカウント・端末間同期｜'+message.slice(0,55);for(const b of [now,upload,pull,history,logout])b.disabled=!owner||busy;recover.disabled=!readRaw(RECOVERY);login.disabled=!client||busy;form.hidden=!!owner||!client;account.textContent=owner?'ログイン中（本人専用のクラウド領域）':''}
+function show(message){status.textContent=message;summary.textContent='アカウント・端末間同期｜'+message.slice(0,55);for(const b of [now,upload,pull,history,logout])b.disabled=!owner||busy;recover.disabled=!readRaw(RECOVERY);login.disabled=!client||busy;form.hidden=!!owner||!client;form.style.display=form.hidden?'none':'flex';account.textContent=owner?'ログイン中（本人専用のクラウド領域）':''}
 function readRaw(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function setRaw(k,v){localStorage.setItem(k,v)}
 function getMeta(){try{return JSON.parse(readRaw(META)||'null')}catch(e){return null}}
