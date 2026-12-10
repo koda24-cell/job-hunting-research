@@ -161,12 +161,12 @@ main[hidden]{display:none!important}</style></head><body><div id="markerToolbar"
 <header class="header"><div class="headrow"><div><h1>企業判断ノート</h1><div class="sub">求人検索・候補整理・選考管理　｜　愛知県中心</div></div></div><div id="storage" class="sub" aria-live="polite">この端末に保存します。サーバーには送信しません。</div></header>
 <main hidden inert>
 <nav class="tabs" id="tabs" aria-label="一覧の切替"></nav>
-<div id="stats" class="stats"></div><select id="rating" hidden aria-hidden="true" tabindex="-1"><option value="">すべて</option></select><div class="application-filter"><label><input type="checkbox" id="hideApplied" checked> 応募済み・選考終了を一覧から除外</label><span id="applicationFilterHint" class="sub"></span></div>
+<div id="stats" class="stats"></div><select id="rating" hidden aria-hidden="true" tabindex="-1"><option value="">すべて</option></select><div class="application-filter"><label><input type="checkbox" id="hideApplied" checked> 応募済み・選考終了を一覧から除外</label><label><input type="checkbox" id="hideClosed"> 募集終了・掲載期限経過を非表示</label><span id="applicationFilterHint" class="sub"></span></div>
 <section class="panel filters" aria-label="求人の検索と絞り込み"><div class="filtergrid">
 <div class="field wide"><label for="q">キーワード検索</label><div class="searchbox"><input id="q" placeholder="企業名、Illustrator、勤務地、仕事内容、メモなど"><button id="clearQ">消去</button></div></div>
 <div class="field"><label for="tag">職種</label><select id="tag"><option value="">すべて</option></select></div>
 <div class="field"><label for="region">勤務地・市町村</label><select id="region"><option value="">すべて</option></select></div>
-<div class="field"><label for="sort">並び順</label><select id="sort"><option value="evaluation">評価順</option><option value="salary">給与下限が高い順</option><option value="days">休日が多い順</option><option value="name">企業名順</option><option value="due">次の予定日順</option><option value="id">管理ID順</option></select></div>
+<div class="field"><label for="sort">並び順</label><select id="sort"><option value="evaluation">本人評価（従来順・昇順）</option><option value="evaluation-desc">本人評価（逆順・降順）</option><option value="salary">給与下限が高い順（降順）</option><option value="salary-asc">給与下限が低い順（昇順）</option><option value="days">休日が多い順（降順）</option><option value="days-asc">休日が少ない順（昇順）</option><option value="name">企業名（昇順）</option><option value="name-desc">企業名（降順）</option><option value="due">次の予定日が早い順（昇順）</option><option value="due-desc">次の予定日が遅い順（降順）</option><option value="id">管理IDが小さい順（昇順）</option><option value="id-desc">管理IDが大きい順（降順）</option></select></div>
 </div><details class="advanced"><summary>詳細な絞り込み</summary><div class="filtergrid">
 <div class="field"><label for="reason">見送り理由</label><select id="reason"><option value="">すべて</option></select></div>
 <div class="field"><label for="salary">月額給与の下限（万円）</label><select id="salary"><option value="">指定なし</option><option>20</option><option>23</option><option>25</option><option>26</option><option>28</option><option>30</option><option value="?">数値不明</option></select></div>
