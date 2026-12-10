@@ -22,7 +22,7 @@ email.type='email';email.placeholder='メールアドレス';email.autocomplete=
 pass.type='password';pass.placeholder='パスワード';pass.autocomplete='current-password';pass.required=true;pass.setAttribute('aria-label','パスワード');
 for(const field of [email,pass]){field.style.color='var(--ink)';field.style.backgroundColor='#fff';field.style.caretColor='var(--ink)';field.style.colorScheme='light';field.style.setProperty('-webkit-text-fill-color','var(--ink)');}
 login.type='submit';login.textContent='ログイン';form.append(email,pass,login);form.hidden=true;panel.append(form);
-const resetLink=document.createElement('a');resetLink.href='./reset-password.html';resetLink.textContent='パスワードを忘れた場合';resetLink.style.cssText='display:inline-block;margin:8px 0;color:#2359a6;text-decoration:underline';panel.append(resetLink);
+const resetLink=document.createElement('a');resetLink.href='./reset-password.html';resetLink.textContent='パスワード変更・再設定';resetLink.style.cssText='display:inline-block;margin:8px 0;color:#2359a6;text-decoration:underline';panel.append(resetLink);
 const buttons=document.createElement('div');buttons.className='actions';panel.append(buttons);
 function button(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;buttons.append(b);return b}
 const now=button('今すぐ同期',()=>run('auto')), upload=button('この端末のデータをクラウドに保存',()=>run('upload')), pull=button('クラウドから復元',()=>run('pull')), history=button('クラウド履歴',()=>showHistory()), recover=button('端末の復元前バックアップ',()=>downloadRecovery()), logout=button('ログアウト',()=>signOut());
