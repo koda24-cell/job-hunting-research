@@ -165,12 +165,33 @@ async function setSession(session){
 }
 async function inviteUser(){
  if(role!=='admin'||!owner||busy||switching)return;
- const raw=prompt('招待するメールアドレスを入力してください。登録には管理画面での招待メール送信が別途必要です。');
- if(!raw?.trim())return;const e=raw.trim();
- if(!confirm('このアドレスを招待対象に追加しますか？ 本人確認後もあなたのデータにはアクセスできません。'))return;
- const expected=context();
- try{checkOwner(expected);const {data,error}=await client.rpc('job_sync_invite',{p_email:e});checkOwner(expected);if(error||data!==true)throw Error('invite');show('招待対象に追加しました。Supabase管理画面から招待メールを送信してください。')}
- catch(e){show('招待登録できません。管理者権限・メール形式・最大10枠を確認してください。')}
+ const raw=prompt('招待するメールアドレスを入力してください。登録と招待メールの送信を行います。');
+ if(!raw?.trim())return;const e=raw.trim().toLowerCase();
+ if(e.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){show('メールアドレスの形式を確認してください。');return}
+ if(!confirm('このアドレスを招待対象に追加し、招待メールを送信しますか？ 本人確認後もあなたのデータにはアクセスできません。'))return;
+ const expected=context();busy=true;show('招待登録・メール送信を確認中…');
+ try{
+  checkOwner(expected);const {data,error}=await client.functions.invoke('job-invite',{body:{email:e,owner:expected.id}});checkOwner(expected);
+  let code=data?.code;
+  if(error&&typeof error.context?.json==='function'){try{code=(await error.context.json())?.code}catch{}}
+  checkOwner(expected);
+  const messages={
+   mail_accepted:'招待メールの送信要求が受理されました。相手に受信とパスワード設定を確認してください。',
+   already_member:'このアドレスは登録済みの利用者です。招待メールは送信していません。',
+   already_registered:'招待対象に追加しました。確認済みのアカウントでログインしてください。招待メールは送信していません。',
+   smtp_restricted:'招待対象に追加しましたが、メール送信先の制限で送信できませんでした。SupabaseのSMTP設定を確認してください。',
+   mail_rate_limited:'招待対象に追加しましたが、メール送信制限に達しました。時間をおいて再試行してください。',
+   mail_failed:'招待対象に追加しましたが、メールの送信に失敗しました。メール設定・宛先を確認してください。',
+   mail_already_registered:'招待対象に追加しましたが、認証側で既存アカウントが検出されました。管理画面で状態を確認してください。',
+   rate_limited:'招待の送信間隔・回数制限に達しました。時間をおいて再試行してください。',
+   capacity:'招待枠の上限（最大10アカウント）に達しました。',
+   admin_required:'管理者権限を確認できません。ログインし直してください。',
+   unauthorized:'ログイン状態を確認できません。ログインし直してください。',
+   invalid_input:'メールアドレスの形式を確認してください。'
+  };
+  show(Object.hasOwn(messages,code)?messages[code]:'招待結果を確認できません。自動再送はしていません。少し時間をおいて管理者が確認してください。');
+ }catch(e){if(expected.generation===sessionGeneration)show('招待の結果を確認できません。自動再送はしていません。')}
+ finally{busy=false;show(status.textContent);if(owner&&expected.generation!==sessionGeneration)setTimeout(()=>run('auto'),0)}
 }
 async function transferGuest(){
  if(!owner||busy||switching||knownRaw)return;
