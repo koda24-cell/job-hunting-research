@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-10",
-  "sourceSha256": "d865efe3cac69e2f6e33caf093938ff08da52fe4016599ea07c928b495e9c2f6",
+  "date": "2026-12-11",
+  "sourceSha256": "4269ab592384f3806a31a12310c73a6e33a60d07ce0916abd6c333cc76c71e04",
   "registered": 335,
   "sourceResults": [
     {
@@ -9,7 +9,7 @@
       "company": "Tango Gameworks",
       "status": "ok",
       "http": null,
-      "elapsedMs": 116,
+      "elapsedMs": 155,
       "matching": 3
     },
     {
@@ -18,7 +18,7 @@
       "company": "Mujin",
       "status": "ok",
       "http": null,
-      "elapsedMs": 93,
+      "elapsedMs": 751,
       "matching": 6
     },
     {
@@ -27,7 +27,7 @@
       "company": "Sony Interactive Entertainment",
       "status": "ok",
       "http": null,
-      "elapsedMs": 86,
+      "elapsedMs": 80,
       "matching": 5
     },
     {
@@ -36,7 +36,7 @@
       "company": "Limit Break",
       "status": "ok",
       "http": null,
-      "elapsedMs": 179,
+      "elapsedMs": 135,
       "matching": 0
     },
     {
@@ -45,7 +45,7 @@
       "company": "Hasbro",
       "status": "ok",
       "http": null,
-      "elapsedMs": 89,
+      "elapsedMs": 108,
       "matching": 1
     },
     {
@@ -54,7 +54,7 @@
       "company": "Arc'teryx",
       "status": "ok",
       "http": null,
-      "elapsedMs": 149,
+      "elapsedMs": 164,
       "matching": 1
     },
     {
@@ -63,7 +63,7 @@
       "company": "SkyDrive",
       "status": "ok",
       "http": null,
-      "elapsedMs": 65,
+      "elapsedMs": 72,
       "matching": 4
     },
     {
@@ -72,7 +72,7 @@
       "company": "CIC",
       "status": "ok",
       "http": null,
-      "elapsedMs": 25,
+      "elapsedMs": 87,
       "matching": 0
     },
     {
@@ -81,7 +81,7 @@
       "company": "WPP",
       "status": "ok",
       "http": null,
-      "elapsedMs": 130,
+      "elapsedMs": 128,
       "matching": 2
     },
     {
@@ -90,7 +90,7 @@
       "company": "CASETiFY",
       "status": "ok",
       "http": null,
-      "elapsedMs": 57,
+      "elapsedMs": 54,
       "matching": 0
     },
     {
@@ -99,7 +99,7 @@
       "company": "Glance",
       "status": "ok",
       "http": null,
-      "elapsedMs": 52,
+      "elapsedMs": 68,
       "matching": 1
     }
   ],
@@ -128,9 +128,9 @@
         "bodyCharacters": 4743
       },
       "status": "needs_external_review",
-      "changed": null,
+      "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-10"
+      "lastSeen": "2026-12-11"
     },
     {
       "key": "greenhouse:glance:8020128",
@@ -156,9 +156,9 @@
         "bodyCharacters": 7508
       },
       "status": "needs_external_review",
-      "changed": null,
+      "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-10"
+      "lastSeen": "2026-12-11"
     },
     {
       "key": "greenhouse:joblist:5073939101",
@@ -184,9 +184,9 @@
         "bodyCharacters": 1454
       },
       "status": "needs_external_review",
-      "changed": null,
+      "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-10"
+      "lastSeen": "2026-12-11"
     },
     {
       "key": "greenhouse:siei:6231855004",
@@ -212,9 +212,9 @@
         "bodyCharacters": 2719
       },
       "status": "needs_external_review",
-      "changed": null,
+      "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-10"
+      "lastSeen": "2026-12-11"
     },
     {
       "key": "greenhouse:hasbro:4531820009",
@@ -227,7 +227,7 @@
       "rank": 4,
       "url": "https://job-boards.greenhouse.io/hasbro/jobs/4531820009",
       "board": "https://job-boards.greenhouse.io/hasbro",
-      "updatedAt": "2026-12-08T03:05:08-05:00",
+      "updatedAt": "2026-12-11T03:00:34-05:00",
       "employment": null,
       "hints": {
         "monthlyJPY": null,
@@ -240,9 +240,9 @@
         "bodyCharacters": 6786
       },
       "status": "needs_external_review",
-      "changed": null,
+      "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-10"
+      "lastSeen": "2026-12-11"
     },
     {
       "key": "greenhouse:siei:6138372004",
@@ -268,9 +268,9 @@
         "bodyCharacters": 4566
       },
       "status": "needs_external_review",
-      "changed": null,
+      "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-10"
+      "lastSeen": "2026-12-11"
     },
     {
       "key": "greenhouse:siei:6127308004",
@@ -296,9 +296,9 @@
         "bodyCharacters": 5336
       },
       "status": "needs_external_review",
-      "changed": null,
+      "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-10"
+      "lastSeen": "2026-12-11"
     },
     {
       "key": "greenhouse:tangogameworks:7899136002",
@@ -324,9 +324,9 @@
         "bodyCharacters": 2070
       },
       "status": "needs_external_review",
-      "changed": null,
+      "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-10"
+      "lastSeen": "2026-12-11"
     },
     {
       "key": "greenhouse:tangogameworks:8617316002",
@@ -352,9 +352,9 @@
         "bodyCharacters": 2339
       },
       "status": "needs_external_review",
-      "changed": null,
+      "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-10"
+      "lastSeen": "2026-12-11"
     },
     {
       "key": "lever:arcteryx.com:8f0c395e-4183-471d-a8fe-6c872730e839",
@@ -380,9 +380,9 @@
         "bodyCharacters": 7182
       },
       "status": "needs_external_review",
-      "changed": null,
+      "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-10"
+      "lastSeen": "2026-12-11"
     },
     {
       "key": "lever:mujininc:05f4a89a-d721-431d-8e94-70a085b7389f",
@@ -409,9 +409,9 @@
         "bodyCharacters": 2438
       },
       "status": "needs_external_review",
-      "changed": null,
+      "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-10"
+      "lastSeen": "2026-12-11"
     },
     {
       "key": "lever:mujininc:6ffcb85f-e56f-42da-b621-151a5a0da735",
@@ -437,9 +437,9 @@
         "bodyCharacters": 3397
       },
       "status": "needs_external_review",
-      "changed": null,
+      "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-10"
+      "lastSeen": "2026-12-11"
     },
     {
       "key": "lever:mujininc:f70750e2-4490-4838-9bfd-5f34f4a12630",
@@ -466,9 +466,9 @@
         "bodyCharacters": 2389
       },
       "status": "needs_external_review",
-      "changed": null,
+      "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-10"
+      "lastSeen": "2026-12-11"
     },
     {
       "key": "greenhouse:siei:5978438004",
@@ -494,9 +494,9 @@
         "bodyCharacters": 3404
       },
       "status": "needs_external_review",
-      "changed": null,
+      "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-10"
+      "lastSeen": "2026-12-11"
     },
     {
       "key": "greenhouse:tangogameworks:8497775002",
@@ -522,9 +522,9 @@
         "bodyCharacters": 2360
       },
       "status": "needs_external_review",
-      "changed": null,
+      "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-10"
+      "lastSeen": "2026-12-11"
     },
     {
       "key": "greenhouse:wpp:8358145002",
@@ -550,9 +550,9 @@
         "bodyCharacters": 4378
       },
       "status": "needs_external_review",
-      "changed": null,
+      "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-10"
+      "lastSeen": "2026-12-11"
     },
     {
       "key": "greenhouse:wpp:8932842002",
@@ -578,9 +578,9 @@
         "bodyCharacters": 3308
       },
       "status": "needs_external_review",
-      "changed": null,
+      "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-10"
+      "lastSeen": "2026-12-11"
     },
     {
       "key": "lever:mujininc:5f1f45d4-9395-4c19-854f-51972e5d230e",
@@ -606,9 +606,9 @@
         "bodyCharacters": 5501
       },
       "status": "needs_external_review",
-      "changed": null,
+      "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-10"
+      "lastSeen": "2026-12-11"
     },
     {
       "key": "lever:mujininc:68221b12-f108-49b5-a2a3-b6b36649557d",
@@ -635,9 +635,9 @@
         "bodyCharacters": 2412
       },
       "status": "needs_external_review",
-      "changed": null,
+      "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-10"
+      "lastSeen": "2026-12-11"
     },
     {
       "key": "lever:mujininc:50d17f99-bf77-4f60-9e3c-b064edcc80a5",
@@ -663,9 +663,9 @@
         "bodyCharacters": 2524
       },
       "status": "needs_external_review",
-      "changed": null,
+      "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-10"
+      "lastSeen": "2026-12-11"
     },
     {
       "key": "greenhouse:joblist:4776115101",
@@ -691,9 +691,9 @@
         "bodyCharacters": 5332
       },
       "status": "needs_external_review",
-      "changed": null,
+      "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-10"
+      "lastSeen": "2026-12-11"
     },
     {
       "key": "greenhouse:joblist:4778309101",
@@ -719,9 +719,9 @@
         "bodyCharacters": 4972
       },
       "status": "needs_external_review",
-      "changed": null,
+      "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-10"
+      "lastSeen": "2026-12-11"
     },
     {
       "key": "greenhouse:joblist:4651900101",
@@ -747,9 +747,9 @@
         "bodyCharacters": 1786
       },
       "status": "needs_external_review",
-      "changed": null,
+      "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-10"
+      "lastSeen": "2026-12-11"
     }
   ],
   "existingReview": [],
