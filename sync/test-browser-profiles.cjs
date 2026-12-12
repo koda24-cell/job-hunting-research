@@ -95,6 +95,10 @@ async function main(){
  assert.equal(await ev('document.querySelector(".atlas-water").dataset.state'),'refracting','touch activates shader');
  await until('document.querySelector(".atlas-water").dataset.state==="idle"');
  await navigateAtlas('atlasStart','jobs','desktop jobs');
+ assert(await ev("estimatedNet(28.6,'東京')>22 && estimatedNet(28.6,'東京')<24"),'2026 monthly take-home range');
+ assert(await ev("salaryWithNet(seed.find(r=>r.id===305)).includes('現行保証なし')"),'Konami reference salary is not a confirmed salary');
+ assert(await ev("salaryWithNet(seed.find(r=>r.id===310)).includes('移住収支')"),'Tokyo relocation budget rendered');
+
  // Regression: new public jobs merge into an older locally saved profile,
  // remain visible under the verified filter, and retain personal records.
  const latestIds=Array.from({length:13},(_,i)=>336+i);
