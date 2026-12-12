@@ -170,7 +170,7 @@ function mergeBaseline(){
  for(const r of original)if(!existing.has(r.id)){data.push(r);state[r.id]=cleanState(initialState[r.id]);}
  // Remove a known erroneous source link from the Asahi Kogyosho baseline record without touching user-authored notes.
  const asahi440=data.find(r=>r.id===440&&r.name==='株式会社旭工業所');
- if(asahi440)asahi440.notes=asahi440.notes.replace('\\nhttps://www.kensatools.com/company/\\n','\\n');
+ if(asahi440)asahi440.notes=asahi440.notes.replace('\nhttps://www.kensatools.com/company/\n','\n');
  if(!data.some(r=>r.id===selected))selected=data[0]?.id??null;
 }
 mergeBaseline();
