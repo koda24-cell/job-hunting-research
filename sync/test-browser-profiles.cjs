@@ -5,6 +5,10 @@ const chrome=cp.spawn('google-chrome',['--headless','--no-sandbox','--disable-de
 const A='00000000-0000-4000-8000-000000000001',B='00000000-0000-4000-8000-000000000002';
 const fixture="(()=>{\n const A='00000000-0000-4000-8000-000000000001', B='00000000-0000-4000-8000-000000000002';\n const project='https://wxzucdupqyiyhxnvyfdb.supabase.co', snap=(id,memo)=>({version:2,data:[{id,name:'synthetic '+memo}],state:{[id]:{memo}},savedSearches:[],decisionHistory:[]});\n const guest='job-notebook:profiles:v1:'+encodeURIComponent('guest')+':data';\n localStorage.setItem(guest,JSON.stringify(snap(9001,'guest-only')));\n localStorage.setItem('job-judgment-v2',JSON.stringify(snap(9002,'owner-only')));\n localStorage.setItem('job-sync-v1-meta',JSON.stringify({owner:project+'|'+A,revision:6,hash:'fixture'}));\n let current=null,callback=null;const cloud=new Map();window.__savedB=false;window.__savedOwner=false;window.confirm=()=>true;\n const session=()=>current?{user:{id:current}}:null;\n window.__switch=name=>{current=name==='A'?A:name==='B'?B:null;callback?.(current?'SIGNED_IN':'SIGNED_OUT',session());};\n const auth={onAuthStateChange:fn=>{callback=fn},getSession:async()=>({data:{session:session()},error:null}),getUser:async()=>({data:{user:current?{id:current}:null},error:null}),signOut:async()=>{window.__switch(null);return {error:null}},signInWithPassword:async()=>({data:{session:session()},error:null})};\n const rpc=async(name,args)=>{\n  if(args.p_owner!==current)return {data:null,error:{message:'scope mismatch'}};\n  if(name==='job_sync_access')return {data:current===A?'admin':'member',error:null};\n  if(name==='job_sync_save_scoped'){if(current===B){cloud.set(B,{revision:1,updated_at:new Date().toISOString(),payload:args.p_payload});window.__savedB=true}else window.__savedOwner=true;return {data:1,error:null}}\n  return {error:{message:'unexpected rpc'}};\n };\n const from=table=>{let id=null;const chain={select(){return chain},eq(k,v){if(k==='user_id')id=v;return chain},maybeSingle:async()=>({data:id===current&&table==='job_sync_current'?cloud.get(id)||null:null,error:null}),order(){return chain},limit(){return chain},then(resolve){return Promise.resolve({data:[],error:null}).then(resolve)}};return chain};\n window.supabase={createClient:()=>({auth,rpc,from})};\n const append=Element.prototype.append;Element.prototype.append=function(...args){if(args.length===1&&args[0] instanceof HTMLScriptElement&&args[0].src.includes('cdn.jsdelivr.net/npm/@supabase/')){queueMicrotask(()=>args[0].onload?.());return}return append.apply(this,args)};\n})();";
 async function main(){
+ const appRevision=cp.execFileSync('git',['hash-object','site/app.js'],{encoding:'utf8'}).trim();
+ const index=fs.readFileSync('site/index.html','utf8');
+ assert(index.includes('./app.js?v='+appRevision+'"'),'Refresh app.js cache key in site/index.html after each job data change');
+
  let port;for(let i=0;i<100;i++){try{port=Number(fs.readFileSync(path.join(dir,'DevToolsActivePort'),'utf8').split('\n')[0]);if(port)break}catch{}await sleep(100)}
  assert(port,'Chrome debug port');const pages=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();
  const ws=new WebSocket(pages.find(x=>x.type==='page').webSocketDebuggerUrl);
@@ -91,6 +95,16 @@ async function main(){
  assert.equal(await ev('document.querySelector(".atlas-water").dataset.state'),'refracting','touch activates shader');
  await until('document.querySelector(".atlas-water").dataset.state==="idle"');
  await navigateAtlas('atlasStart','jobs','desktop jobs');
+ // Regression: new public jobs merge into an older locally saved profile,
+ // remain visible under the verified filter, and retain personal records.
+ const latestIds=Array.from({length:13},(_,i)=>336+i);
+ for(const id of latestIds)await state(id,true);
+ await state(9001,true);
+ const search=await ev(`(()=>{const q=document.getElementById('q'),fresh=document.getElementById('onlyFresh');q.value='ディンプス';fresh.checked=true;render();const ids=matchingRows().map(r=>r.id),visible=document.querySelector('main').innerText.includes('ディンプス');document.getElementById('reset').click();return {ids,visible}})()`);
+ assert(search.ids.includes(343)&&search.ids.includes(344)&&search.ids.includes(345),'newly verified Dimps rows are not hidden');
+ assert(search.visible,'new jobs are rendered in the jobs view');
+ console.log('New public jobs merged into older local profile; verified filter and visible table passed.');
+
  assert.equal(await ev('document.getElementById("careerIntro").open'),false,'start opens existing account panel');
  assert.equal(await ev('Array.from(document.querySelectorAll("details")).find(d=>d.querySelector("summary")?.textContent.includes("アカウント・端末間同期")).open'),true);
  assert.equal(await ev('new URL(location.href).searchParams.get("view")'),'jobs');
