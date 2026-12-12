@@ -368,6 +368,16 @@ html.atlas-moving #careerIntro .atlas-air::after{animation-play-state:paused}
 }
 @media(prefers-reduced-motion:reduce){#careerIntro .atlas-journey{display:none!important}}
 
+
+/* Employment highlighting: mixed listings are highlighted too; application/closed gray takes priority. */
+#list tbody tr.employment-orange:not(.application-gray):not(.recruitment-closed),
+#list tbody tr.employment-orange:not(.application-gray):not(.recruitment-closed):hover{background:#ffedd5}
+#list tbody tr.employment-orange:not(.application-gray):not(.recruitment-closed)>.data-cell[data-field="employment"]{background:#fed7aa;color:#713f12;font-weight:700}
+#list tbody tr.employment-orange.selected:not(.application-gray):not(.recruitment-closed){outline:2px solid #ea9145;outline-offset:-2px}
+#list tbody tr.application-gray,#list tbody tr.application-gray:hover{background:#e4e7eb;color:#39424d}
+#list tbody tr.application-gray>td{background:transparent}
+#list tbody tr.application-gray .data-cell[data-field="personalNotes"]{background:#dce0e5;border-left-color:#a0a8b1}
+#list tbody tr.application-gray.selected{outline:2px solid #87929f;outline-offset:-2px}
 </style></head><body>
 <dialog id="careerIntro" aria-labelledby="atlasTitle" aria-describedby="atlasTagline">
   <div class="atlas-city-backdrop" aria-hidden="true"><img class="atlas-city-image" src="./assets/atlas-city.webp" alt="" decoding="async" fetchpriority="high"></div>
@@ -429,4 +439,4 @@ html.atlas-moving #careerIntro .atlas-air::after{animation-play-state:paused}
 <div id="horizontalNav" hidden><label for="horizontalRange">左右スクロール</label><input id="horizontalRange" type="range" min="0" max="100" step="1" value="0" aria-label="企業一覧の横スクロール位置"><output id="horizontalPercent" for="horizontalRange">0%</output></div><div id="floatingColumns" hidden aria-hidden="true"><div class="floating-track"></div></div><div class="layout"><div class="tablewrap" id="list"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table><div id="empty" class="empty" hidden>該当企業がありません。検索条件を変更してください。</div></div></div><dialog id="companyDialog" aria-labelledby="companyTitle"><div class="dialoghead"><h2 id="companyTitle">企業の詳細</h2><button id="closeCompany">閉じる</button></div><div id="detail" class="detail"></div></dialog>
 <section id="decisionNotice" aria-live="polite" hidden></section><details class="panel data-tools"><summary>データ管理（必要なときだけ）</summary><div class="actions"><button id="add" class="primary">＋ 企業を追加</button><button id="export">バックアップ</button><button id="import">読み込み</button><input id="file" type="file" accept=".json,application/json" hidden></div></details><p class="foot">求人情報は2026年12月9日までの既存台帳・追加求人調査に基づきます。募集継続・未確認項目は応募前に確認してください。ゲストの判断は端末内保存。招待アカウントの判断はアカウントごとに端末保存・クラウド同期します。共有PCではブラウザプロファイルを分け、利用後はログアウトしてください。</p>
 </main><dialog id="dialog"><div class="dialoghead"><h2 id="dialogtitle">企業比較</h2><button id="close">閉じる</button></div><div id="dialogbody"></div></dialog>
-<script src="./profile-storage.js?v=20261210-listfix1" defer></script><script src="./sync-core.js?v=20261210-listfix1" defer></script><script src="./app.js?v=0c72f2ce13d3002d1bcc0a5f41b6da8526042564" defer></script><script src="./atlas-scene.js?v=20261210-photo1" defer></script><script src="./atlas-water.js?v=20261210-city1" defer></script><script src="./atlas-journey.js?v=20261210-photo1" defer></script><script src="./sync.js?v=20261210-atlas9" defer></script></body></html>
+<script src="./profile-storage.js?v=20261210-listfix1" defer></script><script src="./sync-core.js?v=20261210-listfix1" defer></script><script src="./app.js?v=c5eb2161bce6e18b3ce80c13e46d69a735ea398a" defer></script><script src="./atlas-scene.js?v=20261210-photo1" defer></script><script src="./atlas-water.js?v=20261210-city1" defer></script><script src="./atlas-journey.js?v=20261210-photo1" defer></script><script src="./sync.js?v=20261210-atlas9" defer></script></body></html>
