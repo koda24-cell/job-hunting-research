@@ -27,6 +27,9 @@ const buttons=document.createElement('div');buttons.className='actions';panel.ap
 function button(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;buttons.append(b);return b}
 const now=button('今すぐ同期',()=>run('auto')), upload=button('この端末のデータをクラウドに保存',()=>run('upload')), pull=button('クラウドから復元',()=>run('pull')), history=button('クラウド履歴',()=>showHistory()), recover=button('端末の復元前バックアップ',()=>downloadRecovery()), logout=button('ログアウト',()=>signOut());
 const diagnose=button('同期差分を確認（読み取り専用）',()=>diagnoseSync());
+const safeMerge=button('安全に統合',()=>previewMerge()), mergeArchives=button('統合前JSONバックアップ',()=>listMergeArchives());
+safeMerge.hidden=true;
+const mergePanel=document.createElement('div');panel.append(mergePanel);
 const help=document.createElement('p');help.className='sub';help.style.color='var(--muted)';help.textContent='ログインなしでもゲストとして利用できます。招待アカウントは個別のデータ領域に保存します。ゲストからの引継ぎは明示操作のみ。ログアウトするとゲストに戻ります。ブラウザ保存は暗号化・同一OS利用者からの隔離ではないため、共有PCでは別ブラウザプロファイルを使ってください。';panel.append(help);
 const historyList=document.createElement('div');panel.append(historyList);
 const archive=button('旧資料・退避バックアップ',()=>showArchive());
@@ -132,7 +135,8 @@ function updateIntro(){
  if(owner&&!switching&&!atlasMoving&&atlasView===null&&intro.open)enterAtlasJobs();
 }
 function show(message){status.textContent=message;summary.textContent='アカウント・端末間同期｜'+message.slice(0,55);
- for(const b of [now,upload,pull,history,archive,logout,diagnose])b.disabled=!owner||busy||switching;
+ for(const b of [now,upload,pull,history,archive,logout,diagnose,safeMerge,mergeArchives])b.disabled=!owner||busy||switching;
+ safeMerge.hidden=!owner||!paused;mergeArchives.hidden=!owner;
  archive.hidden=role!=='admin';invite.hidden=role!=='admin';invite.disabled=busy||switching;
  transfer.hidden=!owner;transfer.disabled=!owner||busy||switching||!!knownRaw;
  legacy.hidden=!!owner||switching||!!readRaw('job-sync-v1-meta')||!readRaw('job-judgment-v2');legacy.disabled=busy||!!knownRaw;
@@ -202,7 +206,7 @@ async function run(mode){
   }
   switch(C.plan(meta,owner,hash,remote,!!knownRaw)){
    case 'initialize':ready=false;show('初回登録待ち：元のPCのデータをクラウドに保存してください');panel.open=true;break;
-   case 'choose':ready=false;show('初回接続：端末とクラウドのどちらを使用するか選択してください');panel.open=true;break;
+   case 'choose':ready=false;paused=!!remote;show('初回接続：両方のデータがある場合は安全に統合できます');panel.open=true;break;
    case 'conflict':{
     const row=await getPayload(remote.revision,expected);checkOwner(expected);
     const baseline={data:seed.map(cleanRow),state:Object.fromEntries(seed.map(r=>[r.id,cleanState({})]))};
@@ -216,6 +220,66 @@ async function run(mode){
  }catch(e){show(String(e.message||'').includes('save rate limit')?'保存間隔の制限により自動再試行します（端末内保存済み）':'同期できません（端末内保存は維持）：'+String(e.message||'通信エラー').slice(0,150))}
  finally{busy=false;show(status.textContent);if(owner&&expected.generation!==sessionGeneration)setTimeout(()=>run('auto'),0)}
 }
+
+function archivePrefix(){return key+':merge:'}
+function listMergeArchives(){
+ if(!owner||switching)return;
+ mergePanel.replaceChildren();
+ const prefix=archivePrefix(),expected=context();
+ const names=Object.keys(localStorage).filter(k=>k.startsWith(prefix)&&/:local$|:cloud$/.test(k)).sort().reverse();
+ for(const k of names){const b=document.createElement('button');b.type='button';b.textContent=k.slice(prefix.length).replace(':local',' 端末').replace(':cloud',' クラウド')+' JSON';b.onclick=()=>{checkOwner(expected);const v=C.validate(JSON.parse(localStorage.getItem(k)));download(v,'統合前_'+k.slice(prefix.length).replaceAll(':','-')+'.json')};mergePanel.append(b)}
+ if(!names.length)mergePanel.textContent='統合前バックアップはまだありません';
+}
+async function previewMerge(){
+ if(!owner||busy||switching)return;busy=true;const expected=context();
+ try{
+  const local=current(),hash=await digest(local),info=await getRemote(expected);checkOwner(expected);
+  if(!info)throw Error('クラウド保存なし');
+  const row=await getPayload(info.revision,expected);checkOwner(expected);
+  const baseline=seed.map(cleanRow),neutral=cleanState({});
+  const plan=C.mergeSnapshots(local,row.payload,baseline,neutral);
+  mergePanel.replaceChildren();const p=document.createElement('p');const n=plan.stats;
+  p.textContent='公開原本 '+n.baseline+'件保持／端末のみ '+n.localOnly+'件保持／クラウドのみ '+n.remoteOnly+'件保持／求人差 '+n.rowDiff+'件（原本優先）／判断差 '+n.stateDiff+'件（項目差 '+plan.conflicts.length+'）／統合後 '+n.total+'件／破棄予定求人 0件／ID衝突移動 '+n.collisions+'件。両方の元データは独立JSON保存。選ばれなかった判断はバックアップに残ります。履歴上限超過 '+n.archivedHistory+'件、検索上限超過 '+n.archivedSearches+'件はバックアップ保全。';mergePanel.append(p);
+  const explain=document.createElement('p');explain.textContent='メモ・理由詳細・見送り理由・マーカーは両方を統合。その他の競合項目は下記で選んだ側を採用します。求人情報の旧値もバックアップに残ります。';mergePanel.append(explain);
+  const select=document.createElement('select');select.setAttribute('aria-label','競合する本人判断の優先側');for(const [v,t] of [['local','端末側の判断を優先'],['remote','クラウド側の判断を優先']]){const o=document.createElement('option');o.value=v;o.textContent=t;select.append(o)}mergePanel.append(select);
+  const details=document.createElement('details'),title=document.createElement('summary');title.textContent='判断の項目別比較（'+plan.conflicts.length+'項目）';details.append(title);
+  for(const c of plan.conflicts){const item=document.createElement('p');item.style.whiteSpace='pre-wrap';item.textContent=c.name+' #'+c.id+' / '+c.field+'\n端末: '+JSON.stringify(c.local)+'\nクラウド: '+JSON.stringify(c.remote);details.append(item)}mergePanel.append(details);
+  const apply=document.createElement('button');apply.type='button';apply.textContent='両方をバックアップして統合・同期';apply.onclick=()=>commitMerge(expected,local,hash,row,select.value);mergePanel.append(apply);
+  paused=true;show('安全な統合プレビュー：まだ変更していません');
+ }catch(e){show('統合プレビュー失敗（変更なし）：'+String(e.message||e).slice(0,150))}
+ finally{busy=false;show(status.textContent)}
+}
+async function commitMerge(expected,local,hash,row,preference){
+ if(busy||switching)return;busy=true;paused=true;
+ try{
+  checkOwner(expected);if(await digest(current())!==hash||readRaw(key)!==knownRaw)throw Error('端末変更あり。再プレビューしてください');
+  const info=await getRemote(expected);checkOwner(expected);if(!info||Number(info.revision)!==Number(row.revision))throw Error('クラウド変更あり。再プレビューしてください');
+  const plan=C.mergeSnapshots(local,row.payload,seed.map(cleanRow),cleanState({}),preference);
+  if(!confirm('統合後 '+plan.stats.total+'件、破棄予定求人0件。両方の元判断をバックアップし、競合項目は'+(preference==='local'?'端末':'クラウド')+'優先で同期しますか？'))return;
+  const pair=C.backupPair(local,row.payload),prefix=archivePrefix()+new Date().toISOString().replaceAll(':','-')+'-'+crypto.randomUUID();
+  // Fail closed on quota: both independent copies must round-trip before any mutation.
+  setRaw(prefix+':local',pair.local);setRaw(prefix+':cloud',pair.remote);
+  if(readRaw(prefix+':local')!==pair.local||readRaw(prefix+':cloud')!==pair.remote)throw Error('バックアップ検証失敗');
+  checkOwner(expected);if(await digest(current())!==hash||readRaw(key)!==knownRaw)throw Error('端末変更あり。バックアップのみ保存しました');
+  // Verify that the actual app normalization cannot silently truncate active merged values.
+  let merged;
+  try{restore(plan.payload);mergeBaseline();merged=current()}finally{restore(local);mergeBaseline()}
+  if(C.canonical(C.comparable(merged))!==C.canonical(C.comparable(plan.payload)))throw Error('統合結果がアプリ上限または正規化に抵触。元データは保存済み');
+  const mergedHash=await digest(merged);checkOwner(expected);
+  if(await digest(current())!==hash||readRaw(key)!==knownRaw)throw Error('端末変更あり。再プレビューしてください');
+  // Persist local first, but keep original metadata and pause until compare-and-swap succeeds.
+  restore(merged);if(!originalPersist()){restore(local);mergeBaseline();throw Error('端末への統合保存失敗。元データはバックアップ済み')}
+  knownRaw=readRaw(key);render();
+  const {data:revision,error}=await client.rpc('job_sync_save_scoped',{p_owner:expected.id,p_expected:Number(row.revision),p_payload:merged});
+  if(error)throw error;checkOwner(expected);
+  if(revision===null||revision===false)throw Error('クラウドが先に更新。端末統合済み、両バックアップ保持。再プレビューしてください');
+  putMeta(Number(revision),mergedHash);paused=false;mergePanel.replaceChildren();
+  show('同期済み・安全に統合 '+merged.data.length+'件（両方のJSON保存済み）');
+  if(await digest(current())!==mergedHash){clearTimeout(timer);timer=setTimeout(()=>run('auto'),1800)}
+ }catch(e){if(expected.generation===sessionGeneration)show('統合停止：'+String(e.message||e).slice(0,150)+'。クラウドの無条件上書きはしていません')}
+ finally{busy=false;show(status.textContent)}
+}
+
 // Read-only comparison. Never save, restore, merge, or change sync metadata.
 async function diagnoseSync(){
  if(!client||!owner||busy||switching)return;
@@ -274,7 +338,7 @@ async function setSession(session){
  const next=session?.user?.id||'';
  if(next===observedSession)return;
  observedSession=next;const generation=++sessionGeneration;
- clearTimeout(timer);switching=true;owner='';subject='';role='';ready=false;paused=false;remote=null;historyList.replaceChildren();lockProfile();
+ clearTimeout(timer);switching=true;owner='';subject='';role='';ready=false;paused=false;remote=null;historyList.replaceChildren();mergePanel.replaceChildren();lockProfile();
  if(!next){openGuest('未ログイン・端末内保存');localProgressLink();return}
  show('アカウントの権限を確認しています…');
  try{

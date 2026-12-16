@@ -65,5 +65,53 @@ function lifeGrade(notes){
  const matches=[...String(notes||'').matchAll(/生活(?:可能)?(?:判定)?\s*[:：]?\s*([ABCD](?:[〜～][ABCD])?)(?![A-Za-z])/g)];
  return matches.length?matches[matches.length-1][1]:'';
 }
-root.JobSyncCore={canonical,comparable,validate,validateImport,MAX_BYTES,plan,canAppendBaseline,employmentPolicy,lifeGrade};
+
+// Merge plan is pure: no storage or network. The two exact input snapshots are
+// archived before applying any plan. Same-ID different-name rows are never dropped.
+function mergeSnapshots(local,remote,baseline,neutral,preference='local'){
+ validate(local);validate(remote);
+ if(!['local','remote'].includes(preference))throw Error('invalid preference');
+ const clone=v=>JSON.parse(JSON.stringify(v)),same=(a,b)=>canonical(a)===canonical(b);
+ const base=new Map(baseline.map(r=>[r.id,r])),L=new Map(local.data.map(r=>[r.id,r])),R=new Map(remote.data.map(r=>[r.id,r]));
+ const occupied=new Set([...base.keys(),...L.keys(),...R.keys()]);let next=Math.max(0,...occupied)+1;
+ const rows=new Map(),states={},conflicts=[],remaps={local:{},remote:{}};
+ const stats={baseline:base.size,localOnly:0,remoteOnly:0,rowDiff:0,stateDiff:0,collisions:0,discardedRows:0};
+ const name=r=>r.name.normalize('NFKC').toLowerCase();
+ const union=(a,b)=>{const seen=new Set();return [...a,...b].filter(x=>{const k=canonical(x);if(seen.has(k))return false;seen.add(k);return true})};
+ const text=(a,b)=>!a?b||'':!b||a===b?a:a+'\n\n【クラウド側】\n'+b;
+ function mergeState(a,b,id,label){
+  if(!a)return clone(b||neutral);if(!b)return clone(a);
+  const out={};for(const k of new Set([...Object.keys(neutral),...Object.keys(a),...Object.keys(b)])){
+   const x=a[k]??neutral[k],y=b[k]??neutral[k];
+   if(same(x,y)){if(x!==undefined)out[k]=clone(x);continue}
+   conflicts.push({id,name:label,field:k,local:x??null,remote:y??null});
+   if(k==='memo'||k==='reasonDetail')out[k]=text(x,y);
+   else if(k==='reasons')out[k]=union(x||[],y||[]);
+   else if(k==='highlights'){out[k]={};for(const field of new Set([...Object.keys(x||{}),...Object.keys(y||{})])){const marks=union(x?.[field]||[],y?.[field]||[]);if(marks.length>300)throw Error('マーカー上限超過：変更なし');out[k][field]=marks}}
+   else {const selected=preference==='local'?x:y;if(selected!==undefined)out[k]=clone(selected)}
+  }return out;
+ }
+ function add(row,st,side,old){let id=row.id;if(rows.has(id)){while(occupied.has(next))next++;id=next++;occupied.add(id);stats.collisions++;}if(side)remaps[side][old]=id;rows.set(id,{...clone(row),id});states[id]=clone(st||neutral);return id}
+ for(const id of [...occupied]){
+  const l=L.get(id),r=R.get(id),b=base.get(id);
+  if(l&&!r)stats.localOnly++;if(r&&!l)stats.remoteOnly++;
+  if(l&&r){if(!same(l,r))stats.rowDiff++;if(!same(local.state[id],remote.state[id]))stats.stateDiff++}
+  if(b){
+   const lm=l&&name(l)===name(b),rm=r&&name(r)===name(b);
+   add(b,mergeState(lm?local.state[id]:null,rm?remote.state[id]:null,id,b.name));
+   if(lm)remaps.local[id]=id;if(rm)remaps.remote[id]=id;
+   if(l&&!lm){if(r&&!rm&&name(l)===name(r)){const n=add(preference==='local'?l:r,mergeState(local.state[id],remote.state[id],id,l.name),'local',id);remaps.remote[id]=n}else add(l,local.state[id],'local',id)}
+   if(r&&!rm&&!(l&&!lm&&name(l)===name(r)))add(r,remote.state[id],'remote',id);
+  }else if(l&&r&&name(l)===name(r)){const n=add(preference==='local'?l:r,mergeState(local.state[id],remote.state[id],id,l.name),'local',id);remaps.remote[id]=n}
+  else {if(l)add(l,local.state[id],'local',id);if(r)add(r,remote.state[id],'remote',id)}
+ }
+ const searches=union(local.savedSearches||[],remote.savedSearches||[]);
+ const histories=union(...['local','remote'].map(side=>(side==='local'?local:remote).decisionHistory?.map(h=>({...h,id:remaps[side][h.id]??h.id}))||[]));
+ // Application limits are intentionally respected. Full originals remain in archives.
+ const payload={version:2,data:[...rows.values()].sort((a,b)=>a.id-b.id),state:states,savedSearches:searches.slice(0,100),decisionHistory:histories.slice(-50)};
+ stats.total=rows.size;stats.archivedSearches=Math.max(0,searches.length-100);stats.archivedHistory=Math.max(0,histories.length-50);
+ validate(payload);return {payload,stats,conflicts};
+}
+function backupPair(local,remote){validate(local);validate(remote);return {local:JSON.stringify(local),remote:JSON.stringify(remote)}}
+root.JobSyncCore={canonical,comparable,validate,validateImport,MAX_BYTES,plan,canAppendBaseline,employmentPolicy,lifeGrade,mergeSnapshots,backupPair};
 })(typeof module==='object'&&module.exports?module.exports:globalThis);
