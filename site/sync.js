@@ -26,6 +26,7 @@ const resetLink=document.createElement('a');resetLink.href='./reset-password.htm
 const buttons=document.createElement('div');buttons.className='actions';panel.append(buttons);
 function button(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;buttons.append(b);return b}
 const now=button('今すぐ同期',()=>run('auto')), upload=button('この端末のデータをクラウドに保存',()=>run('upload')), pull=button('クラウドから復元',()=>run('pull')), history=button('クラウド履歴',()=>showHistory()), recover=button('端末の復元前バックアップ',()=>downloadRecovery()), logout=button('ログアウト',()=>signOut());
+const diagnose=button('同期差分を確認（読み取り専用）',()=>diagnoseSync());
 const help=document.createElement('p');help.className='sub';help.style.color='var(--muted)';help.textContent='ログインなしでもゲストとして利用できます。招待アカウントは個別のデータ領域に保存します。ゲストからの引継ぎは明示操作のみ。ログアウトするとゲストに戻ります。ブラウザ保存は暗号化・同一OS利用者からの隔離ではないため、共有PCでは別ブラウザプロファイルを使ってください。';panel.append(help);
 const historyList=document.createElement('div');panel.append(historyList);
 const archive=button('旧資料・退避バックアップ',()=>showArchive());
@@ -131,7 +132,7 @@ function updateIntro(){
  if(owner&&!switching&&!atlasMoving&&atlasView===null&&intro.open)enterAtlasJobs();
 }
 function show(message){status.textContent=message;summary.textContent='アカウント・端末間同期｜'+message.slice(0,55);
- for(const b of [now,upload,pull,history,archive,logout])b.disabled=!owner||busy||switching;
+ for(const b of [now,upload,pull,history,archive,logout,diagnose])b.disabled=!owner||busy||switching;
  archive.hidden=role!=='admin';invite.hidden=role!=='admin';invite.disabled=busy||switching;
  transfer.hidden=!owner;transfer.disabled=!owner||busy||switching||!!knownRaw;
  legacy.hidden=!!owner||switching||!!readRaw('job-sync-v1-meta')||!readRaw('job-judgment-v2');legacy.disabled=busy||!!knownRaw;
@@ -209,6 +210,31 @@ async function run(mode){
   }
  }catch(e){show(String(e.message||'').includes('save rate limit')?'保存間隔の制限により自動再試行します（端末内保存済み）':'同期できません（端末内保存は維持）：'+String(e.message||'通信エラー').slice(0,150))}
  finally{busy=false;show(status.textContent);if(owner&&expected.generation!==sessionGeneration)setTimeout(()=>run('auto'),0)}
+}
+// Read-only comparison. Never save, restore, merge, or change sync metadata.
+async function diagnoseSync(){
+ if(!client||!owner||busy||switching)return;
+ busy=true;show('同期差分を読み取り中…');const expected=context();
+ try{
+  const local=current(),localHash=await digest(local),meta=getMeta();
+  const info=await getRemote(expected);checkOwner(expected);
+  const base=new Map(seed.map(r=>[r.id,r.name]));
+  const counts=(p)=>{const rows=new Map(p.data.map(r=>[r.id,r]));let missing=0,collision=0;for(const [id,name] of base){const r=rows.get(id);if(!r)missing++;else if(r.name!==name)collision++}return {total:p.data.length,missing,collision}};
+  const l=counts(local);let message='公開求人原本 '+seed.length+'件／端末 '+l.total+'件（原本ID未収録 '+l.missing+'、同ID別名 '+l.collision+'）';
+  if(info){
+   const row=await getPayload(info.revision,expected);checkOwner(expected);
+   const c=counts(row.payload),cloudRows=new Map(row.payload.data.map(r=>[r.id,r]));
+   let localOnly=0,cloudOnly=0,rowDiff=0,stateDiff=0;
+   const localRows=new Map(local.data.map(r=>[r.id,r]));
+   for(const [id,r] of localRows){const q=cloudRows.get(id);if(!q)localOnly++;else {if(C.canonical(r)!==C.canonical(q))rowDiff++;if(C.canonical(local.state[id])!==C.canonical(row.payload.state[id]))stateDiff++}}
+   for(const id of cloudRows.keys())if(!localRows.has(id))cloudOnly++;
+   message+='／クラウド '+c.total+'件（原本ID未収録 '+c.missing+'、同ID別名 '+c.collision+'）／端末のみ '+localOnly+'、クラウドのみ '+cloudOnly+'、共通IDの求人差 '+rowDiff+'、判断差 '+stateDiff+'／端末ハッシュ変更 '+(meta?String(localHash!==meta.hash):'不明')+'／クラウド改訂 '+row.revision+'・端末基準 '+(meta?.revision??'不明');
+  }else message+='／クラウド保存なし';
+  checkOwner(expected);
+  historyList.replaceChildren();const p=document.createElement('p');p.textContent=message+'。読み取り専用：保存・復元・競合解消は行っていません。';historyList.append(p);
+  show('差分診断完了（変更なし）');
+ }catch(e){show('差分診断失敗（変更なし）')}
+ finally{busy=false;show(status.textContent)}
 }
 async function showHistory(){
  if(!owner||busy)return;historyList.replaceChildren();const expected=context();
