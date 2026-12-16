@@ -166,7 +166,7 @@ function checkOwner(expected){if(switching||!owner||owner!==expected.owner||subj
 async function getRemote(expected){checkOwner(expected);const {data,error}=await client.from('job_sync_current').select('revision,updated_at').eq('user_id',expected.id).maybeSingle();if(error)throw error;if(!data){const verified=await client.auth.getUser();if(verified.error||!verified.data?.user)throw Error('認証の有効期限が切れています。ログインし直してください。');}return data}
 async function getPayload(rev,expected){checkOwner(expected);const {data,error}=await client.from('job_sync_current').select('revision,payload,updated_at').eq('user_id',expected.id).eq('revision',rev).maybeSingle();if(error)throw error;if(!data)throw Error('クラウドが更新されました。再度同期してください。');C.validate(data.payload);return data}
 async function applyRemote(info,local,localHash,expected){
- const row=await getPayload(info.revision,expected);checkOwner(expected);
+ const row=await getPayload(info.revision,expected);const remoteHash=await digest(row.payload);checkOwner(expected);
  const beforeRaw=knownRaw;
  const afterHash=await digest(current());checkOwner(expected);
  if(afterHash!==localHash||readRaw(key)!==beforeRaw||knownRaw!==beforeRaw)throw Error('通信中に端末が編集されました。再度確認してください。');
@@ -174,10 +174,10 @@ async function applyRemote(info,local,localHash,expected){
  backupLocal(local);
  try{restore(row.payload);mergeBaseline();if(!originalPersist())throw Error('端末に保存できません');knownRaw=readRaw(key)}
  catch(e){restore(local);mergeBaseline();throw e}
- const applied=current(),hash=await digest(applied);checkOwner(expected);putMeta(row.revision,hash);paused=false;render();if(await digest(current())!==hash){clearTimeout(timer);timer=setTimeout(()=>run('auto'),1800)}show('同期済み・クラウド復元 '+new Date(row.updated_at).toLocaleString('ja-JP'));
+ const applied=current(),hash=await digest(applied);checkOwner(expected);putMeta(row.revision,remoteHash);paused=false;render();if(hash!==remoteHash||await digest(current())!==hash){clearTimeout(timer);timer=setTimeout(()=>run('auto'),1800)}show('同期済み・クラウド復元 '+new Date(row.updated_at).toLocaleString('ja-JP'));
 }
 async function saveRemote(info,local,hash,expected){
- checkOwner(expected);const revision=info?Number(info.revision):0;
+ checkOwner(expected);if(await digest(current())!==hash||readRaw(key)!==knownRaw)throw Error('通信中に端末が編集されました。再度確認してください。');checkOwner(expected);const revision=info?Number(info.revision):0;
  const {data,error}=await client.rpc('job_sync_save_scoped',{p_owner:expected.id,p_expected:revision,p_payload:local});
  if(error)throw error;checkOwner(expected);
  if(data===null||data===false){paused=true;show('競合：クラウドが先に更新されました。上書きしていません。');return}
@@ -203,7 +203,12 @@ async function run(mode){
   switch(C.plan(meta,owner,hash,remote,!!knownRaw)){
    case 'initialize':ready=false;show('初回登録待ち：元のPCのデータをクラウドに保存してください');panel.open=true;break;
    case 'choose':ready=false;show('初回接続：端末とクラウドのどちらを使用するか選択してください');panel.open=true;break;
-   case 'conflict':paused=true;show('競合：両方に変更があります。バックアップ後、保存先を選択してください');panel.open=true;break;
+   case 'conflict':{
+    const row=await getPayload(remote.revision,expected);checkOwner(expected);
+    const baseline={data:seed.map(cleanRow),state:Object.fromEntries(seed.map(r=>[r.id,cleanState({})]))};
+    if(C.canAppendBaseline(local,row.payload,baseline)){await saveRemote(remote,local,hash,expected);break;}
+    paused=true;show('競合：両方に変更があります。個人判断を保持するため自動上書きしません。同期差分を確認してください');panel.open=true;break;
+   }
    case 'pull':await applyRemote(remote,local,hash,expected);break;
    case 'push':await saveRemote(remote,local,hash,expected);break;
    case 'same':ready=true;show('同期済み '+new Date(remote.updated_at).toLocaleString('ja-JP'));break;

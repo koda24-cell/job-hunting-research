@@ -47,5 +47,23 @@ function plan(meta,owner,hash,remote,hasLocal){
  if(Number(remote.revision)!==meta.revision)return dirty?'conflict':'pull';
  return dirty?'push':'same';
 }
-root.JobSyncCore={canonical,comparable,validate,validateImport,MAX_BYTES,plan};
+// Only reconcile an append-only public baseline update. Every shared row, personal state,
+ // saved search and decision history must match exactly. Otherwise keep the conflict.
+function canAppendBaseline(local,remote,baseline){
+ const same=(a,b)=>canonical(a)===canonical(b);
+ if(local.data.length<=remote.data.length||!same(local.savedSearches||[],remote.savedSearches||[])||!same(local.decisionHistory||[],remote.decisionHistory||[]))return false;
+ const locals=new Map(local.data.map(r=>[r.id,r])), remotes=new Map(remote.data.map(r=>[r.id,r])), official=new Map(baseline.data.map(r=>[r.id,r]));
+ for(const r of remote.data){if(!locals.has(r.id)||!same(locals.get(r.id),r)||!same(local.state[r.id],remote.state[r.id]))return false}
+ for(const r of local.data){if(!remotes.has(r.id)&&(!official.has(r.id)||!same(official.get(r.id),r)||!same(local.state[r.id],baseline.state[r.id])))return false}
+ return true;
+}
+function employmentPolicy(value){
+ const s=String(value||''),nonemployee=/業務委託|パート|アルバイト|派遣|出来高/.test(s),employee=/正社員|契約社員/.test(s);
+ return nonemployee?(employee?'未分類':'▲▲'):'';
+}
+function lifeGrade(notes){
+ const matches=[...String(notes||'').matchAll(/生活(?:可能)?(?:判定)?\s*[:：]?\s*([ABCD](?:[〜～][ABCD])?)(?![A-Za-z])/g)];
+ return matches.length?matches[matches.length-1][1]:'';
+}
+root.JobSyncCore={canonical,comparable,validate,validateImport,MAX_BYTES,plan,canAppendBaseline,employmentPolicy,lifeGrade};
 })(typeof module==='object'&&module.exports?module.exports:globalThis);

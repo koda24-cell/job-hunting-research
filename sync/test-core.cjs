@@ -30,3 +30,23 @@ assert.throws(()=>C.validate({...valid,decisionHistory:Array.from({length:51},()
 assert.throws(()=>C.validate({...valid,state:{1:JSON.parse('{"constructor":{"prototype":{}}}')}}));
 assert.throws(()=>C.validate({...valid,state:{1:{a:Array.from({length:20},()=>('あ'.repeat(60000)))}}}));
 console.log('24 sync/security assertions passed');
+
+const shared={id:1,name:'original'},fresh={id:729,name:'new baseline'};
+const neutral={rating:'未記入',decision:'未判断',progress:'未応募',memo:''};
+const remoteAppend={data:[shared],state:{1:{rating:'△',memo:'keep'}},savedSearches:[],decisionHistory:[]};
+const localAppend={...remoteAppend,data:[shared,fresh],state:{...remoteAppend.state,729:neutral}};
+const baselineAppend={data:[fresh],state:{729:neutral}};
+assert.equal(C.canAppendBaseline(localAppend,remoteAppend,baselineAppend),true);
+assert.equal(C.canAppendBaseline({...localAppend,state:{...localAppend.state,1:{rating:'▲',memo:'keep'}}},remoteAppend,baselineAppend),false);
+assert.equal(C.canAppendBaseline({...localAppend,state:{...localAppend.state,729:{...neutral,memo:'private'}}},remoteAppend,baselineAppend),false);
+assert.equal(C.canAppendBaseline({...localAppend,data:[{...shared,name:'different'},fresh]},remoteAppend,baselineAppend),false);
+assert.equal(C.canAppendBaseline({...localAppend,decisionHistory:[{id:1}]},remoteAppend,baselineAppend),false);
+assert.equal(C.canAppendBaseline(localAppend,{...remoteAppend,savedSearches:[{name:'keep'}]},baselineAppend),false);
+assert.equal(C.canAppendBaseline(localAppend,remoteAppend,{data:[],state:{}}),false);
+for(const v of ['業務委託','派遣','パート・アルバイト'])assert.equal(C.employmentPolicy(v),'▲▲');
+for(const v of ['正社員','契約社員'])assert.equal(C.employmentPolicy(v),'');
+assert.equal(C.employmentPolicy('契約社員または業務委託'),'未分類');
+assert.equal(C.lifeGrade('生活判定 D：給与非公開'),'D');
+assert.equal(C.lifeGrade('生活C〜A：給与幅'),'C〜A');
+assert.equal(C.lifeGrade('生活費22.5万円'),'');
+console.log('16 additional safe baseline and research display assertions passed');
