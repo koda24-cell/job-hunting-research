@@ -1,0 +1,21 @@
+name: Public deployment verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'sync/check-public-deploy.cjs'
+      - '.github/workflows/public-deploy-verification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Fetch both public application files (read only)
+        run: node sync/check-public-deploy.cjs
