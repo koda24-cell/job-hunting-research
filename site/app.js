@@ -318,6 +318,7 @@ function renderStats(){
  const excluded=available.filter(applied).length;
  $('applicationFilterHint').textContent=inSelection?'選考管理では応募済み・終了済みも表示します。':hide.checked?excluded+'件を非表示。選考管理で確認・編集できます。':'応募済み・終了済みも一覧に表示しています。';
  const browse=available.filter(r=>!hide.checked||!applied(r)),nav=$('tabs');nav.replaceChildren();
+ $('applicationFilterHint').textContent+=' ｜保存総数 '+data.length+'件／公開求人原本 '+seed.length+'件／表示対象 '+browse.length+'件（非表示 '+(data.length-browse.length)+'件）';
  for(const [id,label,n] of [['all','全企業',browse.length],['candidate','候補リスト',browse.filter(candidate).length],['rejected','見送りリスト',browse.filter(rejected).length],['selection','選考管理',excluded],['unjudged','未判断',browse.filter(r=>rowState(r).decision==='未判断').length]]){
   const b=el('button',tab===id?'active':'',label+' '+n);b.setAttribute('aria-pressed',String(tab===id));
   b.onclick=()=>{if(tab!==id){clearHeld();if(id==='selection'||tab==='selection'){$('rating').value=''}}tab=id;render()};nav.append(b)
