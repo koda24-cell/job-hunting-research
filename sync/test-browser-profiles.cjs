@@ -109,6 +109,24 @@ async function main(){
  assert(search.ids.includes(343)&&search.ids.includes(344)&&search.ids.includes(345),'newly verified Dimps rows are not hidden');
  assert(search.visible,'new jobs are rendered in the jobs view');
  console.log('New public jobs merged into older local profile; verified filter and visible table passed.');
+ // The two reported stale snapshot sizes must gain every baseline ID without replacing personal data.
+ const recovery=await ev(`(()=>{
+  const original=copy(payload()), results=[];
+  try{
+   for(const n of [622,700]){
+    const old=seed.slice(0,n).map(cleanRow),first=old[0].id,st=Object.fromEntries(old.map(r=>[r.id,cleanState({})]));
+    st[first]=cleanState({rating:'△',decision:'候補',progress:'書類選考中',memo:'synthetic keep',appliedDate:'2026-12-01'});
+    const expected=JSON.stringify(st[first]);restore({version:2,data:old,state:st,savedSearches:[{name:'test',filters:{}}],decisionHistory:[{id:first,name:old[0].name,before:'未判断',after:'候補'}]});mergeBaseline();
+    results.push({input:n,count:data.length,allIds:seed.every(r=>data.some(x=>x.id===r.id&&x.name===r.name)),preserved:JSON.stringify(state[first])===expected,searches:savedSearches.length,history:decisionHistory.length});
+   }
+  }finally{restore(original);mergeBaseline();render()}
+  return results
+ })()`);
+ for(const item of recovery){assert.equal(item.count,729,'baseline recovery from '+item.input);assert(item.allIds&&item.preserved,'all official rows and personal state kept');assert.equal(item.searches,1);assert.equal(item.history,1)}
+ const latestSearch=await ev(`(()=>{const q=document.getElementById('q'),results=[];for(const id of [722,728,729,726,674]){const item=seed.find(r=>r.id===id);q.value=item.name;render();const hit=matchingRows().some(r=>r.id===id),text=document.querySelector('main').innerText;results.push({id,hit,classified:id===726?text.includes('雇用判定：未分類'):id===674?text.includes('雇用判定：▲▲'):text.includes('生活判定：')})}document.getElementById('reset').click();return results})()`);
+ for(const r of latestSearch)assert(r.hit&&r.classified,'latest search and classification '+r.id);
+ console.log('622/700 synthetic snapshots restored to 729; IDs 722/728/729, mixed and excluded employment, personal decision and history verified.');
+
 
  assert.equal(await ev('document.getElementById("careerIntro").open'),false,'start opens existing account panel');
  assert.equal(await ev('Array.from(document.querySelectorAll("details")).find(d=>d.querySelector("summary")?.textContent.includes("アカウント・端末間同期")).open'),true);
