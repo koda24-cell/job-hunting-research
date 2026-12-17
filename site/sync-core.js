@@ -59,7 +59,7 @@ function canAppendBaseline(local,remote,baseline){
 }
 function employmentPolicy(value){
  const s=String(value||''),nonemployee=/業務委託|パート|アルバイト|派遣|出来高/.test(s),employee=/正社員|契約社員/.test(s);
- return nonemployee?(employee?'未分類':'▲▲'):'';
+ return nonemployee?(employee?'未分類':'▲▲'):employee?'':'未分類';
 }
 function lifeGrade(notes){
  const matches=[...String(notes||'').matchAll(/生活(?:可能)?(?:判定)?\s*[:：]?\s*([ABCD](?:[〜～][ABCD])?)(?![A-Za-z])/g)];
@@ -113,5 +113,33 @@ function mergeSnapshots(local,remote,baseline,neutral,preference='local'){
  validate(payload);return {payload,stats,conflicts};
 }
 function backupPair(local,remote){validate(local);validate(remote);return {local:JSON.stringify(local),remote:JSON.stringify(remote)}}
-root.JobSyncCore={canonical,comparable,validate,validateImport,MAX_BYTES,plan,canAppendBaseline,employmentPolicy,lifeGrade,mergeSnapshots,backupPair};
+function estimateEmployeeNet(monthly,region='愛知'){const annual=monthly*12;const rate=({東京:.1469,大阪:.1483,愛知:.1473})[region]??.1473;const social=annual*rate;const deduction=annual<=220?74:annual<=360?annual*.3+8:annual<=660?annual*.2+44:annual<=850?annual*.1+110:195;const income=Math.max(0,annual-deduction);const taxable=Math.max(0,income-social-(income<=489?104:income<=655?67:62));const tax=(taxable<=195?taxable*.05:taxable<=330?taxable*.1-9.75:taxable<=695?taxable*.2-42.75:taxable<=900?taxable*.23-63.6:taxable<=1800?taxable*.33-153.6:taxable<=4000?taxable*.4-279.6:taxable*.45-479.6)*1.021;const residentDeduction=annual<=190?65:annual<=360?annual*.3+8:annual<=660?annual*.2+44:annual<=850?annual*.1+110:195;const resident=Math.max(0,annual-residentDeduction-social-43)*.1+.5;return Math.max(0,(annual-social-tax-resident)/12)}
+
+// v2-compatible sparse snapshots: only exact, neutral public rows may be omitted.
+// Old clients can import the ordinary data/state pair and restore missing public rows.
+// Preserve ordering in current clients; private rows, edited rows and all non-neutral states stay intact.
+function compactCatalog(snapshot,baseline,neutral){
+ validate(snapshot);
+ const originals=new Map(baseline.map(r=>[r.id,r])),same=(a,b)=>canonical(a)===canonical(b),data=[],state={},omitted=[];
+ const referenced=new Set((snapshot.decisionHistory||[]).map(x=>x.id));
+ for(const r of snapshot.data){
+  if(!referenced.has(r.id)&&originals.has(r.id)&&same(r,originals.get(r.id))&&same(snapshot.state[r.id],neutral)){omitted.push(r.id);continue}
+  data.push(r);state[r.id]=snapshot.state[r.id];
+ }
+ if(!omitted.length)return snapshot;
+ const out={...snapshot,data,state,catalogOmitted:omitted,catalogOrder:snapshot.data.map(r=>r.id)};
+ return validate(out);
+}
+function expandCatalog(snapshot,baseline,neutral){
+ validate(snapshot);if(snapshot.catalogOmitted===undefined)return snapshot;
+ const ids=new Set(snapshot.data.map(r=>r.id)),missing=snapshot.catalogOmitted,order=snapshot.catalogOrder;
+ if(!Array.isArray(missing)||!Array.isArray(order)||missing.some(id=>!Number.isSafeInteger(id)||id<1||ids.has(id))||new Set(missing).size!==missing.length||new Set(order).size!==order.length||order.length!==ids.size+missing.length||order.some(id=>!ids.has(id)&&!missing.includes(id)))throw Error('共通求人参照が不正です');
+ const catalog=new Map(baseline.map(r=>[r.id,r])),rows=new Map(snapshot.data.map(r=>[r.id,r])),state={...snapshot.state};
+ for(const id of missing)if(catalog.has(id)){rows.set(id,catalog.get(id));state[id]=JSON.parse(JSON.stringify(neutral))}
+ const out={...snapshot,data:order.filter(id=>rows.has(id)).map(id=>rows.get(id)),state};delete out.catalogOmitted;delete out.catalogOrder;
+ return validate(out);
+}
+
+root.JobSyncCore={estimateEmployeeNet,compactCatalog,expandCatalog,canonical,comparable,validate,validateImport,MAX_BYTES,plan,canAppendBaseline,employmentPolicy,lifeGrade,mergeSnapshots,backupPair};
 })(typeof module==='object'&&module.exports?module.exports:globalThis);
+

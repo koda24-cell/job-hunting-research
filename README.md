@@ -42,3 +42,11 @@
 - 求人票に記載された数字と第三者の口コミ・推測は分ける。求人票ごとに条件が異なる場合は混同しない。
 - 応募状況（検討中・保留・見送り・応募済み）は本人の判断に応じて更新し、見送り理由を残す。
 - このリポジトリはコタマの冒険の開発とは独立した就職活動用の資料。
+
+
+## 共有と個人ノート（2026-12-17改善）
+- 共有URL: https://koda24-cell.github.io/job-hunting-research/site/share.html （閲覧のみ、ログイン不要）。
+- 個人ノート: https://koda24-cell.github.io/job-hunting-research/site/?view=jobs&local=1 （ゲストは自分の端末内のみ、ログイン者は本人領域のみ）。
+- GitHub Pagesを唯一の公開対象とする。Cloudflareの更新は不要。
+- 求人追加時は **site/app.js の既存ID・本人領域を保持**し、重複チェック、雇用形態・勤務地・給与根拠の公開URL・確認日を付ける。東京のイラスト職を優先。変更後は `node sync/build-shared-catalog.cjs` を実行し、`site/index.html` の app.js キャッシュ識別子を `git hash-object site/app.js` に更新する。
+- 公開求人には本人の経歴・卒業年・応募情報・判断・メモを含めない。旧履歴については別途プライバシー監査を行い、履歴の破棄や公開範囲の変更は承認なしにしない。

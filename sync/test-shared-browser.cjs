@@ -1,0 +1,32 @@
+const assert=require('node:assert/strict'),fs=require('fs'),os=require('os'),path=require('path'),cp=require('child_process');
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),'job-share-test-'));
+const chrome=cp.spawn(process.env.BROWSER_BIN||'google-chrome',['--headless','--no-sandbox','--disable-dev-shm-usage','--remote-debugging-port=0','--user-data-dir='+dir,'about:blank'],{stdio:'ignore'});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{
+ let port;for(let i=0;i<100;i++){try{port=Number(fs.readFileSync(path.join(dir,'DevToolsActivePort'),'utf8').split('\n')[0]);if(port)break}catch{}await sleep(100)}assert(port,'browser debug port');
+ const pages=await(await fetch('http://127.0.0.1:'+port+'/json/list')).json();const ws=new WebSocket(pages[0].webSocketDebuggerUrl);await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j});
+ let seq=0;const pending=new Map(),writes=[];ws.onmessage=e=>{const v=JSON.parse(e.data);if(v.method==='Network.requestWillBeSent'&&v.params.request.method!=='GET')writes.push(v.params.request.method);if(pending.has(v.id)){const r=pending.get(v.id);pending.delete(v.id);r(v.result)}};
+ const cmd=(method,params={})=>new Promise(r=>{const id=++seq;pending.set(id,r);ws.send(JSON.stringify({id,method,params}))});
+ const ev=async expression=>{const r=await cmd('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.text);return r.result.value};
+ async function until(expression){for(let i=0;i<100;i++){try{if(await ev(expression))return}catch{}await sleep(100)}throw Error('timeout: '+expression)}
+ await cmd('Network.enable');await cmd('Page.enable');await cmd('Page.navigate',{url:'http://127.0.0.1:8765/site/share.html'});
+ await until('document.querySelector("#rows tr")!==null');
+ const n=JSON.parse(fs.readFileSync('site/shared-jobs.json')).length;
+ assert((await ev('document.getElementById("count").textContent')).includes('公開求人原本 '+n+'件'));
+ assert(await ev('document.getElementById("shareWarning").textContent.includes("分類・評価・メモはできません")'));
+ assert.equal(await ev('document.querySelectorAll("textarea,[contenteditable],input[type=checkbox],button[data-marker-mode]").length'),0);
+ assert.equal(await ev('Array.from(document.querySelectorAll("button")).some(b=>/保存|候補|見送り|編集/.test(b.textContent))'),false);
+ const before=await ev('JSON.stringify(Object.keys(localStorage).sort())');
+ const initial=await ev('performance.getEntriesByName("share-initial").at(-1).duration');
+ await ev('document.getElementById("q").value="イラスト";document.getElementById("q").dispatchEvent(new Event("input"))');
+ const filter=await ev('performance.getEntriesByName("share-filter").at(-1).duration');
+ await ev('document.getElementById("policy").value="▲▲";document.getElementById("policy").dispatchEvent(new Event("change"))');
+ const policy=await ev('performance.getEntriesByName("share-filter").at(-1).duration');
+ assert.equal(await ev('JSON.stringify(Object.keys(localStorage).sort())'),before);
+ await cmd('Page.reload',{ignoreCache:true});await until('document.querySelector("#rows tr")!==null');
+ assert.equal(await ev('document.getElementById("q").value'),'');
+ assert.equal(await ev('JSON.stringify(Object.keys(localStorage).sort())'),before);
+ assert.equal(writes.length,0);
+ console.log(JSON.stringify({rows:n,initialMs:initial,searchMs:filter,policyFilterMs:policy,writeRequests:writes.length,storageUnchanged:true,editingControls:0,reloadClean:true}));
+ ws.close();
+})().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>{chrome.kill();setTimeout(()=>{try{fs.rmSync(dir,{recursive:true,force:true})}catch{};process.exit(process.exitCode||0)},300)});

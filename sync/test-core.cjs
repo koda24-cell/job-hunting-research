@@ -65,3 +65,15 @@ assert.equal(C.mergeSnapshots(left,right,public729,neutral,'remote').payload.sta
 const pair=C.backupPair(left,right);assert.deepEqual(JSON.parse(pair.local),left);assert.deepEqual(JSON.parse(pair.remote),right);
 const collision=snapshot([{id:1,name:'private collision'}]);const col=C.mergeSnapshots(left,collision,public729,neutral);assert.equal(col.payload.data.length,730);assert(col.payload.data.some(r=>r.name==='private collision'&&r.id>729));
 console.log('Safe merge synthetic 622/700/729, 37 judgment differences, 180 row differences, cloud-only row and exact backups passed');
+
+
+const neutralCatalog=[{id:1,name:'public A'},{id:2,name:'public B'},{id:3,name:'public C'},{id:4,name:'public D'}];
+const full=snapshot([...neutralCatalog,{id:9001,name:'private E'}]);full.state[2]={...neutral,memo:'private memo'};full.data[2]={id:3,name:'edited public C'};
+const sparse=C.compactCatalog(full,neutralCatalog,neutral);
+assert.deepEqual(sparse.catalogOmitted,[1,4]);
+assert.deepEqual(sparse.data.map(r=>r.id),[2,3,9001]);
+assert.deepEqual(C.expandCatalog(sparse,neutralCatalog,neutral),full);
+assert.deepEqual(C.expandCatalog(full,neutralCatalog,neutral),full);
+assert.throws(()=>C.expandCatalog({...sparse,catalogOmitted:[2]},neutralCatalog,neutral));
+assert.equal(C.expandCatalog(sparse,neutralCatalog.map(r=>r.id===1?{...r,name:'updated A'}:r),neutral).data[0].name,'updated A');
+console.log('Sparse catalog compatibility: neutral rows only, private/edited rows and state preserved, v2 legacy unchanged.');
