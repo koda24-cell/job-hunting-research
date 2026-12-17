@@ -25,6 +25,8 @@ jobs:
           node --check site/sync.js
           node --check site/sync-core.js
           node --check site/reset-password.js
+          node sync/build-shared-catalog.cjs --check
+          node --check site/share.js
           node sync/test-core.cjs
           node sync/test-invite-handler.mjs
           node sync/test-profiles.cjs
@@ -79,11 +81,13 @@ jobs:
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
           for i in $(seq 1 20); do if curl -fsS http://127.0.0.1:8765/site/ >/dev/null; then break; fi; sleep 1; done
-          timeout 60s google-chrome --headless --no-sandbox --disable-dev-shm-usage --disable-gpu --user-data-dir="$(mktemp -d)" --virtual-time-budget=15000 --dump-dom http://127.0.0.1:8765/site/ > /tmp/job-site.html 2>/tmp/job-site-chrome.log
+          timeout 60s google-chrome --headless --no-sandbox --disable-dev-shm-usage --disable-gpu --user-data-dir="$(mktemp -d)" --virtual-time-budget=15000 --dump-dom "http://127.0.0.1:8765/site/?local=1" > /tmp/job-site.html 2>/tmp/job-site-chrome.log
           grep -q 'アカウント・端末間同期' /tmp/job-site.html
           grep -q '未ログイン・端末内保存' /tmp/job-site.html
           grep -q 'アビリブ' /tmp/job-site.html
+          node sync/test-shared-browser.cjs
           node sync/test-browser-profiles.cjs
           timeout 60s google-chrome --headless --no-sandbox --disable-dev-shm-usage --disable-gpu --user-data-dir="$(mktemp -d)" --virtual-time-budget=15000 --dump-dom http://127.0.0.1:8765/site/reset-password.html > /tmp/job-reset.html 2>/tmp/job-reset-chrome.log
           grep -q '登録したメールアドレスへ再設定用メールを送ります' /tmp/job-reset.html
           echo "Browser smoke checks passed (public site, authentication SDK and recovery form)."
+
