@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-16",
-  "sourceSha256": "1694a6923afe6ccea48b7f863073c98c7b36c7d838a70fe00d22a10c6051867e",
-  "registered": 734,
+  "date": "2026-12-17",
+  "sourceSha256": "ea6325292bfcbf5165c3b7347e36ed359c6327d254028e0e078ec3f8519d412b",
+  "registered": 735,
   "sourceResults": [
     {
       "provider": "greenhouse",
@@ -9,7 +9,7 @@
       "company": "Tango Gameworks",
       "status": "ok",
       "http": null,
-      "elapsedMs": 126,
+      "elapsedMs": 221,
       "matching": 3
     },
     {
@@ -18,7 +18,7 @@
       "company": "Sony Interactive Entertainment",
       "status": "ok",
       "http": null,
-      "elapsedMs": 73,
+      "elapsedMs": 204,
       "matching": 5
     },
     {
@@ -27,7 +27,7 @@
       "company": "Hasbro",
       "status": "ok",
       "http": null,
-      "elapsedMs": 98,
+      "elapsedMs": 153,
       "matching": 1
     },
     {
@@ -36,17 +36,8 @@
       "company": "SkyDrive",
       "status": "ok",
       "http": null,
-      "elapsedMs": 63,
+      "elapsedMs": 71,
       "matching": 3
-    },
-    {
-      "provider": "lever",
-      "token": "mujininc",
-      "company": "Mujin",
-      "status": "ok",
-      "http": null,
-      "elapsedMs": 4840,
-      "matching": 6
     },
     {
       "provider": "greenhouse",
@@ -54,17 +45,8 @@
       "company": "WPP",
       "status": "ok",
       "http": null,
-      "elapsedMs": 135,
+      "elapsedMs": 152,
       "matching": 2
-    },
-    {
-      "provider": "lever",
-      "token": "limitbreak",
-      "company": "Limit Break",
-      "status": "ok",
-      "http": null,
-      "elapsedMs": 27,
-      "matching": 0
     },
     {
       "provider": "greenhouse",
@@ -72,7 +54,7 @@
       "company": "CASETiFY",
       "status": "ok",
       "http": null,
-      "elapsedMs": 51,
+      "elapsedMs": 73,
       "matching": 0
     },
     {
@@ -81,8 +63,26 @@
       "company": "Glance",
       "status": "ok",
       "http": null,
-      "elapsedMs": 104,
+      "elapsedMs": 68,
       "matching": 1
+    },
+    {
+      "provider": "lever",
+      "token": "mujininc",
+      "company": "Mujin",
+      "status": "ok",
+      "http": null,
+      "elapsedMs": 7687,
+      "matching": 6
+    },
+    {
+      "provider": "lever",
+      "token": "limitbreak",
+      "company": "Limit Break",
+      "status": "ok",
+      "http": null,
+      "elapsedMs": 62,
+      "matching": 0
     },
     {
       "provider": "lever",
@@ -90,7 +90,7 @@
       "company": "Arc'teryx",
       "status": "ok",
       "http": null,
-      "elapsedMs": 161,
+      "elapsedMs": 228,
       "matching": 1
     },
     {
@@ -99,7 +99,7 @@
       "company": "CIC",
       "status": "ok",
       "http": null,
-      "elapsedMs": 74,
+      "elapsedMs": 75,
       "matching": 0
     }
   ],
@@ -130,7 +130,7 @@
       "status": "needs_external_review",
       "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-16"
+      "lastSeen": "2026-12-17"
     },
     {
       "key": "greenhouse:glance:8020128",
@@ -158,7 +158,7 @@
       "status": "needs_external_review",
       "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-16"
+      "lastSeen": "2026-12-17"
     },
     {
       "key": "greenhouse:siei:6231855004",
@@ -186,7 +186,7 @@
       "status": "needs_external_review",
       "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-16"
+      "lastSeen": "2026-12-17"
     },
     {
       "key": "greenhouse:hasbro:4531820009",
@@ -212,9 +212,9 @@
         "bodyCharacters": 6586
       },
       "status": "needs_external_review",
-      "changed": true,
+      "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-16"
+      "lastSeen": "2026-12-17"
     },
     {
       "key": "greenhouse:siei:6138372004",
@@ -242,7 +242,7 @@
       "status": "needs_external_review",
       "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-16"
+      "lastSeen": "2026-12-17"
     },
     {
       "key": "greenhouse:siei:6127308004",
@@ -270,7 +270,7 @@
       "status": "needs_external_review",
       "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-16"
+      "lastSeen": "2026-12-17"
     },
     {
       "key": "greenhouse:tangogameworks:7899136002",
@@ -298,7 +298,7 @@
       "status": "needs_external_review",
       "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-16"
+      "lastSeen": "2026-12-17"
     },
     {
       "key": "greenhouse:tangogameworks:8617316002",
@@ -326,7 +326,7 @@
       "status": "needs_external_review",
       "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-16"
+      "lastSeen": "2026-12-17"
     },
     {
       "key": "lever:arcteryx.com:8f0c395e-4183-471d-a8fe-6c872730e839",
@@ -354,7 +354,7 @@
       "status": "needs_external_review",
       "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-16"
+      "lastSeen": "2026-12-17"
     },
     {
       "key": "lever:mujininc:05f4a89a-d721-431d-8e94-70a085b7389f",
@@ -383,7 +383,7 @@
       "status": "needs_external_review",
       "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-16"
+      "lastSeen": "2026-12-17"
     },
     {
       "key": "lever:mujininc:6ffcb85f-e56f-42da-b621-151a5a0da735",
@@ -411,7 +411,7 @@
       "status": "needs_external_review",
       "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-16"
+      "lastSeen": "2026-12-17"
     },
     {
       "key": "lever:mujininc:f70750e2-4490-4838-9bfd-5f34f4a12630",
@@ -440,7 +440,7 @@
       "status": "needs_external_review",
       "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-16"
+      "lastSeen": "2026-12-17"
     },
     {
       "key": "greenhouse:siei:5978438004",
@@ -468,7 +468,7 @@
       "status": "needs_external_review",
       "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-16"
+      "lastSeen": "2026-12-17"
     },
     {
       "key": "greenhouse:tangogameworks:8497775002",
@@ -496,7 +496,7 @@
       "status": "needs_external_review",
       "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-16"
+      "lastSeen": "2026-12-17"
     },
     {
       "key": "greenhouse:wpp:8358145002",
@@ -524,7 +524,7 @@
       "status": "needs_external_review",
       "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-16"
+      "lastSeen": "2026-12-17"
     },
     {
       "key": "greenhouse:wpp:8932842002",
@@ -552,7 +552,7 @@
       "status": "needs_external_review",
       "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-16"
+      "lastSeen": "2026-12-17"
     },
     {
       "key": "lever:mujininc:5f1f45d4-9395-4c19-854f-51972e5d230e",
@@ -580,7 +580,7 @@
       "status": "needs_external_review",
       "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-16"
+      "lastSeen": "2026-12-17"
     },
     {
       "key": "lever:mujininc:68221b12-f108-49b5-a2a3-b6b36649557d",
@@ -609,7 +609,7 @@
       "status": "needs_external_review",
       "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-16"
+      "lastSeen": "2026-12-17"
     },
     {
       "key": "lever:mujininc:50d17f99-bf77-4f60-9e3c-b064edcc80a5",
@@ -637,7 +637,7 @@
       "status": "needs_external_review",
       "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-16"
+      "lastSeen": "2026-12-17"
     },
     {
       "key": "greenhouse:joblist:4776115101",
@@ -665,7 +665,7 @@
       "status": "needs_external_review",
       "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-16"
+      "lastSeen": "2026-12-17"
     },
     {
       "key": "greenhouse:joblist:4778309101",
@@ -693,7 +693,7 @@
       "status": "needs_external_review",
       "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-16"
+      "lastSeen": "2026-12-17"
     },
     {
       "key": "greenhouse:joblist:4651900101",
@@ -721,7 +721,7 @@
       "status": "needs_external_review",
       "changed": false,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-16"
+      "lastSeen": "2026-12-17"
     }
   ],
   "existingReview": [],
