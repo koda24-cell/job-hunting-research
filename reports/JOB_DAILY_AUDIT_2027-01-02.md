@@ -9,3 +9,13 @@
 通常検索三地域実施。東京FALCHEは個別求人直接取得不能、公式ゲーム事業Coming Soon、固定40時間、給与記載差のため保留。TK Creative新卒、サンタ・ergo・SDビジョン等は条件・重複候補。愛知近藤工作所は原文取得、年休110日で保留、中京コピー個別原文直接取得不可、守山製版・安成工業は給与条件、HACS・Badass・ユタカコピー既存。大阪N.A企画・Aoieは配属/法人条件未確定、ウィルオブは配属・給与条件、大島印刷給与下限、Standard・AttendMe・オフ企画既存。候補完全集計未完。自動候補 2027-01-01、11/11成功、21求人・8法人、東京18・愛知6・大阪0（地域重複）。個別取得2件（SIE 3D・SkyDrive生産技術）、成功2、SIE既存法人、SkyDrive実際の勤務地静岡で対象外、残19。正式追加0。
 
 原本・共有823件、重複ID0、非対象818件保持。既存生成規則の再現で変更前共有JSON全体バイト一致、変更後原本と共有JSON同一ID・非対象行一致、app.js blob SHAキャッシュ識別子。直接GitHub接続DNS失敗、指定Nodeコマンド・ブラウザ実動作未実施。公開ページ取得不可。個人領域操作なし。
+
+
+### 追加探索（第2巡）
+- 東京：ユウクリ案件52439・53536・53726は求人掲載を発見したが法人名未確定のため追加せず。https://www.y-create.co.jp/job/detail/52439 https://www.y-create.co.jp/job/detail/53536 https://www.y-create.co.jp/job/detail/53726
+- 愛知：メカニカルデザインの岡崎CAD事務は古い原票（現行性未確認）、インロックは登録済ID516。追加なし。
+- 大阪：チャンピオンソフト（アリスソフト）の公式原画職は正社員、月給22万円～（固定20h、2万8490円～含む）、年休120日、実働6h45m、実務は歓迎、試用3か月は出社、以降在宅選択可。会社概要・法人番号8120001067143一致。応募フォーム直接取得不可、掲載更新日不明、給与下限が低いため保留。成人向けゲーム制作。https://www.alicesoft.com/recruit/original_picture.html https://www.alicesoft.com/outline/profile.html https://info.gbiz.go.jp/hojin/patent?Category=3&hojinBango=8120001067143
+- インフィニブレインは公式イラスト職原文確認、月21万円～、住宅手当2万円条件付き、年休数不明。給与条件により保留維持。https://www.infini-brain.co.jp/recruit_il.php
+- フェニックス・ゲームプロダクションは3Dモデル制作実務必須。https://www.phoenixgp.co.jp/recruit-overview/character-artist/
+- TEISO GROUP は公式法人概要を取得、求人原文直接取得不可、配属・制作実態未確定につき保留。https://www.teiso-group.com/about.html https://next.rikunabi.com/viewjob/jk009c39dbd6a4d2ab/
+- アオトクリエイティブは登録済ID685。第2巡の新規正式追加なし。全体の候補・除外件数の完全集計未達。
